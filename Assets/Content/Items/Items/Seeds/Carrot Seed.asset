@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1ee973ab18582d4f8ab3693ce4d6f1a, type: 3}
+  m_Name: Carrot Seed
+  m_EditorClassIdentifier: 
+  id: 200
+  itemName: Carrot Seed
+  description: Grow a carrot
+  type: 0
+  thumnail: {fileID: 1537587929, guid: e76ca3bc447cf9d42b5c51d1aa7d9090, type: 3}
+  itemPrefab: {fileID: 7449535406293280459, guid: fc377e08433d5cb49b3f8a9671e86d66,
+    type: 3}
+  stacktable: 1
+  consumable: 1
+  price: 10
+  sellPrice: 0
+  grows:
+  - hour: 0
+    displayPrefab: {fileID: 479791622274313816, guid: fbecadbc573a79c4d83baad21d029947,
+      type: 3}
+  - hour: 1
+    displayPrefab: {fileID: 3631273362958225267, guid: 3b0d6559583a612448ad1bc858fc53cd,
+      type: 3}
+  - hour: 3
+    displayPrefab: {fileID: 1968267868024247241, guid: cb7a161d09b68644ca8cd72c352ddd2f,
+      type: 3}
+  cropPrefab: {fileID: 956674251774442366, guid: 5d8d256cfe78d5849958cb19de1a9c37,
+    type: 3}
+  crop: {fileID: 11400000, guid: 2781fe65b90cb3b46b1478d1762b13e6, type: 2}
+  regrowable: 0
+  dayToRegrow: 1

@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b61549e5258e8de46a45cd1a2e5f666e, type: 3}
+  m_Name: Pickaxe
+  m_EditorClassIdentifier: 
+  id: 2
+  itemName: Pickaxe
+  description: A tool to mine the stone (Can be use to remove crop)
+  type: 0
+  thumnail: {fileID: -1796156216, guid: c656dfc9116f6c14b9b0e5be6062ceae, type: 3}
+  itemPrefab: {fileID: 5967804503201592093, guid: 4c527e9a64ae4d849906c1c16b8a7ee4,
+    type: 3}
+  stacktable: 0
+  consumable: 0
+  damage: 55
+  toolType: 3

@@ -1,0 +1,109 @@
+using SceneTransition;
+using UnityEngine;
+using DG.Tweening;
+using System.Collections;
+using UI;
+using GameDateTime;
+using Farming;
+using Inventory;
+using Inventory.UI;
+using UI.GameSave;
+using GameSave;
+using UI.UIScreen;
+
+public class MainMenu : MonoBehaviour
+{
+    [Header("Container")]
+    [SerializeField] private CanvasGroup mainMenuContainer;
+    [SerializeField] private CanvasGroup settingContainer;
+
+    [Header("Reset Target")]
+    [SerializeField] private GameButton settingBackButton;
+
+    [Header("Tween")]
+    [SerializeField] private float tweenDuration = 0.15f;
+    private void Awake()
+    {
+        StartCoroutine(Initialize());
+    }
+
+    private IEnumerator Initialize()
+    {
+        yield return new WaitForEndOfFrame();
+        settingContainer.gameObject.SetActive(false);
+    }
+
+    public void StartNewGame()
+    {
+        if (!GameSaveManager.Instance.SaveExist("SaveGame"))
+        {
+            SceneTransitionManager.Instance.SwitchScene(SceneLocation.Skin);
+        }
+        else
+        {
+            if (GameMenu.Instance != null)
+            {
+                GameMenu.Instance.EnableShortcuts();
+            }
+
+            GameMenu.Instance?.ToggleGameMenu(false);
+            FadeScreenManager.Instance.Loading(true);
+            GameManager.Instance?.Player?.Disable();
+            
+            // Load Game Save Data
+            GameSaveData saveData = GameSaveManager.Instance.Load("SaveGame");
+
+            // Load data
+            // Load into inventory manager
+            ItemSlot[] itemSlots = GameSaveManager.SerializeArray(saveData.items);
+            ItemSlot holdingItemSlot = GameSaveManager.SerializeData(saveData.holdingSlot);
+
+
+            InventoryManager.Instance.Load(itemSlots, holdingItemSlot);
+
+            // Load farm
+            if (saveData.farmSaveDatas != null)
+                FarmLandSaveManager.Load(GameSaveManager.SerializeArray(saveData.farmSaveDatas));
+
+            // Load Game Time
+            GameTimeManager.Instance.Load(saveData.gameTime);
+            GameStateManager.Instance.LoadRecordTime(saveData.playtime);
+
+            // Load player status
+            // GameManager.Instance.Player.PlayerStatus.Load(saveData.playerStatus);
+
+            SceneTransitionManager.Instance.SetSceneLocation(SceneLocation.MainMenu);
+            SceneTransitionManager.Instance.SwitchScene(SceneLocation.Home); // Always back to home after load a save
+        }
+
+    }
+
+    public void OpenSetting()
+    {
+        settingContainer.gameObject.SetActive(true);
+        settingContainer.alpha = 0f;
+        settingContainer.DOFade(1f, tweenDuration);
+
+        mainMenuContainer.alpha = 1f;
+        mainMenuContainer.DOFade(0f, tweenDuration).OnComplete(() =>
+        {
+            mainMenuContainer.gameObject.SetActive(false);
+        });
+    }
+
+    public void CloseSetting()
+    {
+        settingContainer.alpha = 1f;
+        settingContainer.DOFade(0f, tweenDuration).OnComplete(() => settingContainer.gameObject.SetActive(false));
+
+        mainMenuContainer.gameObject.SetActive(true);
+        mainMenuContainer.alpha = 0f;
+        mainMenuContainer.DOFade(1f, tweenDuration);
+        settingBackButton?.ResetUI();
+    }
+
+    public void QuitGame()
+    {
+        Application.Quit();
+    }
+}

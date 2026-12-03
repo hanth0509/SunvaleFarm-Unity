@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1ee973ab18582d4f8ab3693ce4d6f1a, type: 3}
+  m_Name: Paddy Seed
+  m_EditorClassIdentifier: 
+  id: 203
+  itemName: Paddy Seed
+  description: Grow a Paddy
+  type: 0
+  thumnail: {fileID: -1257355996, guid: e76ca3bc447cf9d42b5c51d1aa7d9090, type: 3}
+  itemPrefab: {fileID: 7449535406293280459, guid: fc377e08433d5cb49b3f8a9671e86d66,
+    type: 3}
+  stacktable: 1
+  consumable: 1
+  price: 30
+  sellPrice: 0
+  grows:
+  - hour: 0
+    displayPrefab: {fileID: 479791622274313816, guid: 0636d1fa48a4d634a91146a541352057,
+      type: 3}
+  - hour: 5
+    displayPrefab: {fileID: 3631273362958225267, guid: 6fe7a8548d2340049af015a294b03258,
+      type: 3}
+  - hour: 16
+    displayPrefab: {fileID: 1968267868024247241, guid: 3d504710ccb42134db218bc1bc13f48f,
+      type: 3}
+  cropPrefab: {fileID: 956674251774442366, guid: 82bd0d113ca8d9a40918d4139c7aad27,
+    type: 3}
+  crop: {fileID: 11400000, guid: 2ae9719e9fee94a44b163c13c51909de, type: 2}
+  regrowable: 0
+  dayToRegrow: 1

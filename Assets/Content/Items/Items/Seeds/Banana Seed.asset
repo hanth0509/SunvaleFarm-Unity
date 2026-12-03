@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1ee973ab18582d4f8ab3693ce4d6f1a, type: 3}
+  m_Name: Banana Seed
+  m_EditorClassIdentifier: 
+  id: 203
+  itemName: Banana Seed
+  description: Grow a Banana
+  type: 0
+  thumnail: {fileID: -1257355996, guid: e76ca3bc447cf9d42b5c51d1aa7d9090, type: 3}
+  itemPrefab: {fileID: 7449535406293280459, guid: fc377e08433d5cb49b3f8a9671e86d66,
+    type: 3}
+  stacktable: 1
+  consumable: 1
+  price: 70
+  sellPrice: 0
+  grows:
+  - hour: 0
+    displayPrefab: {fileID: 479791622274313816, guid: ae48eef2dbe743e41bbe3fd83e7c6d79,
+      type: 3}
+  - hour: 5
+    displayPrefab: {fileID: 3631273362958225267, guid: 802472a5c2bafcb47a8d13a4b2cd6fc1,
+      type: 3}
+  - hour: 10
+    displayPrefab: {fileID: 1968267868024247241, guid: 8dc6c02665c6dad4fa0622dbbfaf89b1,
+      type: 3}
+  cropPrefab: {fileID: 956674251774442366, guid: e44f5dcbc1cfda945b997e5e84121eee,
+    type: 3}
+  crop: {fileID: 11400000, guid: 99acb9449fc22894abadaea1a51143e7, type: 2}
+  regrowable: 0
+  dayToRegrow: 1
