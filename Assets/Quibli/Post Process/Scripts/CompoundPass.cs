@@ -32,7 +32,7 @@ public class CompoundPass : ScriptableRenderPass {
     /// <summary>
     /// Array of 2 intermediate render targets used to hold intermediate results.
     /// </summary>
-    private RenderTargetHandle[] m_Intermediate;
+    private int[] m_Intermediate;
 
     /// <summary>
     /// Indentifies whether the intermediate render targets are allocated or not.
@@ -104,9 +104,10 @@ public class CompoundPass : ScriptableRenderPass {
         }
 
         // Initialize the IDs and allocation state of the intermediate render targets
-        m_Intermediate = new RenderTargetHandle[2];
-        m_Intermediate[0].Init("_IntermediateRT0");
-        m_Intermediate[1].Init("_IntermediateRT1");
+        m_Intermediate = new int[2] {
+            Shader.PropertyToID("_IntermediateRT0"),
+            Shader.PropertyToID("_IntermediateRT1")
+        };
         m_IntermediateAllocated = new bool[2];
         m_IntermediateAllocated[0] = false;
         m_IntermediateAllocated[1] = false;
@@ -120,11 +121,11 @@ public class CompoundPass : ScriptableRenderPass {
     /// <returns></returns>
     private RenderTargetIdentifier GetIntermediate(CommandBuffer cmd, int index) {
         if (!m_IntermediateAllocated[index]) {
-            cmd.GetTemporaryRT(m_Intermediate[index].id, _intermediateDescriptor);
+            cmd.GetTemporaryRT(m_Intermediate[index], _intermediateDescriptor);
             m_IntermediateAllocated[index] = true;
         }
 
-        return m_Intermediate[index].Identifier();
+        return new RenderTargetIdentifier(m_Intermediate[index]);
     }
 
     /// <summary>
@@ -134,7 +135,7 @@ public class CompoundPass : ScriptableRenderPass {
     private void CleanupIntermediate(CommandBuffer cmd) {
         for (int index = 0; index < 2; ++index) {
             if (m_IntermediateAllocated[index]) {
-                cmd.ReleaseTemporaryRT(m_Intermediate[index].id);
+                cmd.ReleaseTemporaryRT(m_Intermediate[index]);
                 m_IntermediateAllocated[index] = false;
             }
         }
@@ -256,7 +257,7 @@ public class CompoundPass : ScriptableRenderPass {
         }
 
         // If blit back is needed, blit from the intermediate RT to the destination (see above for explanation)
-        if (requireBlitBack) Blit(cmd, m_Intermediate[0].Identifier(), m_Destination);
+        if (requireBlitBack) cmd.Blit(new RenderTargetIdentifier(m_Intermediate[0]), m_Destination);
 
         // Release allocated Intermediate RTs.
         CleanupIntermediate(cmd);

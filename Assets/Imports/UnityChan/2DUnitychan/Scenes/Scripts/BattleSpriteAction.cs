@@ -37,7 +37,7 @@ public class BattleSpriteAction : MonoBehaviour
 		bool isDown = Input.GetAxisRaw ("Vertical") < 0;
 
 		if (Input.GetButtonDown ("Jump")) {
-			rig2d.velocity = new Vector2 (rig2d.velocity.x, 5);
+			rig2d.linearVelocity = new Vector2 (rig2d.linearVelocity.x, 5);
 		}
 
 		var distanceFromGround = Physics2D.Raycast (transform.position, Vector3.down, 1, groundMask);
@@ -45,7 +45,7 @@ public class BattleSpriteAction : MonoBehaviour
 		// update animator parameters
 		animator.SetBool (hashIsCrouch, isDown);
 		animator.SetFloat (hashGroundDistance, distanceFromGround.distance == 0 ? 99 : distanceFromGround.distance - characterHeightOffset);
-		animator.SetFloat (hashFallSpeed, rig2d.velocity.y);
+		animator.SetFloat (hashFallSpeed, rig2d.linearVelocity.y);
 		animator.SetFloat (hashSpeed, Mathf.Abs (axis));
 		if( Input.GetKeyDown(KeyCode.Z) ){  animator.SetTrigger(hashAttack1); }
 		if( Input.GetKeyDown(KeyCode.X) ){  animator.SetTrigger(hashAttack2); }

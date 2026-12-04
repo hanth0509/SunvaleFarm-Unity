@@ -61,8 +61,8 @@ public class KawaseBlur : ScriptableRendererFeature
             tmpRT1 = new RenderTargetIdentifier(tmpId1);
             tmpRT2 = new RenderTargetIdentifier(tmpId2);
             
-            ConfigureTarget(tmpRT1);
-            ConfigureTarget(tmpRT2);
+            // ConfigureTarget(tmpRT1);
+            // ConfigureTarget(tmpRT2);
         }
 
         public override void Execute(ScriptableRenderContext context, ref RenderingData renderingData)
@@ -121,11 +121,16 @@ public class KawaseBlur : ScriptableRendererFeature
         scriptablePass.renderPassEvent = settings.renderPassEvent;
     }
 
-    public override void AddRenderPasses(ScriptableRenderer renderer, ref RenderingData renderingData)
+    public override void AddRenderPasses(
+        ScriptableRenderer renderer, ref RenderingData renderingData)
     {
-        var src = renderer.cameraColorTarget;
-        scriptablePass.Setup(src);
         renderer.EnqueuePass(scriptablePass);
+    }
+
+    public override void SetupRenderPasses(
+        ScriptableRenderer renderer, in RenderingData renderingData)
+    {
+        scriptablePass.Setup(renderer.cameraColorTargetHandle.nameID);
     }
 }
 

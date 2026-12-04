@@ -32,7 +32,7 @@ public class MoveCharacterAction : MonoBehaviour
 		float axis = Input.GetAxis ("Horizontal");
 		bool isDown = Input.GetAxisRaw ("Vertical") < 0;
 
-        Vector2 velocity = rig2d.velocity;
+        Vector2 velocity = rig2d.linearVelocity;
 		if (Input.GetButtonDown ("Jump")) {
 			velocity.y = 5;
 		}
@@ -40,7 +40,7 @@ public class MoveCharacterAction : MonoBehaviour
 			spriteRenderer.flipX = axis < 0;
             velocity.x = axis * 2;
         }
-        rig2d.velocity = velocity;
+        rig2d.linearVelocity = velocity;
 
 
 		var distanceFromGround = Physics2D.Raycast (transform.position, Vector3.down, 1, groundMask);
@@ -48,7 +48,7 @@ public class MoveCharacterAction : MonoBehaviour
 		// update animator parameters
 		animator.SetBool (hashIsCrouch, isDown);
 		animator.SetFloat (hashGroundDistance, distanceFromGround.distance == 0 ? 99 : distanceFromGround.distance - characterHeightOffset);
-		animator.SetFloat (hashFallSpeed, rig2d.velocity.y);
+		animator.SetFloat (hashFallSpeed, rig2d.linearVelocity.y);
 		animator.SetFloat (hashSpeed, Mathf.Abs (axis));
 
 	}

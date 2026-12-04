@@ -73,8 +73,8 @@ namespace Item
             {
                 if(!Physics.Raycast(transform.position, -Vector3.up, groundedDistance))
                 {
-                    rb.drag = 1;
-                    rb.angularDrag = 1;
+                    rb.linearDamping = 1;
+                    rb.angularDamping = 1;
                 }
             }
         }
@@ -112,8 +112,8 @@ namespace Item
         {
             if (rb != null)
             {
-                rb.drag = drag;
-                rb.angularDrag = angularDrag;
+                rb.linearDamping = drag;
+                rb.angularDamping = angularDrag;
                 rb.isKinematic = false;
             }
             else

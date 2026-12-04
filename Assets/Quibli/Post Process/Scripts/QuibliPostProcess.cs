@@ -49,11 +49,13 @@ public class QuibliPostProcess : ScriptableRendererFeature {
     private CompoundPass _beforePostProcess;
     private CompoundPass _afterPostProcess;
 
+#if !UNITY_2021_2_OR_NEWER
     /// <summary>
     /// A handle to the "_AfterPostProcessTexture" used as the target for the builtin post
     /// processing pass in the last camera in the camera stack.
     /// </summary>
     private RenderTargetHandle _afterPostProcessColor;
+#endif
 
     /// <summary>
     /// Injects the custom post-processing render passes.
@@ -90,7 +92,7 @@ public class QuibliPostProcess : ScriptableRendererFeature {
 
     void SetupRenderPassesCore(ScriptableRenderer renderer, in RenderingData renderingData) {
 #if UNITY_2022_1_OR_NEWER
-        var cameraTarget = renderer.cameraColorTargetHandle;
+        var cameraTarget = renderer.cameraColorTargetHandle.nameID;
 #else
         var cameraTarget = renderer.cameraColorTarget;
 #endif
@@ -123,8 +125,10 @@ public class QuibliPostProcess : ScriptableRendererFeature {
     /// Initializes the custom post-processing render passes.
     /// </summary>
     public override void Create() {
+#if !UNITY_2021_2_OR_NEWER
         // This is copied from the forward renderer.
         _afterPostProcessColor.Init("_AfterPostProcessTexture");
+#endif
         // Create the three render passes and send the custom post-processing renderer classes to each.
         Dictionary<string, CompoundRenderer> shared = new Dictionary<string, CompoundRenderer>();
         _afterOpaqueAndSky = new CompoundPass(InjectionPoint.AfterOpaqueAndSky,
