@@ -56,5 +56,5 @@
         "temp/": true,
         "Temp/": true
     },
-    "dotnet.defaultSolution": "Urban-Farming.sln"
+    "dotnet.defaultSolution": "Farming.sln"
 }
