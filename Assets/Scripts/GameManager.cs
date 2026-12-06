@@ -3,12 +3,15 @@ using UnityEngine;
 using Utilities;
 using SceneTransition;
 using GameSave;
+using GameDateTime;
+using Inventory;
 using Entity;
 using System.Linq;
 
 public class GameManager : Singleton<GameManager>
 {
     [SerializeField] private PlayerStateMachine player;
+    private bool _applicationQuitting;
     public PlayerStateMachine Player 
     { 
         get 
@@ -64,9 +67,44 @@ public class GameManager : Singleton<GameManager>
         }
     }
 
+    private void OnApplicationQuit()
+    {
+        _applicationQuitting = true;
+        SaveGameIfReady();
+    }
+
     private void OnDestroy()
     {
-        GameSaveData saveData = GameSaveManager.Instance.ExportSaveData();
-        GameSaveManager.Instance.Save(saveData, "SaveGame");
+        if (!_applicationQuitting)
+        {
+            SaveGameIfReady();
+        }
+    }
+
+    private void SaveGameIfReady()
+    {
+        if (Instance != this)
+        {
+            return;
+        }
+
+        var saveManager = GameSaveManager.Instance;
+        var inventoryManager = InventoryManager.Instance;
+        var timeManager = GameTimeManager.Instance;
+        if (saveManager == null || GameStateManager.Instance == null ||
+            inventoryManager == null || inventoryManager.ItemSlots == null ||
+            timeManager == null || timeManager.GameTime == null)
+        {
+            return;
+        }
+
+        var currentPlayer = Player;
+        if (currentPlayer == null || currentPlayer.PlayerStatus == null)
+        {
+            return;
+        }
+
+        GameSaveData saveData = saveManager.ExportSaveData();
+        saveManager.Save(saveData, "SaveGame");
     }
 }
