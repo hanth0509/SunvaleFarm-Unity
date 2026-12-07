@@ -67,7 +67,10 @@ Varyings LitPassVertex(Attributes input)
     output.dynamicLightmapUV = input.dynamicLightmapUV.xy * unity_DynamicLightmapST.xy + unity_DynamicLightmapST.zw;
     #endif
 
-    #if UNITY_VERSION >= 202310
+    #if defined(OUTPUT_SH4)
+    float4 unusedProbeOcclusion;
+    OUTPUT_SH4(vertexInput.positionWS, output.normalWS.xyz, GetWorldSpaceNormalizeViewDir(vertexInput.positionWS), output.vertexSH, unusedProbeOcclusion);
+    #elif UNITY_VERSION >= 202310
     OUTPUT_SH(vertexInput.positionWS, output.normalWS.xyz, GetWorldSpaceNormalizeViewDir(vertexInput.positionWS), output.vertexSH);
     #else
     OUTPUT_SH(output.normalWS.xyz, output.vertexSH);
