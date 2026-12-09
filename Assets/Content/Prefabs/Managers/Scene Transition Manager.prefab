@@ -34651,6 +34651,8 @@ MonoBehaviour:
   - questName: "Sell \u200B\u200B15 Products"
     questTitleText: {fileID: 5573390677920659037}
     questProgressText: {fileID: 4349124934801155551}
+  missionCard: {fileID: 2249838357546435141}
+  questPanel: {fileID: 9135634317770107024}
 --- !u!1 &4440490402474205247
 GameObject:
   m_ObjectHideFlags: 0
@@ -74198,7 +74200,7 @@ PrefabInstance:
     - target: {fileID: 7585523392133695975, guid: 7b00f62c082e7664aa4e6c1137253c7b,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7585523392133695975, guid: 7b00f62c082e7664aa4e6c1137253c7b,
         type: 3}
@@ -74329,6 +74331,121 @@ PrefabInstance:
         type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6854678388647060733, guid: 7b00f62c082e7664aa4e6c1137253c7b,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3851730363599160196, guid: 7b00f62c082e7664aa4e6c1137253c7b,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2988215049417780657, guid: 7b00f62c082e7664aa4e6c1137253c7b,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 49250747925648905, guid: 7b00f62c082e7664aa4e6c1137253c7b,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7585523392133695975, guid: 7b00f62c082e7664aa4e6c1137253c7b,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7585523392133695975, guid: 7b00f62c082e7664aa4e6c1137253c7b,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Target
+      value:
+      objectReference: {fileID: 6645241615233408437}
+    - target: {fileID: 7585523392133695975, guid: 7b00f62c082e7664aa4e6c1137253c7b,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7585523392133695975, guid: 7b00f62c082e7664aa4e6c1137253c7b,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
+      value: ClosePlayMenu
+      objectReference: {fileID: 0}
+    - target: {fileID: 7585523392133695975, guid: 7b00f62c082e7664aa4e6c1137253c7b,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
+      value: GameUIManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7585523392133695975, guid: 7b00f62c082e7664aa4e6c1137253c7b,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 5609914361584103988, guid: 7b00f62c082e7664aa4e6c1137253c7b,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5609914361584103988, guid: 7b00f62c082e7664aa4e6c1137253c7b,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5609914361584103988, guid: 7b00f62c082e7664aa4e6c1137253c7b,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5609914361584103988, guid: 7b00f62c082e7664aa4e6c1137253c7b,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value:
+      objectReference: {fileID: 6645241615233408437}
+    - target: {fileID: 5609914361584103988, guid: 7b00f62c082e7664aa4e6c1137253c7b,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value:
+      objectReference: {fileID: 7240758678413012082}
+    - target: {fileID: 5609914361584103988, guid: 7b00f62c082e7664aa4e6c1137253c7b,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5609914361584103988, guid: 7b00f62c082e7664aa4e6c1137253c7b,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5609914361584103988, guid: 7b00f62c082e7664aa4e6c1137253c7b,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ClosePlayMenu
+      objectReference: {fileID: 0}
+    - target: {fileID: 5609914361584103988, guid: 7b00f62c082e7664aa4e6c1137253c7b,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: FocusCurrentQuest
+      objectReference: {fileID: 0}
+    - target: {fileID: 5609914361584103988, guid: 7b00f62c082e7664aa4e6c1137253c7b,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: GameUIManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5609914361584103988, guid: 7b00f62c082e7664aa4e6c1137253c7b,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: QuestUIManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5609914361584103988, guid: 7b00f62c082e7664aa4e6c1137253c7b,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 5609914361584103988, guid: 7b00f62c082e7664aa4e6c1137253c7b,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:

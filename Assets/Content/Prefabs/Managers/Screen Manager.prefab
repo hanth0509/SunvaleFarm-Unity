@@ -665,12 +665,107 @@ PrefabInstance:
     - target: {fileID: 6060890236151718669, guid: d95da0371a5cea84f898ac2e9b7eaadc,
         type: 3}
       propertyPath: m_text
-      value: Enjoy The Game !!!!!!!
+      value: Loading...
       objectReference: {fileID: 0}
     - target: {fileID: 9121385115686575648, guid: d95da0371a5cea84f898ac2e9b7eaadc,
         type: 3}
       propertyPath: m_Value
       value: 0.043
+      objectReference: {fileID: 0}
+    - target: {fileID: 1946298329464954136, guid: d95da0371a5cea84f898ac2e9b7eaadc,
+        type: 3}
+      propertyPath: m_Sprite
+      value:
+      objectReference: {fileID: 21300000, guid: 3a94d7c66a904a40a172b2e62b02055c, type: 3}
+    - target: {fileID: 1946298329464954136, guid: d95da0371a5cea84f898ac2e9b7eaadc,
+        type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1946298329464954136, guid: d95da0371a5cea84f898ac2e9b7eaadc,
+        type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1946298329464954136, guid: d95da0371a5cea84f898ac2e9b7eaadc,
+        type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1946298329464954136, guid: d95da0371a5cea84f898ac2e9b7eaadc,
+        type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2923057430257309737, guid: d95da0371a5cea84f898ac2e9b7eaadc,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8114537396705437388, guid: d95da0371a5cea84f898ac2e9b7eaadc,
+        type: 3}
+      propertyPath: m_Sprite
+      value:
+      objectReference: {fileID: 21300000, guid: 12fc4ba6ce984ba4b721dd7f6c5ede6d, type: 3}
+    - target: {fileID: 8114537396705437388, guid: d95da0371a5cea84f898ac2e9b7eaadc,
+        type: 3}
+      propertyPath: m_PreserveAspect
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8114537396705437388, guid: d95da0371a5cea84f898ac2e9b7eaadc,
+        type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8114537396705437388, guid: d95da0371a5cea84f898ac2e9b7eaadc,
+        type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8114537396705437388, guid: d95da0371a5cea84f898ac2e9b7eaadc,
+        type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7030158871990870475, guid: d95da0371a5cea84f898ac2e9b7eaadc,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6423049428833440386, guid: d95da0371a5cea84f898ac2e9b7eaadc,
+        type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0.11
+      objectReference: {fileID: 0}
+    - target: {fileID: 6423049428833440386, guid: d95da0371a5cea84f898ac2e9b7eaadc,
+        type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0.11
+      objectReference: {fileID: 0}
+    - target: {fileID: 6423049428833440386, guid: d95da0371a5cea84f898ac2e9b7eaadc,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3225017081492859705, guid: d95da0371a5cea84f898ac2e9b7eaadc,
+        type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 58
+      objectReference: {fileID: 0}
+    - target: {fileID: 3225017081492859705, guid: d95da0371a5cea84f898ac2e9b7eaadc,
+        type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 58
+      objectReference: {fileID: 0}
+    - target: {fileID: 3225017081492859705, guid: d95da0371a5cea84f898ac2e9b7eaadc,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3225017081492859705, guid: d95da0371a5cea84f898ac2e9b7eaadc,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
