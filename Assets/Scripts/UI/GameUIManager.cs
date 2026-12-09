@@ -35,6 +35,7 @@ public class GameUIManager : Singleton<GameUIManager>, ITimeChecker
 
     [Header("Play Menu")]
     [SerializeField] private GameObject playMenu;
+    [SerializeField] private PlayerProfilePanel playerProfilePanel;
     protected override void AwakeSingleton()
     {
         //GameTimeManager.Instance.AddListener(this); // No need to remove as it will persists throughout the game
@@ -104,6 +105,15 @@ public class GameUIManager : Singleton<GameUIManager>, ITimeChecker
     public void ClosePlayMenu()
     {
         playMenu.transform.DOLocalMoveX(300, 0.5f).SetEase(Ease.OutCubic).onComplete = () => playMenu.SetActive(false); // Di chuyển sang vị trí 0 trong 0.5s với hiệu ứng Ease.OutCubic
+    }
+
+    public void OpenMyInfo()
+    {
+        if (playerProfilePanel == null)
+            return;
+
+        ClosePlayMenu();
+        playerProfilePanel.Show();
     }
 
     public void OpenMap()

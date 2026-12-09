@@ -16,6 +16,8 @@ namespace Entity
         [Tooltip("How many exp required to level up")]
         [SerializeField] private float expMultiplier = 1.1f;
 
+        public int Level => level;
+
         public Action OnDie { get; set; }
 
         private void Awake()
