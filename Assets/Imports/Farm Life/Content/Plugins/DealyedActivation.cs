@@ -31,7 +31,6 @@ public class DealyedActivation : MonoBehaviour {
 				i = Random.Range (0, childs.Count);
 				childs [i].gameObject.SetActive (true);
 				childs.RemoveAt (i);
-				Random.seed++;
 			}
 		}
 	}

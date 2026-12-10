@@ -19,13 +19,13 @@ namespace DialogueQuests
 
         private void Awake()
         {
-            if (ui_canvas != null && !FindObjectOfType<TheUI>())
+            if (ui_canvas != null && !FindFirstObjectByType<TheUI>())
                 Instantiate(ui_canvas);
-            if (audio_manager != null && !FindObjectOfType<TheAudio>())
+            if (audio_manager != null && !FindFirstObjectByType<TheAudio>())
                 Instantiate(audio_manager);
-            if (event_system != null && !FindObjectOfType<UnityEngine.EventSystems.EventSystem>())
+            if (event_system != null && !FindFirstObjectByType<UnityEngine.EventSystems.EventSystem>())
                 Instantiate(event_system);
-            if (chat_bubble != null && !FindObjectOfType<ChatBubbleFX>())
+            if (chat_bubble != null && !FindFirstObjectByType<ChatBubbleFX>())
                 Instantiate(chat_bubble);
 
             ActorData[] all_actors = Resources.LoadAll<ActorData>(actors_folder);

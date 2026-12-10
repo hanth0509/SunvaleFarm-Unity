@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using SceneTransition;
 using System.IO;
 using System.Linq;
 using Player;
@@ -37,6 +38,8 @@ namespace Layer_lab._3D_Casual_Character
     {
         public GameObject Character;
         public static CharacterSkinController Instance { get; set; }
+        public Parts[] GetOutfitParts() => PartsList.ToArray();
+
         private List<Parts> PartsList { get; set; } = new();
         private Animator Animator { get; set; }
         private CharacterCustomizationData customizationData;
@@ -56,6 +59,10 @@ namespace Layer_lab._3D_Casual_Character
             PartsList.Clear();
             PartsList = Character.GetComponentsInChildren<Parts>().ToList();
             Animator = Character.GetComponentInChildren<Animator>();
+            var transition = SceneTransitionManager.Instance;
+            if (transition != null && transition.IsEditingOutfit)
+                transition.SetOutfitPreview(GetOutfitParts());
+
             UIControl.Instance.Init();
         }
         

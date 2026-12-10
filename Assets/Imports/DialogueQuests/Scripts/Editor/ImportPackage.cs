@@ -1,7 +1,8 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEditor;
+using UnityEditor.Build;
 using System.Linq;
 
 namespace DialogueQuests.EditorTool
@@ -63,19 +64,21 @@ namespace DialogueQuests.EditorTool
 
         private static void AddSymbol(string symbol)
         {
-            BuildTargetGroup build_group = BuildPipeline.GetBuildTargetGroup(EditorUserBuildSettings.activeBuildTarget);
-            string defines_string = PlayerSettings.GetScriptingDefineSymbolsForGroup(build_group);
+            BuildTargetGroup buildGroup = BuildPipeline.GetBuildTargetGroup(EditorUserBuildSettings.activeBuildTarget);
+            NamedBuildTarget buildTarget = NamedBuildTarget.FromBuildTargetGroup(buildGroup);
+            string defines_string = PlayerSettings.GetScriptingDefineSymbols(buildTarget);
             List<string> all_defines = defines_string.Split(';').ToList();
             string[] symbols = new string[] { symbol };
             all_defines.AddRange(symbols.Except(all_defines));
-            PlayerSettings.SetScriptingDefineSymbolsForGroup(build_group, string.Join(";", all_defines.ToArray()));
+            PlayerSettings.SetScriptingDefineSymbols(buildTarget, string.Join(";", all_defines.ToArray()));
             Debug.Log("Added " + symbol + " to the Scripting Define Symbols");
         }
 
         private static bool HasSymbol(string symbol)
         {
-            BuildTargetGroup build_group = BuildPipeline.GetBuildTargetGroup(EditorUserBuildSettings.activeBuildTarget);
-            string definesString = PlayerSettings.GetScriptingDefineSymbolsForGroup(build_group);
+            BuildTargetGroup buildGroup = BuildPipeline.GetBuildTargetGroup(EditorUserBuildSettings.activeBuildTarget);
+            NamedBuildTarget buildTarget = NamedBuildTarget.FromBuildTargetGroup(buildGroup);
+            string definesString = PlayerSettings.GetScriptingDefineSymbols(buildTarget);
             List<string> allDefines = definesString.Split(';').ToList();
             return allDefines.Contains(symbol);
         }

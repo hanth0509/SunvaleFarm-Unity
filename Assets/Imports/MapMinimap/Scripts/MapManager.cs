@@ -33,7 +33,7 @@ namespace MapMinimap
         {
             _instance = this;
 
-            MapUI ui = FindObjectOfType<MapUI>();
+            MapUI ui = FindFirstObjectByType<MapUI>();
             if (ui == null)
                 Instantiate(map_ui);
 

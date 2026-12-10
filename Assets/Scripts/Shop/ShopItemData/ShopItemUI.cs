@@ -17,7 +17,7 @@ public class ShopItemUI : MonoBehaviour
 
     private void Start()
     {
-        popupBuyDetailUI = FindObjectOfType<ShopItemBuyPopupDetailUI>(true);
+        popupBuyDetailUI = FindFirstObjectByType<ShopItemBuyPopupDetailUI>(FindObjectsInactive.Include);
     }
 
     public void SetProduct(ItemData productData)

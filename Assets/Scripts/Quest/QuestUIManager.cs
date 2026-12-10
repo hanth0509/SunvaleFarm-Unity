@@ -11,6 +11,9 @@ public class QuestUIManager : MonoBehaviour
         public string questName;
         public TextMeshProUGUI questTitleText;
         public TextMeshProUGUI questProgressText;
+        public TextMeshProUGUI panelProgressText;
+        public GameObject panelCompletedHighlight;
+        public Color OriginalPanelProgressColor { get; set; }
         public Color OriginalProgressColor { get; set; }
     }
 
@@ -27,7 +30,11 @@ public class QuestUIManager : MonoBehaviour
             missionCardScale = missionCard.localScale;
 
         foreach (var questUI in questUIElements)
+        {
             questUI.OriginalProgressColor = questUI.questProgressText.color;
+            if (questUI.panelProgressText != null)
+                questUI.OriginalPanelProgressColor = questUI.panelProgressText.color;
+        }
     }
 
     public void FocusCurrentQuest()
@@ -55,8 +62,31 @@ public class QuestUIManager : MonoBehaviour
             questPanel.SetActive(true);
     }
 
+    public void UpdateQuestPanelProgress(string questName, int currentProgress, int targetAmount)
+    {
+        foreach (var questUI in questUIElements)
+        {
+            if (questUI.questName != questName || questUI.panelProgressText == null)
+                continue;
+
+            bool completed = currentProgress >= targetAmount;
+            questUI.panelProgressText.text = completed
+                ? $"{currentProgress} / {targetAmount}  •  Completed"
+                : $"{currentProgress} / {targetAmount}";
+            questUI.panelProgressText.color = completed
+                ? new Color32(48, 73, 34, 255)
+                : questUI.OriginalPanelProgressColor;
+
+            if (questUI.panelCompletedHighlight != null)
+                questUI.panelCompletedHighlight.SetActive(completed);
+            return;
+        }
+    }
+
     public void UpdateQuestUI(string questName, int currentProgress, int targetAmount)
     {
+        UpdateQuestPanelProgress(questName, currentProgress, targetAmount);
+
         foreach (var questUI in questUIElements)
         {
             if (questUI.questName == questName)

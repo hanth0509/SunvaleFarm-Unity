@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using SceneTransition;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -34,11 +35,14 @@ namespace Layer_lab._3D_Casual_Character
 
         public void Init()
         {
-            foreach (var parts in FindObjectsOfType<Parts>())
+            var transition = SceneTransitionManager.Instance;
+            bool editing = transition != null && transition.IsEditingOutfit;
+            var availableParts = editing ? CharacterSkinController.Instance.GetOutfitParts() : FindObjectsByType<Parts>(FindObjectsSortMode.InstanceID);
+            foreach (var parts in availableParts)
             {
                 var buttonParts = Instantiate(button, content, false);
                 _buttonParts.Add(buttonParts);
-                buttonParts.SetButton(parts);
+                buttonParts.SetButton(parts, editing);
 
                 if (previewControls != null && buttonParts.TryGetComponent<Button>(out var category))
                 {

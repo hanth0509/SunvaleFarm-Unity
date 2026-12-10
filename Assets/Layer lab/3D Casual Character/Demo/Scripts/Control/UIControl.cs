@@ -5,6 +5,7 @@ using Inventory;
 using SceneTransition;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Layer_lab._3D_Casual_Character
 {
@@ -17,16 +18,39 @@ namespace Layer_lab._3D_Casual_Character
         [field: SerializeField] public GameObject NameUI { get; set; }
         [SerializeField] private TextMeshProUGUI playerName;
         [SerializeField] private TextMeshProUGUI resultPlayerName;
+        [SerializeField] private TMP_Text playLabel;
+        [SerializeField] private Button randomButton;
+        [SerializeField] private TMP_Text randomLabel;
+        [SerializeField] private AudioListener sceneAudioListener;
 
         private void Awake()
         {
             Instance = this;
+            var transition = SceneTransitionManager.Instance;
+            if (transition == null || !transition.IsEditingOutfit)
+                SetSceneAudio(true);
+        }
+
+        public void SetSceneAudio(bool enabled)
+        {
+            if (sceneAudioListener != null)
+                sceneAudioListener.enabled = enabled;
         }
 
         public void Init()
         {
             AnimationUI.Init();
             PartsUI.Init();
+
+            var transition = SceneTransitionManager.Instance;
+            if (transition == null || !transition.IsEditingOutfit)
+                return;
+
+            playLabel.text = "Equip";
+            randomLabel.text = "Cancel";
+            for (int i = 0; i < randomButton.onClick.GetPersistentEventCount(); i++)
+                randomButton.onClick.SetPersistentListenerState(i, UnityEngine.Events.UnityEventCallState.Off);
+            randomButton.onClick.AddListener(() => transition.FinishOutfitEdit(null));
         }
 
         public void SetPlayAnimationName(string name)
@@ -36,6 +60,13 @@ namespace Layer_lab._3D_Casual_Character
 
         public void OpenNameUI()
         {
+            var transition = SceneTransitionManager.Instance;
+            if (transition != null && transition.IsEditingOutfit)
+            {
+                transition.FinishOutfitEdit(CharacterSkinController.Instance.GetOutfitParts());
+                return;
+            }
+
             CharacterSkinController.Instance.SaveActivePartsIndexes();
             NameUI.SetActive(true);
         }

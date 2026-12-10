@@ -12,7 +12,10 @@ namespace UI.Tab.Content
 
         [Header("Tween")]
         [SerializeField] private float tweenDuration = 0.15f;
+        // Retain the serialized offset for existing prefabs.
+#pragma warning disable CS0414
         [SerializeField] private float tweenDistance = -40f;
+#pragma warning restore CS0414
         [SerializeField] private float titleTweenDistance = 100f;
 
         [SerializeField] private Vector3[] _originalPositions;

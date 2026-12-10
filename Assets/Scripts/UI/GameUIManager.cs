@@ -64,8 +64,16 @@ public class GameUIManager : Singleton<GameUIManager>, ITimeChecker
         }
     }
 
-    private void Start(){
-        string playerName = PlayerPrefs.GetString("PlayerName");
+    private void Start()
+    {
+        SetPlayerName(PlayerPrefs.GetString("PlayerName"));
+        playerProfilePanel?.RestoreAvatar();
+    }
+
+    public void SetPlayerName(string playerName)
+    {
+        playerNameText.richText = false;
+        playerNameIVText.richText = false;
         playerNameText.text = playerName;
         playerNameIVText.text = playerName;
     }

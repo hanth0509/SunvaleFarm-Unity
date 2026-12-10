@@ -39,6 +39,8 @@ public class GameMenu : Singleton<GameMenu>
         _inputControls.UI.Enable();
     }
 
+    public bool ShortcutsEnabled => _inputControls != null && _inputControls.UI.enabled;
+
     public void DisableShortcuts()
     {
         _inputControls.UI.Disable();

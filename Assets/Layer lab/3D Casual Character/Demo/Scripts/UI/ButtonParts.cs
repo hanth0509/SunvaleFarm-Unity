@@ -13,7 +13,7 @@ namespace Layer_lab._3D_Casual_Character
 
         private Parts Parts { get; set; }
         
-        public void SetButton(Parts parts)
+        public void SetButton(Parts parts, bool keepCurrentParts = false)
         {
             Parts = parts;
             
@@ -21,7 +21,15 @@ namespace Layer_lab._3D_Casual_Character
             imageIcon.SetNativeSize();
             textTitle.text = Parts.PartsType.ToString();
             
-            SetParts();
+            if (keepCurrentParts)
+            {
+                _index = Parts.parts.FindIndex(item => item.gameObject.activeSelf);
+                _SetTitle();
+            }
+            else
+            {
+                SetParts();
+            }
         }
     
         private void SetParts()

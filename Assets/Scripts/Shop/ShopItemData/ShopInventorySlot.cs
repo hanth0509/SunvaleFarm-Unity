@@ -31,7 +31,7 @@ namespace Shop.UI
 
         private void Start()
         {
-            popupSellDetailUI = FindObjectOfType<ShopItemSellPopupDetailUI>(true);
+            popupSellDetailUI = FindFirstObjectByType<ShopItemSellPopupDetailUI>(FindObjectsInactive.Include);
         }
 
         public void Display(ItemSlot itemSlot)

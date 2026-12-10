@@ -2020,7 +2020,7 @@ AudioListener:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 963194225}
-  m_Enabled: 1
+  m_Enabled: 0
 --- !u!20 &963194227
 Camera:
   m_ObjectHideFlags: 0
@@ -3500,6 +3500,10 @@ MonoBehaviour:
   <NameUI>k__BackingField: {fileID: 703887476}
   playerName: {fileID: 661062253}
   resultPlayerName: {fileID: 2137359290}
+  playLabel: {fileID: 970003011}
+  randomButton: {fileID: 2054791237}
+  randomLabel: {fileID: 2050840298}
+  sceneAudioListener: {fileID: 963194226}
 --- !u!4 &1487757772
 Transform:
   m_ObjectHideFlags: 0

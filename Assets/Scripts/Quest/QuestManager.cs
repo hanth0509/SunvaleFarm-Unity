@@ -27,7 +27,27 @@ public class QuestManager : Singleton<QuestManager>
 
     void Start()
     {
-        InitializeQuestData(); 
+        InitializeQuestData();
+
+        foreach (var quest in quests)
+        {
+            int target = TotalRequiredItems(quest);
+            int progress = Mathf.Clamp(PlayerPrefs.GetInt($"{quest.questName}_progress"), 0, target);
+            questUIManager.UpdateQuestPanelProgress(quest.questName, progress, target);
+        }
+
+        while (currentQuestIndex < quests.Count)
+        {
+            var quest = quests[currentQuestIndex];
+            if (PlayerPrefs.GetInt($"{quest.questName}_progress") < TotalRequiredItems(quest))
+                break;
+
+            currentQuestIndex++;
+        }
+
+        if (currentQuestIndex == quests.Count && quests.Count > 0)
+            questUIManager.HideQuestUI(quests[quests.Count - 1].questName);
+
         LoadCurrentQuest();
     }
 

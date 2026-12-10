@@ -59,7 +59,7 @@ namespace Utilities
         /// </summary>
         public void Ensure()
         {
-            if (eventSystem != null && GameObject.FindObjectOfType<EventSystem>() == null)
+            if (eventSystem != null && GameObject.FindFirstObjectByType<EventSystem>() == null)
             {
                 Instantiate(eventSystem, Vector3.zero, Quaternion.identity);
             }

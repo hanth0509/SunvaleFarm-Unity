@@ -22,6 +22,7 @@ namespace GameDateTime
         [SerializeField] private bool pause = false;
         [SerializeField] private SkyboxTime[] skyboxTimes;
 
+        public bool IsPaused => pause;
         public GameTime GameTime { get { return gameTime; } }
 
         [Header("Sun")]
@@ -46,8 +47,6 @@ namespace GameDateTime
         private bool _updateNewDay = false;
 
         private SkyboxTime currentSkybox;
-        private float skyboxTransitionTime = 1f;
-        private float skyboxTimer = 0f;
 
         public void Reset()
         {
@@ -124,7 +123,6 @@ namespace GameDateTime
                     {
                         currentSkybox = skyboxTime;
                         RenderSettings.skybox = currentSkybox.material; // TODO: Make it smoothly change the texture
-                        //skyboxTimer = 0;
                         break;
                     }
                 }

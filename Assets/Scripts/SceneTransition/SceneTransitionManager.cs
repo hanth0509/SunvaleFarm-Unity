@@ -2,6 +2,7 @@ using Entity;
 using GameDateTime;
 using GameSave;
 using Item;
+using Layer_lab._3D_Casual_Character;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -10,6 +11,7 @@ using UI.GameSave;
 using UI.UIScreen;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using Utilities;
@@ -83,7 +85,7 @@ namespace SceneTransition
             loadingSlider.value = 0;
             // In case there is any left over pickable item set to DontDestroy (Player hold before)
             // Need to destroy to prevent it stay change player switch scene
-            PickableItem[] items = GameObject.FindObjectsOfType<PickableItem>();
+            PickableItem[] items = FindObjectsByType<PickableItem>(FindObjectsSortMode.InstanceID);
             foreach(PickableItem item in items)
             {
                 Destroy(item.gameObject);
@@ -102,6 +104,171 @@ namespace SceneTransition
 
             if(GameManager.Instance.Player != null)
                 GameManager.Instance.Player.Disable();
+        }
+
+        private Scene outfitReturnScene;
+        private Scene outfitScene;
+        private Parts[] playerOutfitParts;
+        private bool outfitClosing;
+        private AudioListener outfitTransitionListener;
+
+        public bool IsEditingOutfit => outfitReturnScene.IsValid();
+
+        public bool TryOpenOutfitEditor(Action onReturn)
+        {
+            Scene current = SceneManager.GetActiveScene();
+            string skin = nameof(SceneLocation.Skin);
+            if (IsEditingOutfit || (current.name != nameof(SceneLocation.Home) && current.name != nameof(SceneLocation.Farm))
+                || SceneManager.GetSceneByName(skin).isLoaded || !Application.CanStreamedLevelBeLoaded(skin))
+                return false;
+
+            var player = GameManager.Instance != null ? GameManager.Instance.Player : null;
+            var appearance = player != null ? player.GetComponentInChildren<PlayerSkinController>() : null;
+            if (appearance == null)
+                return false;
+
+            playerOutfitParts = appearance.GetComponentsInChildren<Parts>();
+            if (playerOutfitParts.Length == 0)
+                return false;
+
+            outfitReturnScene = current;
+            StartCoroutine(EditOutfit(player.gameObject, onReturn));
+            return true;
+        }
+
+        public void SetOutfitPreview(Parts[] preview)
+        {
+            if (IsEditingOutfit)
+                CopyOutfit(playerOutfitParts, preview);
+        }
+
+        public void FinishOutfitEdit(Parts[] preview)
+        {
+            if (!IsEditingOutfit || !outfitScene.isLoaded || outfitClosing)
+                return;
+
+            if (preview != null)
+                CopyOutfit(preview, playerOutfitParts);
+
+            outfitClosing = true;
+        }
+
+        private static void CopyOutfit(Parts[] source, Parts[] destination)
+        {
+            foreach (var part in destination)
+            {
+                var corresponding = Array.Find(source, candidate => candidate.PartsType == part.PartsType);
+                if (corresponding == null)
+                    continue;
+
+                int index = corresponding.parts.FindIndex(item => item.gameObject.activeSelf);
+                if (index >= 0 && index < part.parts.Count || index == -1 && part.UseEmpty && corresponding.UseEmpty)
+                    part.SetParts(index);
+            }
+        }
+
+        private IEnumerator EditOutfit(GameObject player, Action onReturn)
+        {
+            var gameTime = GameTimeManager.Instance;
+            bool previousPause = gameTime != null && gameTime.IsPaused;
+            var gameMenu = GameMenu.Instance;
+            bool restoreShortcuts = gameMenu != null && gameMenu.ShortcutsEnabled;
+            var screen = FadeScreenManager.Instance;
+
+            // Hand off audio before disabling or loading either camera.
+            var suspendedAudio = new List<Behaviour>();
+            SuspendBehaviours(FindObjectsByType<AudioListener>(FindObjectsSortMode.None), suspendedAudio);
+            outfitTransitionListener = gameObject.AddComponent<AudioListener>();
+            var suspendedRoots = new List<GameObject>();
+            foreach (var root in outfitReturnScene.GetRootGameObjects())
+            {
+                if (!root.activeSelf || root == transform.root.gameObject)
+                    continue;
+
+                suspendedRoots.Add(root);
+                root.SetActive(false);
+            }
+            bool restorePlayer = player.activeInHierarchy;
+            if (restorePlayer)
+                player.SetActive(false);
+
+            var suspendedUI = new List<Behaviour>();
+            SuspendBehaviours(transform.GetComponentsInChildren<Canvas>(), suspendedUI);
+            SuspendBehaviours(transform.GetComponentsInChildren<GraphicRaycaster>(), suspendedUI);
+            SuspendBehaviours(FindObjectsByType<EventSystem>(FindObjectsSortMode.None), suspendedUI);
+
+            if (restoreShortcuts)
+                gameMenu.DisableShortcuts();
+            if (gameTime != null)
+                gameTime.PauseTime(true);
+
+            if (screen != null)
+                screen.Loading(true);
+            loadingSlider.value = 0;
+            var load = SceneManager.LoadSceneAsync(nameof(SceneLocation.Skin), LoadSceneMode.Additive);
+            if (load != null)
+            {
+                while (!load.isDone)
+                {
+                    loadingSlider.value = Mathf.Clamp01(load.progress / 0.9f);
+                    yield return null;
+                }
+            }
+
+            if (screen != null)
+                screen.Loading(false);
+            if (outfitScene.isLoaded && UIControl.Instance != null)
+                yield return new WaitUntil(() => outfitClosing || !outfitScene.isLoaded);
+            else
+                Debug.LogWarning("The outfit editor could not open Skin.");
+
+            if (outfitScene.isLoaded)
+            {
+                if (UIControl.Instance != null)
+                    UIControl.Instance.SetSceneAudio(false);
+                outfitTransitionListener.enabled = true;
+                SceneManager.SetActiveScene(outfitReturnScene);
+                var unload = SceneManager.UnloadSceneAsync(outfitScene);
+                if (unload != null)
+                    yield return unload;
+            }
+
+            foreach (var root in suspendedRoots)
+                if (root != null)
+                    root.SetActive(true);
+            if (restorePlayer && player != null)
+                player.SetActive(true);
+            foreach (var behaviour in suspendedUI)
+                if (behaviour != null)
+                    behaviour.enabled = true;
+            if (restoreShortcuts && gameMenu != null)
+                gameMenu.EnableShortcuts();
+            if (gameTime != null)
+                gameTime.PauseTime(previousPause);
+
+            outfitTransitionListener.enabled = false;
+            Destroy(outfitTransitionListener);
+            outfitTransitionListener = null;
+            foreach (var listener in suspendedAudio)
+                if (listener != null)
+                    listener.enabled = true;
+            outfitScene = default;
+            outfitReturnScene = default;
+            playerOutfitParts = null;
+            outfitClosing = false;
+            onReturn?.Invoke();
+        }
+
+        private static void SuspendBehaviours(Behaviour[] behaviours, List<Behaviour> suspended)
+        {
+            foreach (var behaviour in behaviours)
+            {
+                if (!behaviour.enabled)
+                    continue;
+
+                behaviour.enabled = false;
+                suspended.Add(behaviour);
+            }
         }
 
         [SerializeField] private Slider loadingSlider;
@@ -135,6 +302,19 @@ namespace SceneTransition
 
         public void OnLocationLoad(Scene scene, LoadSceneMode mode)
         {
+            if (IsEditingOutfit && mode == LoadSceneMode.Additive && scene.name == nameof(SceneLocation.Skin))
+            {
+                outfitScene = scene;
+                SceneManager.SetActiveScene(scene);
+                if (UIControl.Instance != null)
+                {
+                    if (outfitTransitionListener != null)
+                        outfitTransitionListener.enabled = false;
+                    UIControl.Instance.SetSceneAudio(true);
+                }
+                return;
+            }
+
             if(GameStateManager.Instance != null)
             {
                 GameStateManager.Instance.Ensure();
