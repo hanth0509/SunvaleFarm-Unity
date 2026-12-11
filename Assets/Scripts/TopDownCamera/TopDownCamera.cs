@@ -15,6 +15,10 @@ namespace TopDownCamera
         [SerializeField] private float angle = 45f;
         [SerializeField] private float smoothTime = 0.5f;
 
+        [Header("Front Edge Limit")]
+        [SerializeField] private bool limitMinimumFocusZ;
+        [SerializeField] private float minimumFocusZ;
+
         [Header("Shake")]
         [SerializeField] private float shakeDuration = 1f;
         [SerializeField] private AnimationCurve shakeCurve;
@@ -72,8 +76,7 @@ namespace TopDownCamera
             Vector3 rotatedVector = Quaternion.AngleAxis(angle, Vector3.up) * worldPos;
 
             // Move our position
-            Vector3 targetPos = target.position;
-            //targetPos.y = 0;
+            Vector3 targetPos = GetFocusPosition();
             Vector3 finalPos = targetPos + rotatedVector;
 
             // Smooth values
@@ -99,13 +102,21 @@ namespace TopDownCamera
             // Debug.DrawLine(target.position, rotatedVector, Color.green);
 
             // Move our position
-            Vector3 targetPos = target.position;
-            //targetPos.y = 0;
+            Vector3 targetPos = GetFocusPosition();
             Vector3 finalPos = targetPos + rotatedVector;
 
             // Smooth values
             transform.position = Vector3.SmoothDamp(transform.position, finalPos, ref _refVelocity, smoothTime);
             transform.LookAt(targetPos);
+        }
+
+        private Vector3 GetFocusPosition()
+        {
+            Vector3 focusPosition = target.position;
+            if (limitMinimumFocusZ)
+                focusPosition.z = Mathf.Max(focusPosition.z, minimumFocusZ);
+
+            return focusPosition;
         }
 
         private void OnDrawGizmos()
