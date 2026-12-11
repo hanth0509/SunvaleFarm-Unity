@@ -1052,6 +1052,11 @@ PrefabInstance:
       propertyPath: m_Center.z
       value: -0.1780623
       objectReference: {fileID: 0}
+    - target: {fileID: -1538195500812690940, guid: 82edf58ae3af87b4f84a3ed2e07b41b7,
+        type: 3}
+      propertyPath: homeStarterTool
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1989,6 +1994,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Center.z
       value: -0.039306164
+      objectReference: {fileID: 0}
+    - target: {fileID: 5398775983525091048, guid: fa7c17593e3362641b588547cd56d44e,
+        type: 3}
+      propertyPath: homeStarterTool
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -16,6 +16,7 @@ public class Quest
     public string questName;
     public List<ItemRequirement> requiredItems;
     public bool isCompleted;
+    [Min(0)] public int experienceReward;
 }
 
 
@@ -24,16 +25,24 @@ public class QuestManager : Singleton<QuestManager>
     public List<Quest> quests = new List<Quest>();
     public QuestUIManager questUIManager;
     private int currentQuestIndex = 0;
+    private const string SaleExperienceKey = "Sunvale.SaleExperience";
+
+    public long EarnedExperience { get; private set; }
 
     void Start()
     {
         InitializeQuestData();
+        EarnedExperience = Mathf.Max(0, PlayerPrefs.GetInt(SaleExperienceKey));
 
         foreach (var quest in quests)
         {
             int target = TotalRequiredItems(quest);
             int progress = Mathf.Clamp(PlayerPrefs.GetInt($"{quest.questName}_progress"), 0, target);
+            if (target > 0 && progress >= target)
+                EarnedExperience += Mathf.Max(0, quest.experienceReward);
+
             questUIManager.UpdateQuestPanelProgress(quest.questName, progress, target);
+            questUIManager.UpdateExperienceReward(quest.questName, quest.experienceReward);
         }
 
         while (currentQuestIndex < quests.Count)
@@ -84,9 +93,9 @@ public class QuestManager : Singleton<QuestManager>
         }
     }
 
-    public void UpdateQuestProgress(string itemName, int amount)
+    public void UpdateQuestProgress(string itemName, int amount, bool warnIfUntracked = true)
     {
-        if (currentQuestIndex >= quests.Count) return;
+        if (currentQuestIndex >= quests.Count || amount <= 0) return;
 
         Quest currentQuest = quests[currentQuestIndex];
         foreach (var item in currentQuest.requiredItems)
@@ -94,7 +103,8 @@ public class QuestManager : Singleton<QuestManager>
             if (item.itemName == itemName)
             {
                 int progressKey = PlayerPrefs.GetInt($"{currentQuest.questName}_progress");
-                int updatedProgress = Mathf.Min(progressKey + amount, TotalRequiredItems(currentQuest));
+                int target = TotalRequiredItems(currentQuest);
+                int updatedProgress = (int)Math.Min((long)progressKey + amount, target);
 
                 PlayerPrefs.SetInt($"{currentQuest.questName}_progress", updatedProgress);
                 PlayerPrefs.Save();
@@ -102,10 +112,10 @@ public class QuestManager : Singleton<QuestManager>
                 questUIManager.UpdateQuestUI(
                     currentQuest.questName,
                     updatedProgress,
-                    TotalRequiredItems(currentQuest)
+                    target
                 );
 
-                if (updatedProgress >= TotalRequiredItems(currentQuest))
+                if (target > 0 && progressKey < target && updatedProgress >= target)
                 {
                     CompleteCurrentQuest();
                 }
@@ -113,12 +123,37 @@ public class QuestManager : Singleton<QuestManager>
             }
         }
 
-        Debug.LogWarning($"Item '{itemName}' is not required for quest '{currentQuest.questName}'.");
+        if (warnIfUntracked)
+            Debug.LogWarning($"Item '{itemName}' is not required for quest '{currentQuest.questName}'.");
+    }
+
+    public void RecordSale(int quantity)
+    {
+        if (quantity <= 0)
+            return;
+
+        int previousXp = Mathf.Max(0, PlayerPrefs.GetInt(SaleExperienceKey));
+        int saleXp = (int)Math.Min(quantity, (long)int.MaxValue - previousXp);
+        PlayerPrefs.SetInt(SaleExperienceKey, previousXp + saleXp);
+        PlayerPrefs.Save();
+        AwardExperience(saleXp);
+
+        UpdateQuestProgress("Products", quantity, warnIfUntracked: false);
+    }
+
+    private void AwardExperience(int amount)
+    {
+        if (amount <= 0)
+            return;
+
+        EarnedExperience += amount;
+        GameUIManager.Instance?.ShowExperienceGain(amount);
     }
 
     private void CompleteCurrentQuest()
     {
         Quest completedQuest = quests[currentQuestIndex];
+        AwardExperience(completedQuest.experienceReward);
 
         questUIManager.HideQuestUI(completedQuest.questName);
 

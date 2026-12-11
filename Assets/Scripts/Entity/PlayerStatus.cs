@@ -20,6 +20,10 @@ namespace Entity
         [SerializeField] private int maxStamina = 100;
         private int _stamina;
 
+        protected override long TotalExperience => QuestManager.Instance != null
+            ? QuestManager.Instance.EarnedExperience
+            : 0;
+
         public int MaxStamina { get { return maxStamina; } }
         public int Stamina { get { return _stamina; } }
         public PlayerStatusSave StatusSave { get

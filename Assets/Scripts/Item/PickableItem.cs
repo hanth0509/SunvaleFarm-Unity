@@ -3,6 +3,7 @@ using Inventory;
 using UnityEngine;
 using Utilities;
 using QuickOutline;
+using GameSave;
 
 namespace Item
 {
@@ -19,6 +20,9 @@ namespace Item
         [SerializeField] private Collider[] itemColliders;
         [Tooltip("Outline to show the item is selected")]
         [SerializeField] private Outline outline;
+
+        [Tooltip("Collect this starter tool once per save across Home and Farm")]
+        [SerializeField] private bool homeStarterTool;
 
         [Header("Physics")]
         [Tooltip("Distance before hit something on the ground to determine is grounded or not")]
@@ -65,6 +69,13 @@ namespace Item
 
             outline.enabled = false;
             StartCoroutine(OutlineHelper.InitializeOutline(outline));
+        }
+
+        private void Start()
+        {
+            var saveManager = GameSaveManager.Instance;
+            if (homeStarterTool && saveManager != null && saveManager.HasCollectedHomeStarterTool(itemData.id))
+                gameObject.SetActive(false);
         }
 
         private void FixedUpdate()
@@ -136,8 +147,23 @@ namespace Item
 
         public void Interact()
         {
-            InventoryManager.Instance.Pickup(itemData); // Update the holding item of the inventory manager
-            Destroy(gameObject); // Destroy the object as its already picked up by the player
+            if (homeStarterTool)
+            {
+                var saveManager = GameSaveManager.Instance;
+                if (saveManager == null || saveManager.HasCollectedHomeStarterTool(itemData.id) ||
+                    !InventoryManager.Instance.TryPickupHomeStarterTool(itemData))
+                {
+                    return;
+                }
+
+                saveManager.MarkHomeStarterToolCollected(itemData.id);
+            }
+            else
+            {
+                InventoryManager.Instance.Pickup(itemData);
+            }
+
+            Destroy(gameObject);
         }
 
         public InteractableType GetInteractableType()

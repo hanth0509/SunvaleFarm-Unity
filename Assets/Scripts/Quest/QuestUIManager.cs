@@ -12,7 +12,9 @@ public class QuestUIManager : MonoBehaviour
         public TextMeshProUGUI questTitleText;
         public TextMeshProUGUI questProgressText;
         public TextMeshProUGUI panelProgressText;
+        public TextMeshProUGUI panelExperienceRewardText;
         public GameObject panelCompletedHighlight;
+        public GameObject panelCompletedCheck;
         public Color OriginalPanelProgressColor { get; set; }
         public Color OriginalProgressColor { get; set; }
     }
@@ -62,6 +64,15 @@ public class QuestUIManager : MonoBehaviour
             questPanel.SetActive(true);
     }
 
+    public void UpdateExperienceReward(string questName, int reward)
+    {
+        foreach (var questUI in questUIElements)
+        {
+            if (questUI.questName == questName && questUI.panelExperienceRewardText != null)
+                questUI.panelExperienceRewardText.text = Mathf.Max(0, reward).ToString();
+        }
+    }
+
     public void UpdateQuestPanelProgress(string questName, int currentProgress, int targetAmount)
     {
         foreach (var questUI in questUIElements)
@@ -79,6 +90,8 @@ public class QuestUIManager : MonoBehaviour
 
             if (questUI.panelCompletedHighlight != null)
                 questUI.panelCompletedHighlight.SetActive(completed);
+            if (questUI.panelCompletedCheck != null)
+                questUI.panelCompletedCheck.SetActive(completed);
             return;
         }
     }

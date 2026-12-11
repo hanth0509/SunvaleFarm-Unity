@@ -214,6 +214,17 @@ namespace Inventory
             InventoryUIManager.Instance.UpdateInventoryUI();
         }
 
+        public bool TryPickupHomeStarterTool(ItemData tool)
+        {
+            if (_holdingItemSlot == null || _holdingItemSlot.EmptyItem())
+                _holdingItemSlot = new ItemSlot(tool);
+            else if (!PutBackItem(new ItemSlot(tool)))
+                return false;
+
+            InventoryUIManager.Instance.UpdateInventoryUI();
+            return true;
+        }
+
         /// <summary>
         /// Unload the current holding item
         /// </summary>

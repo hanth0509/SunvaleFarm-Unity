@@ -60,6 +60,7 @@ public class MainMenu : MonoBehaviour
 
 
             InventoryManager.Instance.Load(itemSlots, holdingItemSlot);
+            GameSaveManager.Instance.RestoreHomeStarterTools(saveData, itemSlots, holdingItemSlot);
 
             // Load farm
             if (saveData.farmSaveDatas != null)

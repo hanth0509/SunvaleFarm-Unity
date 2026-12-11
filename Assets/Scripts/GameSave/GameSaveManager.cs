@@ -5,6 +5,8 @@ using Inventory;
 using SceneTransition;
 using System;
 using System.IO;
+using System.Collections.Generic;
+using System.Runtime.Serialization;
 using System.Runtime.Serialization.Formatters.Binary;
 using UnityEngine;
 using Utilities;
@@ -20,6 +22,7 @@ namespace GameSave
         public GameTime gameTime;
         public float playtime;
         public PlayerStatusSave playerStatus;
+        [OptionalField] public int[] collectedHomeStarterTools;
 
         public GameSaveData(FarmBinarySaveData[] farmSaveDatas, ItemSaveData[] items, ItemSaveData holdingSlot, GameTime gameTime, float playtime, PlayerStatusSave playerStatus)
         {
@@ -29,6 +32,7 @@ namespace GameSave
             this.gameTime = gameTime;
             this.playtime = playtime;
             this.playerStatus = playerStatus;
+            collectedHomeStarterTools = null;
         }
     }
 
@@ -83,6 +87,34 @@ namespace GameSave
         private const string JSON_EXTENSION = ".json";
         private const string BINARY_EXTENSION = ".cropQuestSave";
         private static ItemCollection ItemCollection;
+        private readonly HashSet<int> collectedHomeStarterTools = new HashSet<int>();
+
+        public bool HasCollectedHomeStarterTool(int itemId) => collectedHomeStarterTools.Contains(itemId);
+        public void MarkHomeStarterToolCollected(int itemId) => collectedHomeStarterTools.Add(itemId);
+
+        public void RestoreHomeStarterTools(GameSaveData save, ItemSlot[] items, ItemSlot holdingSlot)
+        {
+            collectedHomeStarterTools.Clear();
+            if (save.collectedHomeStarterTools != null)
+            {
+                collectedHomeStarterTools.UnionWith(save.collectedHomeStarterTools);
+                return;
+            }
+
+            // Older saves only carry the inventory, so use it to identify starter tools already owned.
+            foreach (ItemSlot slot in items)
+                RestoreOwnedHomeStarterTool(slot);
+            RestoreOwnedHomeStarterTool(holdingSlot);
+        }
+
+        private void RestoreOwnedHomeStarterTool(ItemSlot slot)
+        {
+            if (slot?.ItemData is ToolData tool &&
+                (tool.toolType == ToolData.ToolType.Hoe || tool.toolType == ToolData.ToolType.WateringCan))
+            {
+                collectedHomeStarterTools.Add(tool.id);
+            }
+        }
 
         [Header("Item")]
         [Tooltip("Item datas")]
@@ -198,6 +230,8 @@ namespace GameSave
             float playtime = GameStateManager.Instance.PlayTime;
 
             GameSaveData saveData = new GameSaveData(farmSaves, items, holdingSlot, gameTime, playtime, GameManager.Instance.Player.PlayerStatus.StatusSave);
+            saveData.collectedHomeStarterTools = new int[collectedHomeStarterTools.Count];
+            collectedHomeStarterTools.CopyTo(saveData.collectedHomeStarterTools);
             return saveData;
         }
 

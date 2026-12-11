@@ -34,6 +34,8 @@ public class ShopItemSellPopupDetailUI : MonoBehaviour
         if (InventoryManager.Instance.RemoveItem(_productData.ItemData, quantity))
         {
             CurrencyManager.Instance.AddCurrency(itemPrice);
+            if (QuestManager.Instance != null)
+                QuestManager.Instance.RecordSale(quantity);
             shopManager.OpenSellShop();
             quantity = 1;
             this.gameObject.SetActive(false);

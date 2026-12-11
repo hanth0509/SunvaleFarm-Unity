@@ -46,6 +46,7 @@ public class GameManager : Singleton<GameManager>
     public void MainMenu()
     {
         GameStateManager.Instance.StopRecordTime();
+        SaveGameIfReady();
         SceneTransitionManager.Instance.DontEnablePlayer = true;
         SceneTransitionManager.Instance.SwitchScene(SceneLocation.MainMenu);
     }

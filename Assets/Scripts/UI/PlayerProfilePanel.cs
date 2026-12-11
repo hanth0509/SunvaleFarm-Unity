@@ -12,6 +12,7 @@ public sealed class PlayerProfilePanel : MonoBehaviour
     [SerializeField] private Image avatar;
     [SerializeField] private TMP_Text playerName;
     [SerializeField] private TMP_Text playerLevel;
+    [SerializeField] private TMP_Text experienceProgress;
     [SerializeField] private TMP_Text balance;
     [SerializeField] private TMP_Text date;
     [SerializeField] private TMP_Text clock;
@@ -159,10 +160,13 @@ public sealed class PlayerProfilePanel : MonoBehaviour
         var status = GameManager.Instance != null && GameManager.Instance.Player != null
             ? GameManager.Instance.Player.PlayerStatus
             : null;
-        playerLevel.text = status != null ? $"Lv. {status.Level}" : "";
+        var progression = status != null ? status.GetExperienceProgress() : default;
+        playerLevel.text = status != null ? $"Lv. {progression.Level}" : "";
+        if (experienceProgress != null)
+            experienceProgress.text = status != null ? $"{progression.CurrentXp}/{progression.RequiredXp} XP" : "";
         balance.text = CurrencyManager.Instance != null ? CurrencyManager.Instance.GetBalance().ToString() : "";
         var time = GameTimeManager.Instance != null ? GameTimeManager.Instance.GameTime : null;
-        date.text = time != null ? $"{time.CurrentSeason} {time.Day}" : "";
+        date.text = time != null ? $"Day {time.Day} of {time.CurrentSeason}" : "";
         clock.text = time != null ? time.TimeString() : "";
     }
 }
