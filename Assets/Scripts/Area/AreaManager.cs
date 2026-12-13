@@ -1,17 +1,29 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class AreaManager : MonoBehaviour
 {
     [SerializeField] private GameObject fences;
-    
+
+    private const int AreaPrice = 1000;
+
+    public void SetFenceGroup(GameObject fenceGroup)
+    {
+        fences = fenceGroup;
+    }
+
     public void BuyArea()
     {
-        if (CurrencyManager.Instance.CanAfford(1000))
+        var currency = CurrencyManager.Instance;
+        if (currency == null || fences == null)
         {
-            CurrencyManager.Instance.SpendCurrency(1000);
-            fences.SetActive(false);
+            Debug.LogWarning("Cannot claim the area without a currency manager and fence group.", this);
+            return;
         }
+
+        if (!fences.activeInHierarchy || !currency.CanAfford(AreaPrice))
+            return;
+
+        currency.SpendCurrency(AreaPrice);
+        fences.SetActive(false);
     }
 }
