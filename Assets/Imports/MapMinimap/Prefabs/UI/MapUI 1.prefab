@@ -597,6 +597,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   display_speed: 5
   map_zoom: 0
+  mapFrame: {fileID: 4933476035412000310}
 --- !u!114 &9168726929013496326
 MonoBehaviour:
   m_ObjectHideFlags: 0

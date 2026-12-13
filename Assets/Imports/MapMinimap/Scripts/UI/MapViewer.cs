@@ -34,6 +34,8 @@ namespace MapMinimap
         private RectTransform map_rect;
         private Vector2 panel_size;
         private Vector2 map_render_size;
+        private Vector2 fitted_map_size;
+        private Vector2 fit_viewport_size;
 
         private Vector3 world_pos;
         private float current_zoom; //Normalized 0 to 1
@@ -190,25 +192,42 @@ namespace MapMinimap
             }
         }
 
-        public void RefreshMap()
+        public void RefreshMap(float zoom = 0.5f, bool fitZoneOnOpen = false, RectTransform mapFrame = null)
         {
-            map_render_size = new Vector2(map_render.GetTextureSize().x, map_render.GetTextureSize().y);
+            var textureSize = map_render.GetTextureSize();
+            map_render_size = new Vector2(textureSize.x, textureSize.y);
             map_rect.sizeDelta = map_render_size;
             map_rect.anchoredPosition = Vector2.zero;
             panel_size = viewer_rect.rect.size;
-            current_zoom = 0.5f;
-            target_zoom = 0.5f;
-            current_pos = Vector2.zero;
-            target_pos = Vector2.zero;
-            
-            float min_scale = panel_size.y / map_render_size.y;
-            map_rect.localScale = Vector3.one * min_scale;
+            current_pos = target_pos = Vector2.zero;
+            fitted_map_size = Vector2.zero;
+            SetMapZoom(zoom);
             last_pos = ScreenToRectPos(Input.mousePosition);
 
-            //Update position
             UpdateMapPosition();
 
-            //Force Render now
+            var zone = MapZone.Get(world_pos);
+            if (fitZoneOnOpen && zone != null && zone.fitFullMapOnOpen && zone.map != null)
+            {
+                // The multi-resolution renderer applies the image aspect inside a square map rect.
+                map_render_size = Vector2.one * map_render.render_texture_size;
+                map_rect.sizeDelta = map_render_size;
+                float aspect = zone.map.width / (float)zone.map.height;
+                fitted_map_size = aspect >= 1f
+                    ? new Vector2(map_render_size.x, map_render_size.y / aspect)
+                    : new Vector2(map_render_size.x * aspect, map_render_size.y);
+                fit_viewport_size = panel_size;
+                if (mapFrame != null)
+                {
+                    mapFrame.sizeDelta += new Vector2(0f, 80f);
+                    mapFrame.ForceUpdateRectTransforms();
+                    // The transparent opening of the 1920 x 1080 frame sprite has a 62 px border.
+                    fit_viewport_size = Vector2.Scale(mapFrame.rect.size, new Vector2(1796f / 1920f, 956f / 1080f));
+                }
+                SetMapZoom(0f);
+                SetMapPosition(Vector2.zero);
+            }
+
             map_render.InitAndRender();
         }
 
@@ -296,13 +315,17 @@ namespace MapMinimap
             return rect_pos.x < size.x && rect_pos.x > -size.x && rect_pos.y < size.y && rect_pos.y > -size.y;
         }
 
+        internal bool FitsFullMap => fitted_map_size.y > 0f;
+
         public float GetPixelScale()
         {
             MapSettingsData settings = MapSettingsData.Get();
             float pixel_scale = 1f;
             if (settings != null)
             {
-                float min_scale = panel_size.y / map_render_size.y;
+                float min_scale = fitted_map_size.y > 0f
+                    ? Mathf.Min(fit_viewport_size.x / fitted_map_size.x, fit_viewport_size.y / fitted_map_size.y) * 0.98f
+                    : panel_size.y / map_render_size.y;
                 float max_scale = min_scale * settings.zoom_max;
                 pixel_scale = (1f - current_zoom) * min_scale + current_zoom * max_scale;
             }

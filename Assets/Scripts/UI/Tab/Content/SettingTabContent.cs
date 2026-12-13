@@ -26,7 +26,7 @@ namespace UI.Tab.Content
             view.transform.DOLocalMove(_viewPos, tweenDuration);
 
             view.alpha = 0f;
-            view.DOFade(1f, tweenDuration);
+            view.DOFade(1f, tweenDuration).SetLink(view.gameObject);
         }
 
         public override void Close()
@@ -34,7 +34,7 @@ namespace UI.Tab.Content
             view.transform.DOLocalMove(new Vector3(_viewPos.x, _viewPos.y + tweenDistance, _viewPos.z), tweenDuration);
 
             view.alpha = 1f;
-            view.DOFade(0f, tweenDuration).OnComplete(() => base.Close());
+            view.DOFade(0f, tweenDuration).SetLink(view.gameObject).OnComplete(() => base.Close());
         }
     }
 }

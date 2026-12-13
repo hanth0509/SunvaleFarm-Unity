@@ -15,6 +15,7 @@ namespace MapMinimap
     {
         public int zone_id;
         public Texture map;
+        public bool fitFullMapOnOpen;
 
         private BoxCollider collide;
 

@@ -60,10 +60,10 @@ namespace UI.Tab.Content
             _canvasGroups[1].alpha = 0f;
             _canvasGroups[2].alpha = 0f;
             _canvasGroups[3].alpha = 0f;
-            _canvasGroups[0].DOFade(1f, tweenDuration);
-            _canvasGroups[1].DOFade(1f, tweenDuration);
-            _canvasGroups[2].DOFade(1f, tweenDuration);
-            _canvasGroups[3].DOFade(1f, tweenDuration);
+            _canvasGroups[0].DOFade(1f, tweenDuration).SetLink(_canvasGroups[0].gameObject);
+            _canvasGroups[1].DOFade(1f, tweenDuration).SetLink(_canvasGroups[1].gameObject);
+            _canvasGroups[2].DOFade(1f, tweenDuration).SetLink(_canvasGroups[2].gameObject);
+            _canvasGroups[3].DOFade(1f, tweenDuration).SetLink(_canvasGroups[3].gameObject);
 
             staminaText.text = "Stamina: " + GameManager.Instance.Player.PlayerStatus.Stamina + "/" + GameManager.Instance.Player.PlayerStatus.MaxStamina;
             staminaBar.UpdateValues(0, GameManager.Instance.Player.PlayerStatus.MaxStamina);
@@ -78,13 +78,13 @@ namespace UI.Tab.Content
             _canvasGroups[1].alpha = 1f;
             _canvasGroups[2].alpha = 1f;
             _canvasGroups[3].alpha = 1f;
-            _canvasGroups[0].DOFade(0f, tweenDuration).OnComplete(() =>
+            _canvasGroups[0].DOFade(0f, tweenDuration).SetLink(_canvasGroups[0].gameObject).OnComplete(() =>
             {
                 base.Close();
             });
-            _canvasGroups[1].DOFade(0f, tweenDuration);
-            _canvasGroups[2].DOFade(0f, tweenDuration);
-            _canvasGroups[3].DOFade(0f, tweenDuration);
+            _canvasGroups[1].DOFade(0f, tweenDuration).SetLink(_canvasGroups[1].gameObject);
+            _canvasGroups[2].DOFade(0f, tweenDuration).SetLink(_canvasGroups[2].gameObject);
+            _canvasGroups[3].DOFade(0f, tweenDuration).SetLink(_canvasGroups[3].gameObject);
         }
     }
 

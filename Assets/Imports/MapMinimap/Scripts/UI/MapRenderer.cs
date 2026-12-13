@@ -28,6 +28,7 @@ namespace MapMinimap
         private RawImage image;
         private RectTransform rect;
         private RectTransform rect_child;
+        private Vector2 default_child_size;
         private Vector2Int texture_size;
         private float aspect_ratio = 1f;
         private float update_timer = 99f;
@@ -83,7 +84,8 @@ namespace MapMinimap
                     rect_child.transform.localRotation = Quaternion.identity;
                     rect_child.localScale = Vector3.one;
                     rect_child.anchoredPosition = Vector3.zero;
-                    rect_child.sizeDelta = rect.sizeDelta + Vector2.one * 2f;
+                    default_child_size = rect.sizeDelta + Vector2.one * 2f;
+                    rect_child.sizeDelta = default_child_size;
                     RawImage img = render.AddComponent<RawImage>();
                     img.material = image.material;
                     img.texture = image.texture;
@@ -185,6 +187,9 @@ namespace MapMinimap
                     if (render_size.x > render_size.y)
                         ascale = new Vector3(1f, 1f / aspect_ratio, 1f);
 
+                    Vector2 childSize = viewer.FitsFullMap ? rect.sizeDelta : default_child_size;
+                    if (rect_child.sizeDelta != childSize)
+                        rect_child.sizeDelta = childSize;
                     rect_child.anchoredPosition = viewer.GetPixelPos();
                     rect_child.localScale = ascale * 2f / factor_scale;
                     render_size = render_size * factor_scale * 0.5f;

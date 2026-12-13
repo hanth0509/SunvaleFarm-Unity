@@ -100,7 +100,7 @@ namespace UI.UIScreen
             OnStart?.Invoke();
             OnStart.RemoveAllListeners();
             _canvasGroup.alpha = alphaIn;
-            _fadeTween = _canvasGroup.DOFade(alphaOut, fadeDuration).SetEase(Ease.Linear).OnComplete(() => {
+            _fadeTween = _canvasGroup.DOFade(alphaOut, fadeDuration).SetLink(_canvasGroup.gameObject).SetEase(Ease.Linear).OnComplete(() => {
                 // Finish events invoke
                 OnFinish?.Invoke();
                 OnFinish.RemoveAllListeners();

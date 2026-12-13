@@ -34,8 +34,8 @@ namespace UI.Tab.Content
 
             titleCanvas.alpha = 0f;
             scrollView.alpha = 0f;
-            titleCanvas.DOFade(1f, tweenDuration);
-            scrollView.DOFade(1f, tweenDuration);
+            titleCanvas.DOFade(1f, tweenDuration).SetLink(titleCanvas.gameObject);
+            scrollView.DOFade(1f, tweenDuration).SetLink(scrollView.gameObject);
         }
 
         public override void Close()
@@ -46,8 +46,8 @@ namespace UI.Tab.Content
 
             titleCanvas.alpha = 1f;
             scrollView.alpha = 1f;
-            titleCanvas.DOFade(0f, tweenDuration).OnComplete(() => base.Close());
-            scrollView.DOFade(0f, tweenDuration);
+            titleCanvas.DOFade(0f, tweenDuration).SetLink(titleCanvas.gameObject).OnComplete(() => base.Close());
+            scrollView.DOFade(0f, tweenDuration).SetLink(scrollView.gameObject);
         }
 
         public void Sort()

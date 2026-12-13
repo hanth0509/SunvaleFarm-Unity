@@ -13,6 +13,8 @@ namespace MapMinimap
     public class MapUI : UIPanel
     {
         public float map_zoom = 0.5f;
+        [SerializeField] private RectTransform mapFrame;
+        private Vector2 defaultMapFrameSize;
 
         public UnityAction<Vector2> onClick; //Vector2 is the map position -1 to 1
 
@@ -27,6 +29,8 @@ namespace MapMinimap
             _instance = this;
             canvas = GetComponent<Canvas>();
             viewer = GetComponentInChildren<MapViewer>();
+            if (mapFrame != null)
+                defaultMapFrameSize = mapFrame.sizeDelta;
 
             Hide(true);
         }
@@ -67,8 +71,9 @@ namespace MapMinimap
         public override void Show(bool instant = false)
         {
             base.Show(instant);
-            viewer.RefreshMap();
-            viewer.SetMapZoom(map_zoom);
+            if (mapFrame != null)
+                mapFrame.sizeDelta = defaultMapFrameSize;
+            viewer.RefreshMap(map_zoom, fitZoneOnOpen: true, mapFrame: mapFrame);
         }
 
         public MapViewer GetViewer()

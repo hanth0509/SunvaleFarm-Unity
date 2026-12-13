@@ -40,7 +40,7 @@ namespace UI.GameSave
                 transform.DOMove(pos, _duration);
 
                 _canvasGroup.alpha = 1f;
-                _canvasGroup.DOFade(0f, _duration).OnComplete(() =>
+                _canvasGroup.DOFade(0f, _duration).SetLink(_canvasGroup.gameObject).OnComplete(() =>
                 {
                     gameObject.SetActive(v);
                 });
@@ -65,7 +65,7 @@ namespace UI.GameSave
                 transform.DOMove(_originalPosition, _duration);
 
                 _canvasGroup.alpha = 0f;
-                _canvasGroup.DOFade(1f, _duration);
+                _canvasGroup.DOFade(1f, _duration).SetLink(_canvasGroup.gameObject);
             }
         }
     }

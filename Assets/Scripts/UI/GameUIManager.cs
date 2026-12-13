@@ -39,11 +39,8 @@ public class GameUIManager : Singleton<GameUIManager>, ITimeChecker
     [SerializeField] private PlayerProfilePanel playerProfilePanel;
     [SerializeField] private TMP_Text playerLevelText;
 
-    private RectTransform experienceFill;
     private TextMeshProUGUI experienceGainText;
-    private Sequence experienceFillAnimation;
     private Sequence experienceGainAnimation;
-    private int displayedExperienceLevel;
     private long displayedExperienceGain;
 
     public void ShowExperienceGain(int amount)
@@ -52,21 +49,9 @@ public class GameUIManager : Singleton<GameUIManager>, ITimeChecker
         if (status == null || amount <= 0 || playerNameText == null)
             return;
 
-        var (level, currentXp, requiredXp) = status.GetExperienceProgress();
-        if (experienceFill == null)
-            InitializeExperienceHud(status);
-
-        experienceFillAnimation?.Kill();
-        experienceFillAnimation = DOTween.Sequence().SetUpdate(true).SetLink(experienceFill.gameObject);
-        if (level > displayedExperienceLevel)
-        {
-            experienceFillAnimation.Append(AnimateExperienceFill(1f, .25f));
-            experienceFillAnimation.AppendCallback(() => SetExperienceFill(0f));
-        }
-        displayedExperienceLevel = level;
-        if (playerLevelText != null)
-            playerLevelText.text = level.ToString();
-        experienceFillAnimation.Append(AnimateExperienceFill((float)currentXp / requiredXp, .5f));
+        UpdateLevelBadge(status);
+        if (experienceGainText == null)
+            CreateExperienceGainLabel();
 
         RectTransform gain = experienceGainText.rectTransform;
         displayedExperienceGain = gain.gameObject.activeSelf ? displayedExperienceGain + amount : amount;
@@ -83,47 +68,18 @@ public class GameUIManager : Singleton<GameUIManager>, ITimeChecker
         experienceGainAnimation.OnComplete(() => gain.gameObject.SetActive(false));
     }
 
-    private void InitializeExperienceHud(PlayerStatus status)
+    private void UpdateLevelBadge(PlayerStatus status)
     {
-        if (playerNameText == null || status == null)
-            return;
-
-        CreateExperienceHud();
-        var (level, currentXp, requiredXp) = status.GetExperienceProgress();
-        displayedExperienceLevel = level;
-        if (playerLevelText != null)
-            playerLevelText.text = level.ToString();
-        SetExperienceFill((float)currentXp / requiredXp);
+        if (playerLevelText != null && status != null)
+            playerLevelText.text = status.Level.ToString();
     }
 
-    private Tween AnimateExperienceFill(float progress, float duration)
+    private void CreateExperienceGainLabel()
     {
-        return DOTween.To(() => experienceFill.anchorMax.x, SetExperienceFill, progress, duration)
-            .SetEase(Ease.OutCubic);
-    }
-
-    private void SetExperienceFill(float progress)
-    {
-        experienceFill.anchorMax = new Vector2(Mathf.Clamp01(progress), 1f);
-    }
-
-    private void CreateExperienceHud()
-    {
-        if (experienceFill != null)
-            return;
-
-        Image track = CreateExperienceBar("HUD XP Track", playerNameText.rectTransform, new Color32(33, 44, 29, 255));
-        RectTransform trackRect = track.rectTransform;
-        trackRect.anchorMin = trackRect.anchorMax = Vector2.zero;
-        trackRect.pivot = Vector2.zero;
-        trackRect.anchoredPosition = new Vector2(0f, 1f);
-        trackRect.sizeDelta = new Vector2(145f, 10f);
-        experienceFill = CreateExperienceBar("XP Fill", trackRect, new Color32(255, 204, 79, 255)).rectTransform;
-
         var label = new GameObject("XP Gain", typeof(RectTransform), typeof(TextMeshProUGUI));
         experienceGainText = label.GetComponent<TextMeshProUGUI>();
         RectTransform rect = experienceGainText.rectTransform;
-        rect.SetParent(trackRect, false);
+        rect.SetParent(playerNameText.rectTransform, false);
         rect.anchorMin = rect.anchorMax = Vector2.zero;
         rect.pivot = new Vector2(0f, .5f);
         rect.sizeDelta = new Vector2(180f, 40f);
@@ -138,20 +94,6 @@ public class GameUIManager : Singleton<GameUIManager>, ITimeChecker
         outline.effectColor = new Color32(32, 31, 21, 255);
         outline.effectDistance = new Vector2(2f, -2f);
         label.SetActive(false);
-    }
-
-    private static Image CreateExperienceBar(string name, RectTransform parent, Color color)
-    {
-        var bar = new GameObject(name, typeof(RectTransform), typeof(Image));
-        Image image = bar.GetComponent<Image>();
-        image.color = color;
-        image.raycastTarget = false;
-        RectTransform rect = image.rectTransform;
-        rect.SetParent(parent, false);
-        rect.anchorMin = Vector2.zero;
-        rect.anchorMax = Vector2.one;
-        rect.offsetMin = rect.offsetMax = Vector2.zero;
-        return image;
     }
 
     protected override void AwakeSingleton()
@@ -169,7 +111,7 @@ public class GameUIManager : Singleton<GameUIManager>, ITimeChecker
         }
         var status = GameManager.Instance.Player.PlayerStatus;
         UpdatePlayerStatusUI(status);
-        InitializeExperienceHud(status);
+        UpdateLevelBadge(status);
     }
 
     public void UpdateEquipedItem(ItemSlot data)

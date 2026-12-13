@@ -83,10 +83,10 @@ public class MainMenu : MonoBehaviour
     {
         settingContainer.gameObject.SetActive(true);
         settingContainer.alpha = 0f;
-        settingContainer.DOFade(1f, tweenDuration);
+        settingContainer.DOFade(1f, tweenDuration).SetLink(settingContainer.gameObject);
 
         mainMenuContainer.alpha = 1f;
-        mainMenuContainer.DOFade(0f, tweenDuration).OnComplete(() =>
+        mainMenuContainer.DOFade(0f, tweenDuration).SetLink(mainMenuContainer.gameObject).OnComplete(() =>
         {
             mainMenuContainer.gameObject.SetActive(false);
         });
@@ -95,11 +95,11 @@ public class MainMenu : MonoBehaviour
     public void CloseSetting()
     {
         settingContainer.alpha = 1f;
-        settingContainer.DOFade(0f, tweenDuration).OnComplete(() => settingContainer.gameObject.SetActive(false));
+        settingContainer.DOFade(0f, tweenDuration).SetLink(settingContainer.gameObject).OnComplete(() => settingContainer.gameObject.SetActive(false));
 
         mainMenuContainer.gameObject.SetActive(true);
         mainMenuContainer.alpha = 0f;
-        mainMenuContainer.DOFade(1f, tweenDuration);
+        mainMenuContainer.DOFade(1f, tweenDuration).SetLink(mainMenuContainer.gameObject);
         settingBackButton?.ResetUI();
     }
 

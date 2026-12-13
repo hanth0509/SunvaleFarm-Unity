@@ -45,7 +45,7 @@ namespace UI
         {
             _image.DOColor(hoverColor, tweenDuration).SetEase(Ease.Linear);
             _canvasGroup.alpha = _alpha;
-            _canvasGroup.DOFade(1f, tweenDuration).SetEase(Ease.Linear);
+            _canvasGroup.DOFade(1f, tweenDuration).SetLink(_canvasGroup.gameObject).SetEase(Ease.Linear);
             transform.localScale = _scale * hoverScaleMultiplier;
 
             AudioManager.Instance.PlaySFX(AudioManager.Instance.menuSelect);
@@ -55,7 +55,7 @@ namespace UI
         {
             _image.DOColor(_color, tweenDuration).SetEase(Ease.Linear);
             _canvasGroup.alpha = 1f;
-            _canvasGroup.DOFade(_alpha, tweenDuration).SetEase(Ease.Linear);
+            _canvasGroup.DOFade(_alpha, tweenDuration).SetLink(_canvasGroup.gameObject).SetEase(Ease.Linear);
             transform.localScale = _scale;
         }
     }

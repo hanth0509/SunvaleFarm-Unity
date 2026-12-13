@@ -53401,7 +53401,7 @@ PrefabInstance:
     - target: {fileID: 8711973383798143, guid: d865856dfc80a204e90010990eab4835, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: fc78e23e23dbd4a6481cd1abe0d43136,
+      objectReference: {fileID: 21300000, guid: 99d6cf628cb64f2fad7443a1f850f171,
         type: 3}
     - target: {fileID: 236508835518355141, guid: d865856dfc80a204e90010990eab4835,
         type: 3}
@@ -53462,7 +53462,7 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: bf689138e7b664716b8f287539778451,
+      objectReference: {fileID: 21300000, guid: a183ba7940754a49adafcef8dd98e215,
         type: 3}
     - target: {fileID: 3908342537919359221, guid: d865856dfc80a204e90010990eab4835,
         type: 3}
@@ -53629,7 +53629,7 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: ea6efb6b9e95e4f6d8d4ebd14e1aec3a,
+      objectReference: {fileID: 21300000, guid: 5415d15b751549f68ffa6961205b26f2,
         type: 3}
     - target: {fileID: 8711973383798143, guid: d865856dfc80a204e90010990eab4835,
         type: 3}
@@ -53956,6 +53956,30 @@ PrefabInstance:
       propertyPath: m_Sprite
       value:
       objectReference: {fileID: -2413806693520163455, guid: 2522aa088115055419260ac45c3876f1, type: 3}
+    - target: {fileID: 214712594053156423, guid: d865856dfc80a204e90010990eab4835, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 94
+      objectReference: {fileID: 0}
+    - target: {fileID: 214712594053156423, guid: d865856dfc80a204e90010990eab4835, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 94
+      objectReference: {fileID: 0}
+    - target: {fileID: 1992665158922044360, guid: d865856dfc80a204e90010990eab4835, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 140
+      objectReference: {fileID: 0}
+    - target: {fileID: 1992665158922044360, guid: d865856dfc80a204e90010990eab4835, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 140
+      objectReference: {fileID: 0}
+    - target: {fileID: 5950931571737219865, guid: d865856dfc80a204e90010990eab4835, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 88
+      objectReference: {fileID: 0}
+    - target: {fileID: 5950931571737219865, guid: d865856dfc80a204e90010990eab4835, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 88
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 8012748417006055638, guid: d865856dfc80a204e90010990eab4835, type: 3}
