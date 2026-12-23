@@ -6,6 +6,7 @@ using Inventory.UI;
 using MapMinimap;
 using System;
 using System.Collections;
+using System.Globalization;
 using TMPro;
 using UI;
 using UnityEngine;
@@ -38,62 +39,24 @@ public class GameUIManager : Singleton<GameUIManager>, ITimeChecker
     [SerializeField] private GameObject playMenu;
     [SerializeField] private PlayerProfilePanel playerProfilePanel;
     [SerializeField] private TMP_Text playerLevelText;
-
-    private TextMeshProUGUI experienceGainText;
-    private Sequence experienceGainAnimation;
-    private long displayedExperienceGain;
+    [SerializeField] private Image playerExperienceFill;
 
     public void ShowExperienceGain(int amount)
     {
-        var status = GameManager.Instance?.Player?.PlayerStatus;
-        if (status == null || amount <= 0 || playerNameText == null)
+        if (amount > 0)
+            RefreshProgression(GameManager.Instance?.Player?.PlayerStatus);
+    }
+
+    private void RefreshProgression(PlayerStatus status)
+    {
+        if (status == null)
             return;
 
-        UpdateLevelBadge(status);
-        if (experienceGainText == null)
-            CreateExperienceGainLabel();
-
-        RectTransform gain = experienceGainText.rectTransform;
-        displayedExperienceGain = gain.gameObject.activeSelf ? displayedExperienceGain + amount : amount;
-        experienceGainAnimation?.Kill();
-        experienceGainText.text = $"+{displayedExperienceGain} XP";
-        experienceGainText.alpha = 1f;
-        Vector2 gainStart = new Vector2(154f, 3f);
-        gain.anchoredPosition = gainStart;
-        gain.gameObject.SetActive(true);
-        experienceGainAnimation = DOTween.Sequence().SetUpdate(true).SetLink(gain.gameObject);
-        experienceGainAnimation.Append(gain.DOAnchorPosY(gainStart.y + 24f, .45f).SetEase(Ease.OutCubic));
-        experienceGainAnimation.AppendInterval(.7f);
-        experienceGainAnimation.Append(experienceGainText.DOFade(0f, .3f));
-        experienceGainAnimation.OnComplete(() => gain.gameObject.SetActive(false));
-    }
-
-    private void UpdateLevelBadge(PlayerStatus status)
-    {
-        if (playerLevelText != null && status != null)
-            playerLevelText.text = status.Level.ToString();
-    }
-
-    private void CreateExperienceGainLabel()
-    {
-        var label = new GameObject("XP Gain", typeof(RectTransform), typeof(TextMeshProUGUI));
-        experienceGainText = label.GetComponent<TextMeshProUGUI>();
-        RectTransform rect = experienceGainText.rectTransform;
-        rect.SetParent(playerNameText.rectTransform, false);
-        rect.anchorMin = rect.anchorMax = Vector2.zero;
-        rect.pivot = new Vector2(0f, .5f);
-        rect.sizeDelta = new Vector2(180f, 40f);
-        experienceGainText.font = playerNameText.font;
-        experienceGainText.fontSize = 32f;
-        experienceGainText.fontStyle = FontStyles.Bold;
-        experienceGainText.alignment = TextAlignmentOptions.MidlineLeft;
-        experienceGainText.color = new Color32(255, 224, 121, 255);
-        experienceGainText.raycastTarget = false;
-
-        var outline = label.AddComponent<Outline>();
-        outline.effectColor = new Color32(32, 31, 21, 255);
-        outline.effectDistance = new Vector2(2f, -2f);
-        label.SetActive(false);
+        var progression = status.GetExperienceProgress();
+        if (playerLevelText != null)
+            playerLevelText.text = progression.Level.ToString();
+        if (playerExperienceFill != null)
+            playerExperienceFill.fillAmount = Mathf.Clamp01(progression.CurrentXp / (float)progression.RequiredXp);
     }
 
     protected override void AwakeSingleton()
@@ -111,7 +74,6 @@ public class GameUIManager : Singleton<GameUIManager>, ITimeChecker
         }
         var status = GameManager.Instance.Player.PlayerStatus;
         UpdatePlayerStatusUI(status);
-        UpdateLevelBadge(status);
     }
 
     public void UpdateEquipedItem(ItemSlot data)
@@ -146,6 +108,7 @@ public class GameUIManager : Singleton<GameUIManager>, ITimeChecker
 
     public void UpdatePlayerStatusUI(PlayerStatus playerStatus)
     {
+        RefreshProgression(playerStatus);
         staminaProgress.UpdateValues(0, playerStatus.MaxStamina);
 
         staminaProgress.UpdateValue(playerStatus.Stamina);
@@ -161,9 +124,10 @@ public class GameUIManager : Singleton<GameUIManager>, ITimeChecker
     }
     public void UpdateCurrencyUI()
     {
-        currencyText.text = CurrencyManager.Instance.GetBalance().ToString();
-        currencyShopText.text = CurrencyManager.Instance.GetBalance().ToString();
-        currencyShopSellText.text = CurrencyManager.Instance.GetBalance().ToString();
+        int balance = CurrencyManager.Instance.GetBalance();
+        currencyText.text = balance.ToString("N0", CultureInfo.InvariantCulture);
+        currencyShopText.text = balance.ToString();
+        currencyShopSellText.text = currencyShopText.text;
     }
 
     public void OpenPlayMenu()
