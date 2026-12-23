@@ -36,6 +36,7 @@ namespace MapMinimap
         private Vector2 map_render_size;
         private Vector2 fitted_map_size;
         private Vector2 fit_viewport_size;
+        private bool cover_viewport;
 
         private Vector3 world_pos;
         private float current_zoom; //Normalized 0 to 1
@@ -60,7 +61,8 @@ namespace MapMinimap
 
         private void Start()
         {
-            RefreshMap();
+            if (map_render_size == Vector2.zero)
+                RefreshMap();
         }
 
         void Update()
@@ -100,6 +102,11 @@ namespace MapMinimap
 
             //Set position
             float pixel_scale = GetPixelScale();
+            if (cover_viewport)
+            {
+                current_pos = ClampToCoveredViewport(current_pos, pixel_scale);
+                target_pos = ClampToCoveredViewport(target_pos, pixel_scale);
+            }
             Vector2 anchor_pos = -current_pos * pixel_scale * map_render_size / 2f;
             map_rect.anchoredPosition = anchor_pos;
             map_rect.localScale = Vector3.one * pixel_scale;
@@ -192,7 +199,8 @@ namespace MapMinimap
             }
         }
 
-        public void RefreshMap(float zoom = 0.5f, bool fitZoneOnOpen = false, RectTransform mapFrame = null)
+        public void RefreshMap(float zoom = 0.5f, bool fitZoneOnOpen = false, RectTransform mapFrame = null,
+            bool compactFrame = false, bool coverFrame = false)
         {
             var textureSize = map_render.GetTextureSize();
             map_render_size = new Vector2(textureSize.x, textureSize.y);
@@ -201,14 +209,16 @@ namespace MapMinimap
             panel_size = viewer_rect.rect.size;
             current_pos = target_pos = Vector2.zero;
             fitted_map_size = Vector2.zero;
+            cover_viewport = false;
             SetMapZoom(zoom);
             last_pos = ScreenToRectPos(Input.mousePosition);
 
             UpdateMapPosition();
 
             var zone = MapZone.Get(world_pos);
-            if (fitZoneOnOpen && zone != null && zone.fitFullMapOnOpen && zone.map != null)
+            if (fitZoneOnOpen && zone != null && zone.map != null && (zone.fitFullMapOnOpen || coverFrame))
             {
+                cover_viewport = coverFrame;
                 // The multi-resolution renderer applies the image aspect inside a square map rect.
                 map_render_size = Vector2.one * map_render.render_texture_size;
                 map_rect.sizeDelta = map_render_size;
@@ -219,13 +229,21 @@ namespace MapMinimap
                 fit_viewport_size = panel_size;
                 if (mapFrame != null)
                 {
-                    mapFrame.sizeDelta += new Vector2(0f, 80f);
+                    if (!coverFrame)
+                        mapFrame.sizeDelta += new Vector2(0f, 80f);
                     mapFrame.ForceUpdateRectTransforms();
                     // The transparent opening of the 1920 x 1080 frame sprite has a 62 px border.
                     fit_viewport_size = Vector2.Scale(mapFrame.rect.size, new Vector2(1796f / 1920f, 956f / 1080f));
+                    if (compactFrame)
+                    {
+                        float fittedWidth = Mathf.Min(fit_viewport_size.x, fit_viewport_size.y * aspect);
+                        mapFrame.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, fittedWidth * 1920f / 1796f);
+                        mapFrame.ForceUpdateRectTransforms();
+                        fit_viewport_size.x = fittedWidth;
+                    }
                 }
                 SetMapZoom(0f);
-                SetMapPosition(Vector2.zero);
+                SetMapPosition(coverFrame ? ClampToCoveredViewport(current_pos, GetPixelScale()) : Vector2.zero);
             }
 
             map_render.InitAndRender();
@@ -317,15 +335,26 @@ namespace MapMinimap
 
         internal bool FitsFullMap => fitted_map_size.y > 0f;
 
+        private Vector2 ClampToCoveredViewport(Vector2 position, float pixelScale)
+        {
+            Vector2 imageSize = fitted_map_size * pixelScale;
+            Vector2 limit = Vector2.Max(Vector2.zero, Vector2.one - fit_viewport_size / imageSize);
+            return new Vector2(Mathf.Clamp(position.x, -limit.x, limit.x),
+                Mathf.Clamp(position.y, -limit.y, limit.y));
+        }
+
         public float GetPixelScale()
         {
             MapSettingsData settings = MapSettingsData.Get();
             float pixel_scale = 1f;
             if (settings != null)
             {
-                float min_scale = fitted_map_size.y > 0f
-                    ? Mathf.Min(fit_viewport_size.x / fitted_map_size.x, fit_viewport_size.y / fitted_map_size.y) * 0.98f
-                    : panel_size.y / map_render_size.y;
+                float min_scale = panel_size.y / map_render_size.y;
+                if (fitted_map_size.y > 0f)
+                {
+                    Vector2 fit = fit_viewport_size / fitted_map_size;
+                    min_scale = cover_viewport ? Mathf.Max(fit.x, fit.y) * 1.002f : Mathf.Min(fit.x, fit.y) * .98f;
+                }
                 float max_scale = min_scale * settings.zoom_max;
                 pixel_scale = (1f - current_zoom) * min_scale + current_zoom * max_scale;
             }

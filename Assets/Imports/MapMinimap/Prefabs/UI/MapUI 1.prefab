@@ -598,6 +598,7 @@ MonoBehaviour:
   display_speed: 5
   map_zoom: 0
   mapFrame: {fileID: 4933476035412000310}
+  homeCloseSprite: {fileID: 21300000, guid: b944c616ecb948a8b3d87f7439334561, type: 3}
 --- !u!114 &9168726929013496326
 MonoBehaviour:
   m_ObjectHideFlags: 0

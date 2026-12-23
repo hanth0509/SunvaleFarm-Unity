@@ -168,13 +168,28 @@ public class GameUIManager : Singleton<GameUIManager>, ITimeChecker
 
     public void OpenPlayMenu()
     {
+        playMenu.transform.DOKill();
         playMenu.SetActive(true);
         playMenu.transform.DOLocalMoveX(-300, 0.5f).SetEase(Ease.OutCubic); // Di chuyển sang vị trí 0 trong 0.5s với hiệu ứng Ease.OutCubic
     }
 
     public void ClosePlayMenu()
     {
+        playMenu.transform.DOKill();
         playMenu.transform.DOLocalMoveX(300, 0.5f).SetEase(Ease.OutCubic).onComplete = () => playMenu.SetActive(false); // Di chuyển sang vị trí 0 trong 0.5s với hiệu ứng Ease.OutCubic
+    }
+
+    public void ClosePlayMenuImmediately()
+    {
+        if (playMenu == null)
+            return;
+
+        Transform menuTransform = playMenu.transform;
+        menuTransform.DOKill();
+        Vector3 position = menuTransform.localPosition;
+        position.x = 300f;
+        menuTransform.localPosition = position;
+        playMenu.SetActive(false);
     }
 
     public void OpenMyInfo()

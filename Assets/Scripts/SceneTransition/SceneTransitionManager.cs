@@ -82,6 +82,9 @@ namespace SceneTransition
         /// <param name="location"></param>
         public void SwitchScene(SceneLocation location)
         {
+            if (GameUIManager.Instance != null)
+                GameUIManager.Instance.ClosePlayMenuImmediately();
+
             loadingSlider.value = 0;
             // In case there is any left over pickable item set to DontDestroy (Player hold before)
             // Need to destroy to prevent it stay change player switch scene
