@@ -58,6 +58,9 @@ namespace Farming
 
         private void OnDestroy()
         {
+            if (gameObject.scene.name == "SunvaleFarmPreview")
+                return;
+
             // Save the data before destroy
             if(!doNotSave)
                 FarmLandSaveManager.Instance.Save(SaveData);
@@ -94,6 +97,9 @@ namespace Farming
         {
             if(_dirtRenderer == null) _dirtRenderer = hoeDirt.GetComponent<Renderer>();
             SwitchState(currentState);
+
+            if (gameObject.scene.name == "SunvaleFarmPreview")
+                return;
 
             StartCoroutine(OutlineHelper.InitializeOutline(outline));
 
