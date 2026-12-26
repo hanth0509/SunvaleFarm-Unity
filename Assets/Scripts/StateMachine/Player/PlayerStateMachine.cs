@@ -218,6 +218,9 @@ namespace StateMachine.Player
 
         public bool Sleeping { get; set; } = false;
         private bool _pause = false;
+        private int _openMenus;
+        private bool _restoreJoystick;
+        private bool IsPaused => _pause || _openMenus > 0;
 
         #region Debug Properties
         /// <summary>
@@ -295,7 +298,7 @@ namespace StateMachine.Player
 
         private void Update()
         {
-            if (_pause) return;
+            if (IsPaused) return;
 
             JoyStickMove();
             OnRotate();
@@ -317,17 +320,55 @@ namespace StateMachine.Player
         }
         public void Disable()
         {
-            EquipController.enabled = false;
-            _inputControls.CharacterControls.Disable(); // Disable when object is not active to not listen to any events
             _pause = true;
-            _animator.speed = 0;
+            UpdateControlState();
         }
         public void Enable()
         {
-            EquipController.enabled = true;
-            _inputControls.CharacterControls.Enable(); // Enable to listen to the events
             _pause = false;
-            _animator.speed = 1f;
+            UpdateControlState();
+        }
+
+        // PlayMenu can still be sliding out while Settings is already open.
+        public void AcquireMenuLock()
+        {
+            if (++_openMenus > 1) return;
+
+            _restoreJoystick = _fixedJoystick != null && _fixedJoystick.enabled;
+            if (_restoreJoystick)
+            {
+                _fixedJoystick.OnPointerUp(null);
+                _fixedJoystick.enabled = false;
+            }
+            UpdateControlState();
+        }
+
+        public void ReleaseMenuLock()
+        {
+            if (_openMenus == 0) return;
+            if (--_openMenus > 0) return;
+
+            if (_restoreJoystick && _fixedJoystick != null)
+                _fixedJoystick.enabled = true;
+            UpdateControlState();
+        }
+
+        private void UpdateControlState()
+        {
+            bool paused = IsPaused;
+            EquipController.enabled = !paused;
+            _animator.speed = paused ? 0f : 1f;
+
+            if (paused)
+            {
+                _inputControls.CharacterControls.Disable();
+                _jumpInputPress = false;
+                _pickupInputPress = false;
+                _interactInputPress = false;
+                return;
+            }
+
+            _inputControls.CharacterControls.Enable();
         }
 
         private void InitializeJumpValues()
@@ -408,17 +449,17 @@ namespace StateMachine.Player
 
         public void JoyStickJump(bool cd)
         {
-            _jumpInputPress = cd;
+            _jumpInputPress = cd && !IsPaused;
             _requireJumpAgain = false; // Make it false when player is pressing the jump button
         }
 
         public void JoyStickPickup(bool cd)
         {
-            _pickupInputPress = cd;
+            _pickupInputPress = cd && !IsPaused;
         }
         public void JoyStickInteract(bool cd)
         {
-            _interactInputPress = cd;
+            _interactInputPress = cd && !IsPaused;
         }
         #endregion
     }

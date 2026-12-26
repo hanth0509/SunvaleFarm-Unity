@@ -658,6 +658,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   mainMenuContainer: {fileID: 45686478}
   settingContainer: {fileID: 778460811}
+  playLabel: {fileID: 1563966945}
   settingBackButton: {fileID: 2020383497}
   tweenDuration: 0.15
 --- !u!4 &274274297
@@ -2759,6 +2760,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_text
       value: Version 1.0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6148221188471513157, guid: 338075565c6ffd74ba081e9f33d72565,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 28
       objectReference: {fileID: 0}
     - target: {fileID: 5158301254879347172, guid: 338075565c6ffd74ba081e9f33d72565,
         type: 3}

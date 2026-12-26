@@ -37,6 +37,8 @@ public class GameUIManager : Singleton<GameUIManager>, ITimeChecker
 
     [Header("Play Menu")]
     [SerializeField] private GameObject playMenu;
+    [SerializeField] private RectTransform playMenuPanel;
+    [SerializeField] private GameObject playMenuDimmed;
     [SerializeField] private PlayerProfilePanel playerProfilePanel;
     [SerializeField] private TMP_Text playerLevelText;
     [SerializeField] private Image playerExperienceFill;
@@ -132,15 +134,19 @@ public class GameUIManager : Singleton<GameUIManager>, ITimeChecker
 
     public void OpenPlayMenu()
     {
-        playMenu.transform.DOKill();
+        playMenuPanel.DOKill();
+        if (!playMenu.activeSelf)
+            playMenuPanel.anchoredPosition = new Vector2(playMenuPanel.rect.width / 2f, playMenuPanel.anchoredPosition.y);
+        playMenuDimmed.SetActive(true);
         playMenu.SetActive(true);
-        playMenu.transform.DOLocalMoveX(-300, 0.5f).SetEase(Ease.OutCubic); // Di chuyển sang vị trí 0 trong 0.5s với hiệu ứng Ease.OutCubic
+        playMenuPanel.DOAnchorPosX(-playMenuPanel.rect.width / 2f, 0.5f).SetEase(Ease.OutCubic);
     }
 
     public void ClosePlayMenu()
     {
-        playMenu.transform.DOKill();
-        playMenu.transform.DOLocalMoveX(300, 0.5f).SetEase(Ease.OutCubic).onComplete = () => playMenu.SetActive(false); // Di chuyển sang vị trí 0 trong 0.5s với hiệu ứng Ease.OutCubic
+        playMenuDimmed.SetActive(false);
+        playMenuPanel.DOKill();
+        playMenuPanel.DOAnchorPosX(playMenuPanel.rect.width / 2f, 0.5f).SetEase(Ease.OutCubic).OnComplete(() => playMenu.SetActive(false));
     }
 
     public void ClosePlayMenuImmediately()
@@ -148,11 +154,7 @@ public class GameUIManager : Singleton<GameUIManager>, ITimeChecker
         if (playMenu == null)
             return;
 
-        Transform menuTransform = playMenu.transform;
-        menuTransform.DOKill();
-        Vector3 position = menuTransform.localPosition;
-        position.x = 300f;
-        menuTransform.localPosition = position;
+        playMenuPanel.DOKill();
         playMenu.SetActive(false);
     }
 
