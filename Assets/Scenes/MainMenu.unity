@@ -2756,15 +2756,15 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3355684719579165924, guid: 338075565c6ffd74ba081e9f33d72565,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3436318114729546085, guid: 338075565c6ffd74ba081e9f33d72565,
         type: 3}
       propertyPath: m_text
       value: Version 1.0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6148221188471513157, guid: 338075565c6ffd74ba081e9f33d72565,
-        type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 28
       objectReference: {fileID: 0}
     - target: {fileID: 5158301254879347172, guid: 338075565c6ffd74ba081e9f33d72565,
         type: 3}
@@ -2805,6 +2805,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -95.77
+      objectReference: {fileID: 0}
+    - target: {fileID: 6148221188471513157, guid: 338075565c6ffd74ba081e9f33d72565,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 28
       objectReference: {fileID: 0}
     - target: {fileID: 6652363214054439167, guid: 338075565c6ffd74ba081e9f33d72565,
         type: 3}
