@@ -40,6 +40,9 @@ namespace Item
         /// Original attached transform rotation (Use to reset the transform)
         /// </summary>
         private Quaternion _attachRot;
+        private bool _selected;
+        private bool _tutorialHighlight;
+        public bool TutorialPickupBlocked { get; set; }
 
         /// <summary>
         /// Is the item attaching is player
@@ -68,7 +71,14 @@ namespace Item
             }
 
             outline.enabled = false;
-            StartCoroutine(OutlineHelper.InitializeOutline(outline));
+            if (outline != null)
+                StartCoroutine(InitializeOutline());
+        }
+
+        private System.Collections.IEnumerator InitializeOutline()
+        {
+            yield return OutlineHelper.InitializeOutline(outline, false);
+            RefreshOutline();
         }
 
         private void Start()
@@ -147,6 +157,9 @@ namespace Item
 
         public void Interact()
         {
+            if (TutorialPickupBlocked)
+                return;
+
             if (homeStarterTool)
             {
                 var saveManager = GameSaveManager.Instance;
@@ -182,8 +195,20 @@ namespace Item
         }
         public void OnSelect(bool v)
         {
+            _selected = v;
+            RefreshOutline();
+        }
+
+        public void SetTutorialHighlight(bool highlighted)
+        {
+            _tutorialHighlight = highlighted;
+            RefreshOutline();
+        }
+
+        private void RefreshOutline()
+        {
             if (outline != null)
-                outline.enabled = v;
+                outline.enabled = _selected || _tutorialHighlight;
         }
 
         public ItemData GetItemData()

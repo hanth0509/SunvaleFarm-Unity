@@ -24254,6 +24254,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _fixedJoystick: {fileID: 1324334907611972167}
+  pickupButtonGraphic: {fileID: 8734041547247129337}
   ToolEvent:
     m_PersistentCalls:
       m_Calls: []

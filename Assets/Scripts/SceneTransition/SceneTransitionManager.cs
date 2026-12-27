@@ -349,6 +349,9 @@ namespace SceneTransition
             // Load scene location
             SceneLocation oldLocation = _currentLocation;
             SceneLocation location = (SceneLocation)Enum.Parse(typeof(SceneLocation), scene.name);
+            if (location == SceneLocation.Farm && GameSaveManager.Instance != null)
+                GameSaveManager.Instance.CompleteHomeStarterTutorialOnFarmArrival();
+
             if (oldLocation == location) return; // If location same then no need to do anything
 
             Transform startPoint = null;

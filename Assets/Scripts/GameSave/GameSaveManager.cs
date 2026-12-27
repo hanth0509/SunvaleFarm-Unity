@@ -23,6 +23,8 @@ namespace GameSave
         public float playtime;
         public PlayerStatusSave playerStatus;
         [OptionalField] public int[] collectedHomeStarterTools;
+        [OptionalField] public bool showHomeStarterTutorial;
+        [OptionalField] public bool homeStarterWelcomeSeen;
 
         public GameSaveData(FarmBinarySaveData[] farmSaveDatas, ItemSaveData[] items, ItemSaveData holdingSlot, GameTime gameTime, float playtime, PlayerStatusSave playerStatus)
         {
@@ -33,6 +35,8 @@ namespace GameSave
             this.playtime = playtime;
             this.playerStatus = playerStatus;
             collectedHomeStarterTools = null;
+            showHomeStarterTutorial = false;
+            homeStarterWelcomeSeen = false;
         }
     }
 
@@ -89,11 +93,40 @@ namespace GameSave
         private static ItemCollection ItemCollection;
         private readonly HashSet<int> collectedHomeStarterTools = new HashSet<int>();
 
+        public bool ShowHomeStarterTutorial { get; private set; }
+        public bool HomeStarterWelcomeSeen { get; private set; }
+        private bool _homeTutorialReadyForFarm;
+        public event Action HomeStarterToolCollected;
+
+        public void BeginHomeStarterTutorial()
+        {
+            ShowHomeStarterTutorial = true;
+            HomeStarterWelcomeSeen = false;
+            _homeTutorialReadyForFarm = false;
+        }
+
+        public void MarkHomeTutorialReadyForFarm() => _homeTutorialReadyForFarm = true;
+        public void MarkHomeStarterWelcomeSeen() => HomeStarterWelcomeSeen = true;
+
+        public void CompleteHomeStarterTutorialOnFarmArrival()
+        {
+            if (_homeTutorialReadyForFarm)
+                ShowHomeStarterTutorial = false;
+            _homeTutorialReadyForFarm = false;
+        }
+
         public bool HasCollectedHomeStarterTool(int itemId) => collectedHomeStarterTools.Contains(itemId);
-        public void MarkHomeStarterToolCollected(int itemId) => collectedHomeStarterTools.Add(itemId);
+        public void MarkHomeStarterToolCollected(int itemId)
+        {
+            if (collectedHomeStarterTools.Add(itemId))
+                HomeStarterToolCollected?.Invoke();
+        }
 
         public void RestoreHomeStarterTools(GameSaveData save, ItemSlot[] items, ItemSlot holdingSlot)
         {
+            ShowHomeStarterTutorial = save.showHomeStarterTutorial;
+            HomeStarterWelcomeSeen = save.homeStarterWelcomeSeen;
+            _homeTutorialReadyForFarm = false;
             collectedHomeStarterTools.Clear();
             if (save.collectedHomeStarterTools != null)
             {
@@ -240,6 +273,8 @@ namespace GameSave
             GameSaveData saveData = new GameSaveData(farmSaves, items, holdingSlot, gameTime, playtime, GameManager.Instance.Player.PlayerStatus.StatusSave);
             saveData.collectedHomeStarterTools = new int[collectedHomeStarterTools.Count];
             collectedHomeStarterTools.CopyTo(saveData.collectedHomeStarterTools);
+            saveData.showHomeStarterTutorial = ShowHomeStarterTutorial;
+            saveData.homeStarterWelcomeSeen = HomeStarterWelcomeSeen;
             return saveData;
         }
 

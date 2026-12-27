@@ -84,6 +84,7 @@ public class MainMenu : MonoBehaviour
         QuestManager.ResetForNewGame();
         continueButton.SetActive(false);
         CloseNewGameConfirmation();
+        GameSaveManager.Instance.BeginHomeStarterTutorial();
         SceneTransitionManager.Instance.SwitchScene(SceneLocation.Skin);
     }
 
@@ -91,6 +92,7 @@ public class MainMenu : MonoBehaviour
     {
         if (!GameSaveManager.Instance.SaveExist("SaveGame"))
         {
+            GameSaveManager.Instance.BeginHomeStarterTutorial();
             SceneTransitionManager.Instance.SwitchScene(SceneLocation.Skin);
         }
         else

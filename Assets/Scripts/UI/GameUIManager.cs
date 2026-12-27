@@ -39,6 +39,8 @@ public class GameUIManager : Singleton<GameUIManager>, ITimeChecker
     [SerializeField] private GameObject playMenu;
     [SerializeField] private RectTransform playMenuPanel;
     [SerializeField] private GameObject playMenuDimmed;
+    [SerializeField] private RectTransform farmAdvisorButton;
+    public RectTransform FarmAdvisorButton => farmAdvisorButton;
     [SerializeField] private PlayerProfilePanel playerProfilePanel;
     [SerializeField] private TMP_Text playerLevelText;
     [SerializeField] private Image playerExperienceFill;

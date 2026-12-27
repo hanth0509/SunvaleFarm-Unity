@@ -50880,6 +50880,7 @@ MonoBehaviour:
   playMenu: {fileID: 7626842805292286694}
   playMenuPanel: {fileID: 8075499061699581138}
   playMenuDimmed: {fileID: 8075499061699581139}
+  farmAdvisorButton: {fileID: 840001010000000001}
   playerProfilePanel: {fileID: 8800100000000000005}
 --- !u!1 &6645241615364959282
 GameObject:

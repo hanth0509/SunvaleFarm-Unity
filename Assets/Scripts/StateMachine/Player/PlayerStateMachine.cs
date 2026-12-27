@@ -5,6 +5,7 @@ using Player;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 namespace StateMachine.Player
 {
@@ -29,6 +30,12 @@ namespace StateMachine.Player
         #endregion
 
         [SerializeField] public FixedJoystick _fixedJoystick;
+        [SerializeField] private Image pickupButtonGraphic;
+        public Image PickupButtonGraphic => pickupButtonGraphic;
+        public bool CanAcceptGameplayInput => isActiveAndEnabled && !IsPaused;
+        public event System.Action<ControllerColliderHit> ControllerHit;
+
+        private void OnControllerColliderHit(ControllerColliderHit hit) => ControllerHit?.Invoke(hit);
 
         private InputControls _inputControls;
         private CharacterController _characterController;
