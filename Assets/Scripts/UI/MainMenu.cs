@@ -17,6 +17,7 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private CanvasGroup mainMenuContainer;
     [SerializeField] private CanvasGroup settingContainer;
     [SerializeField] private GameObject continueButton;
+    [SerializeField] private UITextPulse newGamePulse;
     [SerializeField] private GameObject newGameConfirmation;
 
     [Header("Reset Target")]
@@ -34,9 +35,14 @@ public class MainMenu : MonoBehaviour
     {
         yield return new WaitForEndOfFrame();
         settingContainer.gameObject.SetActive(false);
-        bool hasSave = GameSaveManager.Instance.SaveExist("SaveGame");
-        continueButton.SetActive(hasSave);
+        SetSaveButtons(GameSaveManager.Instance.SaveExist("SaveGame"));
         newGameConfirmation.SetActive(false);
+    }
+
+    private void SetSaveButtons(bool hasSave)
+    {
+        continueButton.SetActive(hasSave);
+        newGamePulse.enabled = !hasSave;
     }
 
     public void SelectNewGame()
@@ -82,7 +88,7 @@ public class MainMenu : MonoBehaviour
         GameStateManager.Instance.HasTempSceneData = false;
         CurrencyManager.Instance?.ResetBalance();
         QuestManager.ResetForNewGame();
-        continueButton.SetActive(false);
+        SetSaveButtons(false);
         CloseNewGameConfirmation();
         GameSaveManager.Instance.BeginHomeStarterTutorial();
         SceneTransitionManager.Instance.SwitchScene(SceneLocation.Skin);

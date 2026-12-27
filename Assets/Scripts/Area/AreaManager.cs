@@ -1,29 +1,47 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class AreaManager : MonoBehaviour
 {
     [SerializeField] private GameObject fences;
+    [SerializeField] private Button buyButton;
 
     private const int AreaPrice = 1000;
+    private const int RequiredLevel = 3;
+
+    private void OnEnable() => UpdateBuyButton();
 
     public void SetFenceGroup(GameObject fenceGroup)
     {
         fences = fenceGroup;
+        if (isActiveAndEnabled)
+            UpdateBuyButton();
+    }
+
+    private bool CanBuyArea()
+    {
+        var status = GameManager.Instance?.Player?.PlayerStatus;
+        var currency = CurrencyManager.Instance;
+        return fences != null && fences.activeInHierarchy && status != null &&
+            status.Level >= RequiredLevel && currency != null && currency.CanAfford(AreaPrice);
+    }
+
+    private void UpdateBuyButton()
+    {
+        if (buyButton != null)
+            buyButton.interactable = CanBuyArea();
     }
 
     public void BuyArea()
     {
-        var currency = CurrencyManager.Instance;
-        if (currency == null || fences == null)
+        if (!CanBuyArea())
         {
-            Debug.LogWarning("Cannot claim the area without a currency manager and fence group.", this);
+            UpdateBuyButton();
             return;
         }
 
-        if (!fences.activeInHierarchy || !currency.CanAfford(AreaPrice))
-            return;
-
-        currency.SpendCurrency(AreaPrice);
+        CurrencyManager.Instance.SpendCurrency(AreaPrice);
         fences.SetActive(false);
+        gameObject.SetActive(false);
     }
 }

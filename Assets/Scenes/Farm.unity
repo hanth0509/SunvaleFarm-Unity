@@ -36338,6 +36338,10 @@ PrefabInstance:
       value: FX_Pollen_Wind_01 (3)
       objectReference: {fileID: 0}
     - target: {fileID: 1700950352984132, guid: 5c72273bb626309448d894165a04778a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1700950352984132, guid: 5c72273bb626309448d894165a04778a, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
@@ -66888,6 +66892,10 @@ PrefabInstance:
       value: FX_Dust_Wind_01 (1)
       objectReference: {fileID: 0}
     - target: {fileID: 1339589883551406, guid: a4aa62b80441097409b1b568b8ff5f6b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1339589883551406, guid: a4aa62b80441097409b1b568b8ff5f6b, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
@@ -70309,6 +70317,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1728233495}
     m_Modifications:
+    - target: {fileID: 1700950352984132, guid: 5c72273bb626309448d894165a04778a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1700950352984132, guid: 5c72273bb626309448d894165a04778a, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
@@ -92152,6 +92164,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1728233495}
     m_Modifications:
+    - target: {fileID: 1339589883551406, guid: a4aa62b80441097409b1b568b8ff5f6b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1339589883551406, guid: a4aa62b80441097409b1b568b8ff5f6b, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
@@ -128860,7 +128876,7 @@ PrefabInstance:
     - target: {fileID: 7663488035140472172, guid: d836e8d39c2ae534f9094cd9e387937e,
         type: 3}
       propertyPath: height
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 7663488035140472173, guid: d836e8d39c2ae534f9094cd9e387937e,
         type: 3}
