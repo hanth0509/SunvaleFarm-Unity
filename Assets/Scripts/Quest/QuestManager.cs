@@ -26,11 +26,33 @@ public class QuestManager : Singleton<QuestManager>
     public QuestUIManager questUIManager;
     private int currentQuestIndex = 0;
     private const string SaleExperienceKey = "Sunvale.SaleExperience";
+    private const string ResetProgressKey = "Sunvale.ResetQuestProgress";
 
     public long EarnedExperience { get; private set; }
 
-    void Start()
+    public static void ResetForNewGame()
     {
+        PlayerPrefs.DeleteKey(SaleExperienceKey);
+        PlayerPrefs.SetInt(ResetProgressKey, 1);
+        PlayerPrefs.Save();
+
+        if (Instance != null)
+            Instance.LoadProgress();
+    }
+
+    private void Start() => LoadProgress();
+
+    private void LoadProgress()
+    {
+        if (PlayerPrefs.HasKey(ResetProgressKey))
+        {
+            foreach (var quest in quests)
+                PlayerPrefs.DeleteKey($"{quest.questName}_progress");
+
+            PlayerPrefs.DeleteKey(ResetProgressKey);
+        }
+
+        currentQuestIndex = 0;
         InitializeQuestData();
         EarnedExperience = Mathf.Max(0, PlayerPrefs.GetInt(SaleExperienceKey));
 

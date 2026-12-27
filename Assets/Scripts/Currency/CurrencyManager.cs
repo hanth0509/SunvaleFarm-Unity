@@ -5,9 +5,13 @@ public class CurrencyManager : Singleton<CurrencyManager>
 {
     protected override void AwakeSingleton()
     {
+        startingBalance = currentBalance;
     }
 
     [SerializeField] private int currentBalance;
+    private int startingBalance;
+
+    public void ResetBalance() => currentBalance = startingBalance;
 
     public int GetBalance()
     {

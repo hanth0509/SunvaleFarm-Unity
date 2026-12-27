@@ -1,5 +1,6 @@
 using StateMachine.Player;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using Utilities;
 using SceneTransition;
 using GameSave;
@@ -88,6 +89,10 @@ public class GameManager : Singleton<GameManager>
         {
             return;
         }
+
+        string sceneName = SceneManager.GetActiveScene().name;
+        if (sceneName == nameof(SceneLocation.MainMenu) || sceneName == nameof(SceneLocation.Skin))
+            return;
 
         var saveManager = GameSaveManager.Instance;
         var inventoryManager = InventoryManager.Instance;

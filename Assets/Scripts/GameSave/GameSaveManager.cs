@@ -175,6 +175,14 @@ namespace GameSave
             }
         }
 
+        public void ResetMainSave()
+        {
+            string savePath = Path.Combine(Application.persistentDataPath + FOLDER, "SaveGame");
+            File.Delete(savePath + JSON_EXTENSION);
+            File.Delete(savePath + BINARY_EXTENSION);
+            collectedHomeStarterTools.Clear();
+        }
+
         public GameSaveData Load(string filename = null, GameSaveLoadType type = GameSaveLoadType.BINARY)
         {
             GameSaveData saveData;
