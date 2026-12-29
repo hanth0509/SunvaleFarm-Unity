@@ -134,6 +134,17 @@ namespace Inventory.UI
             ToggleInventory(!GameMenu.Instance.gameObject.activeSelf);
         }
 
+        internal InventorySlot FindVisibleItemSlot(ItemData item)
+        {
+            foreach (var slot in _itemSlots)
+            {
+                if (slot.isActiveAndEnabled && slot.DisplayedItem == item)
+                    return slot;
+            }
+
+            return null;
+        }
+
         /// <summary>
         /// Reset the inventory slots to prevent any ui bug
         /// </summary>

@@ -40,6 +40,8 @@ namespace Farming
         [SerializeField] private GameObject farm;
         [SerializeField] private List<FarmLand> _farmLands = new();
 
+        public IReadOnlyList<FarmLand> FarmLands => _farmLands;
+
         [Header("Save Data")]
         [SerializeField] private List<FarmSaveData> _farmSaves = new();
         //[SerializeField] private List<CropSaveData> cropSaves = new();

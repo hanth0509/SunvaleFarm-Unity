@@ -50870,6 +50870,8 @@ MonoBehaviour:
   playMenuPanel: {fileID: 8075499061699581138}
   playMenuDimmed: {fileID: 8075499061699581139}
   farmAdvisorButton: {fileID: 840001010000000001}
+  bagButton: {fileID: 8665062369566470588}
+  bagPanel: {fileID: 8070377338840599309}
   playerProfilePanel: {fileID: 8800100000000000005}
 --- !u!1 &6645241615364959282
 GameObject:
@@ -51117,6 +51119,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   dontDestroyOnLoad: 1
   gameInitializer: {fileID: 6645241615516996923}
+  gameplayCanvas: {fileID: 6645241616313951940}
   _currentLocation: 2
   indoorLocations: 
   loadingSlider: {fileID: 0}

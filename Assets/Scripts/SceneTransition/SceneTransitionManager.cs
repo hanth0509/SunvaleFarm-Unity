@@ -24,6 +24,7 @@ namespace SceneTransition
         [Header("Scene Transition Manager")]
         [Tooltip("Ensure game is properly initialize every scene load")]
         [SerializeField] private GameInitializer gameInitializer;
+        [SerializeField] private GameObject gameplayCanvas;
         [Tooltip("Which scene location belong to in this scene (Refer to scene name)")]
         [SerializeField] private SceneLocation _currentLocation = SceneLocation.Farm;
         public SceneLocation CurrentLocation { get { return _currentLocation; } }
@@ -85,7 +86,16 @@ namespace SceneTransition
             if (GameUIManager.Instance != null)
                 GameUIManager.Instance.ClosePlayMenuImmediately();
 
-            loadingSlider.value = 0;
+            var gameMenu = GameMenu.Instance;
+            if (IsMenuScene(location) && gameMenu != null)
+            {
+                if (gameMenu.gameObject.activeInHierarchy)
+                    gameMenu.ToggleGameMenu(false);
+                gameMenu.DisableShortcuts();
+            }
+
+            if (loadingSlider != null)
+                loadingSlider.value = 0;
             // In case there is any left over pickable item set to DontDestroy (Player hold before)
             // Need to destroy to prevent it stay change player switch scene
             PickableItem[] items = FindObjectsByType<PickableItem>(FindObjectsSortMode.InstanceID);
@@ -283,7 +293,8 @@ namespace SceneTransition
             while (!_operation.isDone)
             {
                 float progress = Mathf.Clamp01(_operation.progress / 0.9f);
-                loadingSlider.value = progress;
+                if (loadingSlider != null)
+                    loadingSlider.value = progress;
                 // if(loadingSlider.value == 1){
                 //     FadeScreenManager.Instance.FadePanel.FadeOutIn(()=>{
                 //         FadeScreenManager.Instance.Loading(false);
@@ -300,8 +311,12 @@ namespace SceneTransition
         public void AddHoldObject(Transform tr)
         {
             tr.parent = transform;
-            _holdingObjects.Add(tr.gameObject);
+            if (!_holdingObjects.Contains(tr.gameObject))
+                _holdingObjects.Add(tr.gameObject);
         }
+
+        private static bool IsMenuScene(SceneLocation location) =>
+            location == SceneLocation.MainMenu || location == SceneLocation.Skin;
 
         public void OnLocationLoad(Scene scene, LoadSceneMode mode)
         {
@@ -349,6 +364,26 @@ namespace SceneTransition
             // Load scene location
             SceneLocation oldLocation = _currentLocation;
             SceneLocation location = (SceneLocation)Enum.Parse(typeof(SceneLocation), scene.name);
+            bool inMenu = IsMenuScene(location);
+            if (gameplayCanvas != null)
+                gameplayCanvas.SetActive(!inMenu);
+
+            var gameplayPlayer = GameManager.Instance?.Player;
+            if (gameplayPlayer != null)
+                gameplayPlayer.SetGameplayHudVisible(!inMenu);
+
+            if (inMenu)
+            {
+                GameMenu.Instance?.DisableShortcuts();
+                if (gameplayPlayer != null)
+                    gameplayPlayer.Disable();
+                _currentLocation = location;
+                Combat = false;
+                DontEnablePlayer = false;
+                return;
+            }
+
+            GameMenu.Instance?.EnableShortcuts();
             if (location == SceneLocation.Farm && GameSaveManager.Instance != null)
                 GameSaveManager.Instance.CompleteHomeStarterTutorialOnFarmArrival();
 

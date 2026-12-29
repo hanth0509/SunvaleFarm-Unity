@@ -325,6 +325,13 @@ namespace StateMachine.Player
         {
             Disable();
         }
+        public void SetGameplayHudVisible(bool visible)
+        {
+            var hud = pickupButtonGraphic != null ? pickupButtonGraphic.GetComponentInParent<Canvas>(true) : null;
+            if (hud != null)
+                hud.gameObject.SetActive(visible);
+        }
+
         public void Disable()
         {
             _pause = true;

@@ -47,6 +47,8 @@ namespace Inventory.UI
         [Tooltip("Use to search for item thumbnail object is its null")]
         [SerializeField] private string itemThumbnailName = "Item Thumbnail";
         protected Image Background { get { return background; } }
+        internal Image SlotBackground => background;
+        internal ItemData DisplayedItem => _item;
         protected Image Image { get { return image; } }
 
         [Header("Color")]

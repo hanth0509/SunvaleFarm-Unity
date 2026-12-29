@@ -18,6 +18,7 @@ namespace Layer_lab._3D_Casual_Character
         [field: SerializeField] public GameObject NameUI { get; set; }
         [SerializeField] private TextMeshProUGUI playerName;
         [SerializeField] private TextMeshProUGUI resultPlayerName;
+        [SerializeField] private GameObject resultPanel;
         [SerializeField] private TMP_Text playLabel;
         [SerializeField] private Button randomButton;
         [SerializeField] private TMP_Text randomLabel;
@@ -71,16 +72,27 @@ namespace Layer_lab._3D_Casual_Character
             NameUI.SetActive(true);
         }
 
-        public void SavePlayerName()
+        public void ResultPlayer()
         {
-            PlayerPrefs.SetString("PlayerName", playerName.text);
-            PlayerPrefs.Save();
-        }
+            if (!NameUI.activeInHierarchy)
+                return;
 
-        public void ResultPlayer(){
-            SavePlayerName();
+            var nameInput = playerName.GetComponentInParent<TMP_InputField>();
+            string farmerName = nameInput.text.Trim();
+            if (string.IsNullOrWhiteSpace(farmerName))
+            {
+                nameInput.text = string.Empty;
+                if (nameInput.placeholder is TMP_Text hint)
+                    hint.text = "Please enter your name";
+                nameInput.ActivateInputField();
+                return;
+            }
+
+            PlayerPrefs.SetString("PlayerName", farmerName);
+            PlayerPrefs.Save();
+            resultPlayerName.text = farmerName;
             NameUI.SetActive(false);
-            resultPlayerName.text = playerName.text;
+            resultPanel.SetActive(true);
 
             DOVirtual.DelayedCall(2f, () => StartNewGame());
         }

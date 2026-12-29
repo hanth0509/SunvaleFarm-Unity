@@ -35,6 +35,7 @@ namespace Farming
         [SerializeField] private Crop crop;
         [SerializeField] private Transform cropTransform;
 
+        public SeedData PlantedSeed => crop != null ? crop.Seed : null;
         public FarmLandState CurrentState { get { return currentState; } }
         public int ID { get { return id; } set { id = value; } }
         public FarmSaveData SaveData
@@ -134,6 +135,9 @@ namespace Farming
 
         public void Water()
         {
+            if (!FarmStarterTutorial.AllowsWatering(this))
+                return;
+
             if(currentState == FarmLandState.Farmland)
             {
                 SwitchState(FarmLandState.Watered);
@@ -161,7 +165,7 @@ namespace Farming
 
         public bool Plant(SeedData seedData)
         {
-            if(currentState != FarmLandState.Soil && crop == null)
+            if (currentState != FarmLandState.Soil && crop == null && FarmStarterTutorial.AllowsPlanting(this, seedData))
             {
                 AudioManager.Instance.PlaySFX(AudioManager.Instance.plantAudio);
                 crop = Instantiate(seedData.cropPrefab, cropTransform);

@@ -89,6 +89,7 @@ namespace Layer_lab._3D_Casual_Character
 
             return label switch
             {
+                "Idle Pose 1" => "Idle",
                 "Hi" => "Wave",
                 "Pickup" => "Pick Up",
                 "Item Put" => "Put Item Down",
