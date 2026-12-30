@@ -1,0 +1,97 @@
+# State, language, and question, separated by tabs. "all" repeats the question across the four states.
+all	en	I'm still in the planting lesson. Show me the next thing to do.
+all	en	Can you point me to the correct action for this part?
+all	en	I lost track of the instructions. How do I carry on?
+all	en	What am I supposed to do with the lesson still running?
+all	en	Walk me through the next move only, please.
+all	en	I missed the hint bubble. What did it want me to do?
+all	en	Which part of the seed exercise comes next for me?
+all	en	Where should I put my attention at this moment?
+all	en	I came back after closing the game. Help me resume the lesson.
+all	en	I'm at the farm and the tutorial is waiting. What should I try?
+all	en	What do I need to tap to keep going?
+all	en	Can you remind me what the game expects from me here?
+all	en	I'm learning about carrots. Show me one thing to do now.
+all	en	How do I move the planting guide along?
+all	en	Which interaction is the guide currently waiting on?
+all	en	I've forgotten the last prompt. Tell me what to do from here.
+all	en	What is the next move in the seed practice?
+all	en	Can you give me the current planting hint in plain words?
+all	en	I don't want to skip any steps. What should I handle now?
+all	en	Tell me how to finish the part I'm on.
+all	en	What should I tap to make progress with the carrot lesson?
+all	en	What's my task before I can advance the planting guide?
+all	en	I'm not sure where the tutorial left me. Can you help?
+all	en	Just guide me from the spot I am in.
+all	vi	Mình quên lời nhắc lúc nãy, giờ thao tác thế nào?
+all	vi	Mình đang tập trồng cà rốt, bạn chỉ mình bước đang dở nhé.
+all	vi	Ở phần này thì chọn gì để đi tiếp vậy?
+all	vi	Mới vào lại game, mình tiếp tục đoạn trồng hạt như thế nào?
+all	vi	Chỉ giúp mình chỗ cần bấm lúc này với.
+all	vi	Mình chưa làm xong phần hướng dẫn trồng cây, giờ tiếp tục sao?
+all	vi	Trợ lý ơi, game đang chờ mình làm thao tác nào vậy?
+all	vi	Mình bị lỡ bong bóng hướng dẫn, nhắc lại giúp mình nha.
+all	vi	Tới đoạn này rồi mà mình chưa biết phải chạm vào đâu.
+all	vi	Mình cần hoàn thành việc nào để qua đoạn này?
+all	vi	Chỉ một bước để mình theo kịp bài hướng dẫn gieo hạt nhé.
+all	vi	Phần tập trồng đang dừng ở chỗ mình phải làm gì?
+all	vi	Mình mới quay lại Farm, nhắc mình cách làm tiếp phần hạt với.
+all	vi	Ở chỗ mình đang đứng, hướng dẫn hiện tại bảo làm sao?
+all	vi	Mình làm theo phần trồng cây mà thấy không tiến lên, giờ làm bước nào?
+all	vi	Nói gọn giúp mình thao tác đang cần làm ở màn này nha.
+all	vi	minh quen loi nhac trong bai trong ca rot, chi lai voi
+all	vi	lam sao tiep tuc khi dang do buoc tap gieo hat
+all	vi	bam cai gi de xong phan huong dan hien tai vay
+all	vi	minh dang tap trong cay va khong biet chon nut nao
+all	vi	game dang doi minh lam viec nao trong bai gieo hat
+all	vi	chi lai thao tac luc nay de minh lam tiep voi
+all	vi	mo game lai roi ma khong nho tap trong toi doan nao
+all	vi	dang o farm thi theo huong dan hien tai phai bam gi
+open_bag	en	The seed reward just arrived. How do I open the backpack?
+open_bag	en	My inventory is closed. Which icon brings it up?
+open_bag	en	I haven't taken the seed out yet. Where is the bag button?
+open_bag	en	I'm looking at the normal farm screen. How do I view my items?
+open_bag	en	How do I get the bag panel to show up?
+open_bag	en	Which icon do I use to look inside the pack?
+open_bag	vi	Mình vừa nhận hạt nhưng túi đang đóng, bấm nút nào để mở?
+open_bag	vi	Muốn xem hạt vừa nhận trong kho đồ thì chạm biểu tượng gì?
+open_bag	vi	Đang ở màn Farm, mở ba lô bằng nút nào vậy?
+open_bag	vi	Mình chưa thấy bảng túi đồ hiện lên, mở ở đâu?
+open_bag	vi	tui chua mo, bam hinh gi de xem hat ca rot
+open_bag	vi	minh vua duoc tang hat, vao ba lo kieu gi
+equip_seed	en	The bag is already open. Which slot puts the carrot seed in my hand?
+equip_seed	en	I see a glowing square in my inventory. What should I select?
+equip_seed	en	The backpack panel is up but I'm still holding my old tool. What do I tap?
+equip_seed	en	How do I equip the highlighted seed without leaving the bag?
+equip_seed	en	Do I tap the carrot seed slot once the inventory is visible?
+equip_seed	en	I can see the seed in the bag. How do I hold it?
+equip_seed	vi	Túi đã mở rồi, giờ chọn ô nào để cầm hạt cà rốt?
+equip_seed	vi	Mình thấy một ô đang sáng trong ba lô, có bấm ô đó không?
+equip_seed	vi	Mình vẫn đang cầm cuốc, đổi sang hạt trong túi bằng cách nào?
+equip_seed	vi	Hạt còn nằm trong túi, chạm sao để đưa nó ra tay?
+equip_seed	vi	da vao tui roi thi lay hat tu o nao de cam
+equip_seed	vi	tui dang bat, co phai chon o hat dang sang khong
+close_bag	en	I selected the seed and the bag is still covering the screen. What now?
+close_bag	en	The carrot seed is equipped. Which button dismisses the inventory panel?
+close_bag	en	Where do I tap to get out of the bag after choosing my seed?
+close_bag	en	Do I leave this inventory screen now that the seed is in my hand?
+close_bag	en	The bag window stayed open after I picked the seed. How do I close it?
+close_bag	en	I'm holding the seed but still looking at my items. Which control takes me back?
+close_bag	vi	Đã chọn hạt rồi mà túi vẫn che màn hình thì bấm đâu?
+close_bag	vi	Hạt cà rốt đang cầm rồi, nút nào để thoát bảng túi?
+close_bag	vi	Chọn hạt xong có cần tắt bảng ba lô không?
+close_bag	vi	Mình vẫn đang ở màn túi dù đã cầm đúng hạt, ra bằng cách nào?
+close_bag	vi	cam hat roi ma tui van hien thi lam sao tat
+close_bag	vi	da chon dung hat trong tui, bam gi de quay lai ruong
+sow	en	The bag is closed and the carrot seed is equipped. What button plants it?
+sow	en	I'm holding the seed on the marked soil. How do I put it in the ground?
+sow	en	I can see the tutorial plot with the seed ready. Which control sows it?
+sow	en	Do I use the tool button on the marked plot with my seed equipped?
+sow	en	My seed is in hand and the panel is gone. Where should I aim?
+sow	en	I'm ready at the plot. Tell me how to finish sowing.
+sow	vi	Túi đã đóng và mình đang cầm hạt, bấm nút nào để gieo?
+sow	vi	Mình đứng cạnh ô đất chỉ định với hạt cà rốt trên tay, thao tác sao?
+sow	vi	Có hạt trong tay rồi thì nhắm vào ô nào để trồng?
+sow	vi	Đã thoát túi xong, gieo xuống luống được đánh dấu bằng cách nào?
+sow	vi	tui dong roi, cam hat ca rot thi bam nut nao tren o dat
+sow	vi	dang cam hat va thay o dat danh dau, cach gieo xuong la gi

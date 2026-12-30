@@ -1,0 +1,105 @@
+﻿split	state	question_and_facts	reference	comparison	trained
+original	home_hoe_arrow	"Game instruction: Follow the yellow arrow to the hoe and tap the hand button to pick it up.
+Player question: What should I press to continue from inside the house?"	Follow the yellow arrow and use the hand button to pick up the hoe.	Tap the hand button followed by following the yellow arrow to tap the hand button.	Follow the yellow arrow and use the hand button to pick up the hoe.
+original	home_can_arrow	"Game instruction: Follow the yellow arrow to the watering can and tap the hand button to pick it up.
+Player question: What should I press to continue from inside the house?"	Follow the yellow arrow and use the hand button to pick up the watering can.	Tap the hand button to pick up the watering can. Follow the yellow arrow to the watering can.	Follow the yellow arrow and use the hand button to pick up the watering can.
+original	home_hoe	"Game instruction: Pick up the hoe in your house with the hand button.
+Player question: What should I press to continue from inside the house?"	Use the hand button to pick up the hoe in your house.	Tap the hand button to pick up the hoe.	Use the hand button to pick up the hoe in your house.
+original	home_can	"Game instruction: Pick up the watering can in your house with the hand button.
+Player question: What should I press to continue from inside the house?"	Use the hand button to pick up the watering can in your house.	Tap the hand button to pick up the watering can.	Use the hand button to pick up the watering can in your house.
+original	home_exit	"Game instruction: Go through the exit to reach your farm.
+Player question: What should I press to continue from inside the house?"	Take the exit from your house to reach the farm.	Go through the exit to reach your farm.	Take the exit from your house to reach the farm.
+original	home_hoe_arrow	"Game instruction: Follow the yellow arrow to the hoe and tap the hand button to pick it up.
+Player question: Tell me what the Home tutorial expects at this exact moment."	Follow the yellow arrow and use the hand button to pick up the hoe.	Tap the hand button to equip the hoe after following the yellow arrow.	Follow the yellow arrow and use the hand button to pick up the hoe.
+original	home_can_arrow	"Game instruction: Follow the yellow arrow to the watering can and tap the hand button to pick it up.
+Player question: Tell me what the Home tutorial expects at this exact moment."	Follow the yellow arrow and use the hand button to pick up the watering can.	Tap the hand button to pick up the watering can. Follow the yellow arrow to the watering can.	Follow the yellow arrow and use the hand button to pick up the watering can.
+original	home_hoe	"Game instruction: Pick up the hoe in your house with the hand button.
+Player question: Tell me what the Home tutorial expects at this exact moment."	Use the hand button to pick up the hoe in your house.	Tap the hand button to pick up the hoe.	Use the hand button to pick up the hoe in your house.
+original	home_can	"Game instruction: Pick up the watering can in your house with the hand button.
+Player question: Tell me what the Home tutorial expects at this exact moment."	Use the hand button to pick up the watering can in your house.	Tap the hand button to pick up the watering can.	Use the hand button to pick up the watering can in your house.
+original	home_exit	"Game instruction: Go through the exit to reach your farm.
+Player question: Tell me what the Home tutorial expects at this exact moment."	Take the exit from your house to reach the farm.	Go through the exit to reach your farm.	Take the exit from your house to reach the farm.
+original	home_hoe_arrow	"Game instruction: Đi theo mũi tên vàng tới cây cuốc, rồi bấm nút bàn tay để nhặt.
+Player question: Đang ở trong nhà, bước đang chờ mình làm là gì vậy?"	Theo mũi tên vàng và bấm nút bàn tay để nhặt cuốc.	Chạm mũi tên vàng để đến cây cuốc, thenh tiễn rồi bấm bàn tay để nhặt.	Theo mũi tên vàng và bấm nút bàn tay để nhặt cuốc.
+original	home_can_arrow	"Game instruction: Đi theo mũi tên vàng tới bình tưới, rồi bấm nút bàn tay để nhặt.
+Player question: Đang ở trong nhà, bước đang chờ mình làm là gì vậy?"	Theo mũi tên vàng và bấm nút bàn tay để nhặt bình tưới.	Chạm mũi tên vàng để đến bình tưới, thenh tiếc rồi bấm bàn tay để nhặt.	Theo mũi tên vàng và bấm nút bàn tay để nhặt bình tưới.
+original	home_hoe	"Game instruction: Bấm nút bàn tay để nhặt cây cuốc trong nhà.
+Player question: Đang ở trong nhà, bước đang chờ mình làm là gì vậy?"	Nhặt cuốc trong nhà bằng nút bàn tay.	Nhắm cây cuốc rồi bấm nút bàn tay để cầm它。	Nhặt cuốc trong nhà bằng nút bàn tay.
+original	home_can	"Game instruction: Bấm nút bàn tay để nhặt bình tưới trong nhà.
+Player question: Đang ở trong nhà, bước đang chờ mình làm là gì vậy?"	Nhặt bình tưới trong nhà bằng nút bàn tay.	Nhắm bàn tay để cầm bình tưới.	Nhặt bình tưới trong nhà bằng nút bàn tay.
+original	home_exit	"Game instruction: Đi qua cổng ra khỏi nhà để tới Farm.
+Player question: Đang ở trong nhà, bước đang chờ mình làm là gì vậy?"	Ra khỏi nhà qua cổng để tới Farm.	Đi qua cổng rồi mà tới Farm.	Ra khỏi nhà qua cổng để tới Farm.
+original	home_hoe_arrow	"Game instruction: Đi theo mũi tên vàng tới cây cuốc, rồi bấm nút bàn tay để nhặt.
+Player question: minh moi quay lai can nha, chi viec can lam ngay bay gio"	Theo mũi tên vàng và bấm nút bàn tay để nhặt cuốc.	Chạm mũi tên vàng để đến cây cuốc, thenh thanh bấm bàn tay để nhặt.	Theo mũi tên vàng và bấm nút bàn tay để nhặt cuốc.
+original	home_can_arrow	"Game instruction: Đi theo mũi tên vàng tới bình tưới, rồi bấm nút bàn tay để nhặt.
+Player question: minh moi quay lai can nha, chi viec can lam ngay bay gio"	Theo mũi tên vàng và bấm nút bàn tay để nhặt bình tưới.	Chạm mũi tên vàng để đến bình tưới, thenh thanh bấm bàn tay để nhặt.	Theo mũi tên vàng và bấm nút bàn tay để nhặt bình tưới.
+original	home_hoe	"Game instruction: Bấm nút bàn tay để nhặt cây cuốc trong nhà.
+Player question: minh moi quay lai can nha, chi viec can lam ngay bay gio"	Nhặt cuốc trong nhà bằng nút bàn tay.	Nhắm bàn tay để bấm nút cây cuốc.	Nhặt cuốc trong nhà bằng nút bàn tay.
+original	home_can	"Game instruction: Bấm nút bàn tay để nhặt bình tưới trong nhà.
+Player question: minh moi quay lai can nha, chi viec can lam ngay bay gio"	Nhặt bình tưới trong nhà bằng nút bàn tay.	Nhắm bàn tay để bấm nút bình tưới.	Nhặt bình tưới trong nhà bằng nút bàn tay.
+original	home_exit	"Game instruction: Đi qua cổng ra khỏi nhà để tới Farm.
+Player question: minh moi quay lai can nha, chi viec can lam ngay bay gio"	Ra khỏi nhà qua cổng để tới Farm.	Đi qua cổng rồi màu mà đến Farm.	Ra khỏi nhà qua cổng để tới Farm.
+original	close_bag	"Game instruction: Close the bag with the X button.
+Player question: Which input moves the seed lesson forward from here?"	Tap X to close your bag.	Tap X to close your bag.	Tap X to close your bag.
+original	sow	"Game instruction: Use the tool button on the marked plot to plant the carrot seed.
+Player question: Which input moves the seed lesson forward from here?"	Aim at the marked plot and tap the tool button to sow the carrot seed.	Aim at the marked plot and tap the tool button to sow the carrot seed.	Aim at the marked plot and tap the tool button to sow the carrot seed.
+original	equip_seed	"Game instruction: Select the highlighted carrot seed in the bag.
+Player question: Which input moves the seed lesson forward from here?"	Tap the highlighted carrot seed slot to equip it.	Tap the highlighted carrot seed slot to equip it.	Tap the highlighted carrot seed slot to equip it.
+original	open_bag	"Game instruction: Open the bag using the backpack icon.
+Player question: Which input moves the seed lesson forward from here?"	Tap the backpack icon to open your bag.	Tap the backpack icon to open your bag.	Tap the backpack icon to open your bag.
+original	close_bag	"Game instruction: Close the bag with the X button.
+Player question: Give me just the instruction for right now."	Tap X to close your bag.	Tap X to close your bag.	Tap X to close your bag.
+original	sow	"Game instruction: Use the tool button on the marked plot to plant the carrot seed.
+Player question: Give me just the instruction for right now."	Aim at the marked plot and tap the tool button to sow the carrot seed.	Aim at the marked plot and tap the tool button to sow the carrot seed.	Aim at the marked plot and tap the tool button to sow the carrot seed.
+original	equip_seed	"Game instruction: Select the highlighted carrot seed in the bag.
+Player question: Give me just the instruction for right now."	Tap the highlighted carrot seed slot to equip it.	Tap the highlighted carrot seed slot to equip it.	Tap the highlighted carrot seed slot to equip it.
+original	open_bag	"Game instruction: Open the bag using the backpack icon.
+Player question: Give me just the instruction for right now."	Tap the backpack icon to open your bag.	Tap the backpack icon to open your bag.	Tap the backpack icon to open your bag.
+original	close_bag	"Game instruction: Close the bag with the X button.
+Player question: I paused midway through planting. What comes immediately after this?"	Tap X to close your bag.	Tap X to close your bag.	Tap X to close your bag.
+original	sow	"Game instruction: Use the tool button on the marked plot to plant the carrot seed.
+Player question: I paused midway through planting. What comes immediately after this?"	Aim at the marked plot and tap the tool button to sow the carrot seed.	Aim at the marked plot and tap the tool button to sow the carrot seed.	Aim at the marked plot and tap the tool button to sow the carrot seed.
+original	equip_seed	"Game instruction: Select the highlighted carrot seed in the bag.
+Player question: I paused midway through planting. What comes immediately after this?"	Tap the highlighted carrot seed slot to equip it.	Tap the highlighted carrot seed slot to equip it.	Tap the highlighted carrot seed slot to equip it.
+original	open_bag	"Game instruction: Open the bag using the backpack icon.
+Player question: I paused midway through planting. What comes immediately after this?"	Tap the backpack icon to open your bag.	Tap the backpack icon to open your bag.	Tap the backpack icon to open your bag.
+original	close_bag	"Game instruction: Close the bag with the X button.
+Player question: Could you restate the hint for where I am?"	Tap X to close your bag.	Tap X to close your bag.	Tap X to close your bag.
+original	sow	"Game instruction: Use the tool button on the marked plot to plant the carrot seed.
+Player question: Could you restate the hint for where I am?"	Aim at the marked plot and tap the tool button to sow the carrot seed.	Aim at the marked plot and tap the tool button to sow the carrot seed.	Aim at the marked plot and tap the tool button to sow the carrot seed.
+original	equip_seed	"Game instruction: Select the highlighted carrot seed in the bag.
+Player question: Could you restate the hint for where I am?"	Tap the highlighted carrot seed slot to equip it.	Tap the highlighted carrot seed slot to equip it.	Tap the highlighted carrot seed slot to equip it.
+original	open_bag	"Game instruction: Open the bag using the backpack icon.
+Player question: Could you restate the hint for where I am?"	Tap the backpack icon to open your bag.	Tap the backpack icon to open your bag.	Tap the backpack icon to open your bag.
+original	close_bag	"Game instruction: Bấm nút X để đóng túi.
+Player question: Ở đoạn hiện tại của bài gieo hạt, cần thao tác gì trước?"	Bấm X để đóng túi.	Bấm X để đóng túi.	Bấm X để đóng túi.
+original	sow	"Game instruction: Bấm nút công cụ trên ô đất được đánh dấu để gieo hạt cà rốt.
+Player question: Ở đoạn hiện tại của bài gieo hạt, cần thao tác gì trước?"	Nhắm ô đất đánh dấu rồi bấm nút công cụ để gieo hạt cà rốt.	Nhắm ô đất đánh dấu rồi bấm nút công cụ để gieo hạt cà rốt.	Nhắm ô đất đánh dấu rồi bấm nút công cụ để gieo hạt cà rốt.
+original	equip_seed	"Game instruction: Chọn ô hạt cà rốt đang sáng trong túi.
+Player question: Ở đoạn hiện tại của bài gieo hạt, cần thao tác gì trước?"	Chạm ô hạt cà rốt đang sáng để cầm hạt.	Chạm ô hạt cà rốt đang sáng để cầm hạt.	Chạm ô hạt cà rốt đang sáng để cầm hạt.
+original	open_bag	"Game instruction: Mở túi bằng biểu tượng ba lô.
+Player question: Ở đoạn hiện tại của bài gieo hạt, cần thao tác gì trước?"	Bấm biểu tượng ba lô để mở túi.	Bấm biểu tượng ba lô để mở túi.	Bấm biểu tượng ba lô để mở túi.
+original	close_bag	"Game instruction: Bấm nút X để đóng túi.
+Player question: Mình dừng ở đây rồi, chỉ một thao tác để đi tiếp nhé."	Bấm X để đóng túi.	Bấm X để đóng túi.	Bấm X để đóng túi.
+original	sow	"Game instruction: Bấm nút công cụ trên ô đất được đánh dấu để gieo hạt cà rốt.
+Player question: Mình dừng ở đây rồi, chỉ một thao tác để đi tiếp nhé."	Nhắm ô đất đánh dấu rồi bấm nút công cụ để gieo hạt cà rốt.	Nhắm ô đất đánh dấu rồi bấm nút công cụ để gieo hạt cà rốt.	Nhắm ô đất đánh dấu rồi bấm nút công cụ để gieo hạt cà rốt.
+original	equip_seed	"Game instruction: Chọn ô hạt cà rốt đang sáng trong túi.
+Player question: Mình dừng ở đây rồi, chỉ một thao tác để đi tiếp nhé."	Chạm ô hạt cà rốt đang sáng để cầm hạt.	Chạm ô hạt cà rốt đang sáng để cầm hạt.	Chạm ô hạt cà rốt đang sáng để cầm hạt.
+original	open_bag	"Game instruction: Mở túi bằng biểu tượng ba lô.
+Player question: Mình dừng ở đây rồi, chỉ một thao tác để đi tiếp nhé."	Bấm biểu tượng ba lô để mở túi.	Bấm biểu tượng ba lô để mở túi.	Bấm biểu tượng ba lô để mở túi.
+original	close_bag	"Game instruction: Bấm nút X để đóng túi.
+Player question: toi dang o day thi nen bam vao dau truoc"	Bấm X để đóng túi.	Bấm X để đóng túi.	Bấm X để đóng túi.
+original	sow	"Game instruction: Bấm nút công cụ trên ô đất được đánh dấu để gieo hạt cà rốt.
+Player question: toi dang o day thi nen bam vao dau truoc"	Nhắm ô đất đánh dấu rồi bấm nút công cụ để gieo hạt cà rốt.	Nhắm ô đất đánh dấu rồi bấm nút công cụ để gieo hạt cà rốt.	Nhắm ô đất đánh dấu rồi bấm nút công cụ để gieo hạt cà rốt.
+original	equip_seed	"Game instruction: Chọn ô hạt cà rốt đang sáng trong túi.
+Player question: toi dang o day thi nen bam vao dau truoc"	Chạm ô hạt cà rốt đang sáng để cầm hạt.	Chạm ô hạt cà rốt đang sáng để cầm hạt.	Chạm ô hạt cà rốt đang sáng để cầm hạt.
+original	open_bag	"Game instruction: Mở túi bằng biểu tượng ba lô.
+Player question: toi dang o day thi nen bam vao dau truoc"	Bấm biểu tượng ba lô để mở túi.	Bấm biểu tượng ba lô để mở túi.	Bấm biểu tượng ba lô để mở túi.
+original	close_bag	"Game instruction: Bấm nút X để đóng túi.
+Player question: Bạn nhắc lại việc phải làm ngay lúc này được không?"	Bấm X để đóng túi.	Bấm X để đóng túi.	Bấm X để đóng túi.
+original	sow	"Game instruction: Bấm nút công cụ trên ô đất được đánh dấu để gieo hạt cà rốt.
+Player question: Bạn nhắc lại việc phải làm ngay lúc này được không?"	Nhắm ô đất đánh dấu rồi bấm nút công cụ để gieo hạt cà rốt.	Nhắm ô đất đánh dấu rồi bấm nút công cụ để gieo hạt cà rốt.	Nhắm ô đất đánh dấu rồi bấm nút công cụ để gieo hạt cà rốt.
+original	equip_seed	"Game instruction: Chọn ô hạt cà rốt đang sáng trong túi.
+Player question: Bạn nhắc lại việc phải làm ngay lúc này được không?"	Chạm ô hạt cà rốt đang sáng để cầm hạt.	Chạm ô hạt cà rốt đang sáng để cầm hạt.	Chạm ô hạt cà rốt đang sáng để cầm hạt.
+original	open_bag	"Game instruction: Mở túi bằng biểu tượng ba lô.
+Player question: Bạn nhắc lại việc phải làm ngay lúc này được không?"	Bấm biểu tượng ba lô để mở túi.	Bấm biểu tượng ba lô để mở túi.	Bấm biểu tượng ba lô để mở túi.

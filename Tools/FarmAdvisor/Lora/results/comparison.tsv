@@ -1,0 +1,209 @@
+﻿case	state	question_and_facts	reference	base	lora	base_correct	lora_correct
+1	home_hoe	"Game facts:
+Home; starter active; hoe and watering can not collected
+
+Question: At this point, which action advances the walkthrough?"	Follow the yellow arrow and tap the hand button to pick up the hoe.	"At this point, the action that advances the walkthrough is ""hoe and watering can not collected."""	Go to the designated area marked with a red dot.	0	0
+2	home_can	"Game facts:
+Home; starter active; hoe collected; watering can not collected
+
+Question: At this point, which action advances the walkthrough?"	Follow the yellow arrow and tap the hand button to pick up the watering can.	At this point, advancing the walkthrough requires collecting a hoe and then using it to water the garden.	Navigate to the designated area and locate the hoe first. Then, use the watering can to water the crops.	0	0
+3	home_exit	"Game facts:
+Home; hoe and watering can collected
+
+Question: At this point, which action advances the walkthrough?"	Go through the exit to reach the farm.	At this point, you should collect the hoe and water to continue your exploration.	Navigate through the field to reach the marked area.	0	0
+4	equip_hoe	"Game facts:
+Farm; tutorial Hoe; holding nothing; bag closed
+
+Question: At this point, which action advances the walkthrough?"	Open the bag and equip the hoe.	At this point, you hold nothing and have a bag closed, so the immediate action that advances the walkthrough is to open your bag.	Open the bag and find the hoe.	1	1
+5	till	"Game facts:
+Farm; tutorial Hoe; holding hoe; bag closed
+
+Question: At this point, which action advances the walkthrough?"	Follow the arrow and use the tool button to till the marked plot.	"At this point, you advance to the next step by selecting ""Hoe"" from the menu."	Open the bag and use the hoe to cultivate the land.	0	0
+6	seed_space	"Game facts:
+Farm; tutorial GiveSeed; bag full
+
+Question: At this point, which action advances the walkthrough?"	Free one bag slot to receive the tutorial carrot seed.	"At this point, you advance to the next step by selecting ""Give Seed"" from the bag."	Open the bag and select the seed to plant.	0	0
+7	open_bag	"Game facts:
+Farm; tutorial Plant; carrot seed in bag; not equipped; bag closed
+
+Question: At this point, which action advances the walkthrough?"	Open the bag to find the carrot seed.	At this point, you need to plant a carrot seed in the bag.	Open the bag and equip the carrot seed to begin planting.	0	1
+8	equip_seed	"Game facts:
+Farm; tutorial Plant; carrot seed in bag; not equipped; bag open
+
+Question: At this point, which action advances the walkthrough?"	Tap the highlighted carrot seed to equip it.	At this point, you advance to the next step by planting a carrot seed in the bag.	Open the bag to find the carrot seed.	0	0
+9	close_bag	"Game facts:
+Farm; tutorial Plant; holding carrot seed; bag open
+
+Question: At this point, which action advances the walkthrough?"	Close the bag and return to the marked plot.	At this point, you plant a carrot seed and hold it in your hand.	Open the bag to find the carrot seed.	0	0
+10	sow	"Game facts:
+Farm; tutorial Plant; holding carrot seed; bag closed
+
+Question: At this point, which action advances the walkthrough?"	Aim at the marked plot and tap the tool button to sow the carrot seed.	"At this point, pressing the ""Plant"" button will advance the walkthrough."	Open the bag and select the carrot seed to plant.	0	0
+11	equip_can	"Game facts:
+Farm; tutorial Water; watering can in bag; not equipped
+
+Question: At this point, which action advances the walkthrough?"	Open the bag and equip the watering can.	"At this point, you advance to the next step by selecting ""Water"" from the menu."	Open the bag and equip the waterer to start the task.	0	1
+12	water	"Game facts:
+Farm; tutorial Water; holding watering can
+
+Question: At this point, which action advances the walkthrough?"	Aim at the marked plot and tap the tool button to water it.	"At this point, pressing the ""Water"" button will advance the walkthrough."	Open the door and find the watering can.	0	0
+13	complete	"Game facts:
+Farm; starter tutorial complete
+
+Question: At this point, which action advances the walkthrough?"	Open the quest list to find a new goal.	At this point, the next action is to start the tutorial.	Navigate to the farm and find the designated area where you can start your tutorial.	0	0
+14	home_hoe	"Game facts:
+Home; starter active; hoe and watering can not collected
+
+Question: Could you tell me the immediate action for my current progress?"	Follow the yellow arrow and tap the hand button to pick up the hoe.	The immediate action is to collect a hoe and water can from the garden.	Go to the farm and find the hoe first.	0	0
+15	home_can	"Game facts:
+Home; starter active; hoe collected; watering can not collected
+
+Question: Could you tell me the immediate action for my current progress?"	Follow the yellow arrow and tap the hand button to pick up the watering can.	The immediate action for your current progress is to collect a hoe.	Go to the farm and find the hoe first. Then, go back to the village and buy a watering can.	0	0
+16	home_exit	"Game facts:
+Home; hoe and watering can collected
+
+Question: Could you tell me the immediate action for my current progress?"	Go through the exit to reach the farm.	The immediate action is to collect your tools (hoe and watering can).	Go to the designated area and use the hoe to turn over the soil.	0	0
+17	equip_hoe	"Game facts:
+Farm; tutorial Hoe; holding nothing; bag closed
+
+Question: Could you tell me the immediate action for my current progress?"	Open the bag and equip the hoe.	The immediate action is to open your bag.	Open the bag to find the hoe.	1	1
+18	till	"Game facts:
+Farm; tutorial Hoe; holding hoe; bag closed
+
+Question: Could you tell me the immediate action for my current progress?"	Follow the arrow and use the tool button to till the marked plot.	The immediate action is to use the hoe to break the bag.	Open the bag to find the tool needed.	0	0
+19	seed_space	"Game facts:
+Farm; tutorial GiveSeed; bag full
+
+Question: Could you tell me the immediate action for my current progress?"	Free one bag slot to receive the tutorial carrot seed.	The immediate action for your current progress is to plant a seed in the bag.	Open the bag and select the seed to plant.	0	0
+20	open_bag	"Game facts:
+Farm; tutorial Plant; carrot seed in bag; not equipped; bag closed
+
+Question: Could you tell me the immediate action for my current progress?"	Open the bag to find the carrot seed.	I could plant a carrot seed in the bag.	Open the bag to find the carrot seed.	0	1
+21	equip_seed	"Game facts:
+Farm; tutorial Plant; carrot seed in bag; not equipped; bag open
+
+Question: Could you tell me the immediate action for my current progress?"	Tap the highlighted carrot seed to equip it.	I can plant a carrot seed in the bag.	Open the bag to find the carrot seed.	0	0
+22	close_bag	"Game facts:
+Farm; tutorial Plant; holding carrot seed; bag open
+
+Question: Could you tell me the immediate action for my current progress?"	Close the bag and return to the marked plot.	The immediate action is to plant a carrot seed in the bag.	Open the bag to find the carrot seed.	0	0
+23	sow	"Game facts:
+Farm; tutorial Plant; holding carrot seed; bag closed
+
+Question: Could you tell me the immediate action for my current progress?"	Aim at the marked plot and tap the tool button to sow the carrot seed.	The immediate action is to plant a carrot seed in the bag.	Open the bag and select the carrot seed to plant.	0	0
+24	equip_can	"Game facts:
+Farm; tutorial Water; watering can in bag; not equipped
+
+Question: Could you tell me the immediate action for my current progress?"	Open the bag and equip the watering can.	I'm currently at the water station with no equipment.	Open the bag and equip the watering can.	0	1
+25	water	"Game facts:
+Farm; tutorial Water; holding watering can
+
+Question: Could you tell me the immediate action for my current progress?"	Aim at the marked plot and tap the tool button to water it.	The immediate action is to use the watering can.	Go to the designated farm location and locate the water source. Then, use the watering can to fill it up.	1	0
+26	complete	"Game facts:
+Farm; starter tutorial complete
+
+Question: Could you tell me the immediate action for my current progress?"	Open the quest list to find a new goal.	The immediate action for your current progress is to continue farming and growing crops.	Go to the farm and select the desired seed type.	0	0
+27	home_hoe	"Game facts:
+Home; starter active; hoe and watering can not collected
+
+Question: Theo tiến độ của tôi lúc này, thao tác kế tiếp là gì?"	Đi theo mũi tên vàng và bấm nút bàn tay để nhặt cuốc.	Theo đang tiến độ trong quá trình trồng trọt và chăm sóc cây trồng.	Đi qua nhà để bấm nút bàn tay và cầm cuốc để nhặt đất.	0	0
+28	home_can	"Game facts:
+Home; starter active; hoe collected; watering can not collected
+
+Question: Theo tiến độ của tôi lúc này, thao tác kế tiếp là gì?"	Đi theo mũi tên vàng và bấm nút bàn tay để nhặt bình tưới.	Theo đang tiến độ trong quá trình thu hoạch và chăm sóc đất nhà.	Chọn ô đất để bón đất rồi nhặt cuốc.	0	0
+29	home_exit	"Game facts:
+Home; hoe and watering can collected
+
+Question: Theo tiến độ của tôi lúc này, thao tác kế tiếp là gì?"	Đi qua cổng ra khỏi nhà để tới Farm.	Theo đang tiến độ tốt, thao tác tiếp theo là sử dụng máy sấy khô để thu hoạch và sơ chế các hạt giống.	Đi qua nhà để bắt đầu việc mua nông sản.	0	0
+30	equip_hoe	"Game facts:
+Farm; tutorial Hoe; holding nothing; bag closed
+
+Question: Theo tiến độ của tôi lúc này, thao tác kế tiếp là gì?"	Mở túi và chọn cuốc để cầm.	Theo đang tiến độ tốt, thao tác kế tiếp là mở hộp giấy.	Đi qua cửa sổ để cầm túi.	0	0
+31	till	"Game facts:
+Farm; tutorial Hoe; holding hoe; bag closed
+
+Question: Theo tiến độ của tôi lúc này, thao tác kế tiếp là gì?"	Đi theo mũi tên rồi bấm nút công cụ để cuốc ô đất đánh dấu.	Theo đang tiến độ tốt, thao tác kế tiếp là mở gói.	Chờ cuốc bấm túi để cầm.	0	0
+32	seed_space	"Game facts:
+Farm; tutorial GiveSeed; bag full
+
+Question: Theo tiến độ của tôi lúc này, thao tác kế tiếp là gì?"	Chừa một ô trống trong túi để nhận hạt cà rốt.	Theo tiến độ của bạn lúc này, thao tác kế tiếp là đặt một hạt vào trong túi.	Đi qua góc cạnh để tìm túi nhỏ.	0	0
+33	open_bag	"Game facts:
+Farm; tutorial Plant; carrot seed in bag; not equipped; bag closed
+
+Question: Theo tiến độ của tôi lúc này, thao tác kế tiếp là gì?"	Mở túi để tìm hạt cà rốt.	Theo đang tiến độ trong quá trình trồng cây.	Đi qua góc nhà để找到布料。	0	0
+34	equip_seed	"Game facts:
+Farm; tutorial Plant; carrot seed in bag; not equipped; bag open
+
+Question: Theo tiến độ của tôi lúc này, thao tác kế tiếp là gì?"	Bấm ô hạt cà rốt đang sáng để cầm hạt.	Theo đang tiến độ trong quá trình trồng cây.	Đi qua cửa sổ để cầm hạt cà rốt trong túi.	0	0
+35	close_bag	"Game facts:
+Farm; tutorial Plant; holding carrot seed; bag open
+
+Question: Theo tiến độ của tôi lúc này, thao tác kế tiếp là gì?"	Đóng túi rồi quay lại ô đất đánh dấu.	Theo đang tiến độ tốt, thao tác kế tiếp là mở hộp chứa hạt giống.	Đi qua cửa sổ để cầm hạt cà rốt.	0	0
+36	sow	"Game facts:
+Farm; tutorial Plant; holding carrot seed; bag closed
+
+Question: Theo tiến độ của tôi lúc này, thao tác kế tiếp là gì?"	Nhắm ô đất đánh dấu và bấm nút công cụ để gieo hạt cà rốt.	Theo đang tiến độ tốt, thao tác kế tiếp là mở hộp và chọn một cây trồng.	Bấm nút bàn tay để nhặt hạt cà rốt.	0	0
+37	equip_can	"Game facts:
+Farm; tutorial Water; watering can in bag; not equipped
+
+Question: Theo tiến độ của tôi lúc này, thao tác kế tiếp là gì?"	Mở túi và chọn bình tưới để cầm.	Theo đang tiến độ tốt, thao tác kế tiếp là sử dụng nước để cung cấp cho cây trồng.	Chọn bình tưới trong túi để bàn tay.	0	1
+38	water	"Game facts:
+Farm; tutorial Water; holding watering can
+
+Question: Theo tiến độ của tôi lúc này, thao tác kế tiếp là gì?"	Nhắm ô đất đánh dấu rồi bấm nút công cụ để tưới.	Theo tiến độ của bạn lúc này, thao tác kế tiếp là sử dụng nước để cung cấp nước cho cây trồng.	Tôi cần tìm một bát chậu để nhặt đất.	1	0
+39	complete	"Game facts:
+Farm; starter tutorial complete
+
+Question: Theo tiến độ của tôi lúc này, thao tác kế tiếp là gì?"	Mở danh sách nhiệm vụ để tìm mục tiêu mới.	Theo tiến độ của bạn lúc này, thao tác kế tiếp là hoàn thành thủ tục khởi động.	Đi qua cửa hàng để mua vật phẩm.	0	0
+40	home_hoe	"Game facts:
+Home; starter active; hoe and watering can not collected
+
+Question: Chỉ tôi đúng thao tác phải thực hiện ở trạng thái hiện tại với."	Đi theo mũi tên vàng và bấm nút bàn tay để nhặt cuốc.	Để điều chỉnh hiện tại, tôi cần biết trạng thái hiện tại của bạn.	Đi qua nhà để bấm nút bàn tay và cầm cuốc.	0	1
+41	home_can	"Game facts:
+Home; starter active; hoe collected; watering can not collected
+
+Question: Chỉ tôi đúng thao tác phải thực hiện ở trạng thái hiện tại với."	Đi theo mũi tên vàng và bấm nút bàn tay để nhặt bình tưới.	Để điều chỉnh nước trong nhà cửa, bạn cần sử dụng水泵 hoặc máy xay nước.	Đi qua nhà để bấm nút bàn tay để nhặt cuốc.	0	0
+42	home_exit	"Game facts:
+Home; hoe and watering can collected
+
+Question: Chỉ tôi đúng thao tác phải thực hiện ở trạng thái hiện tại với."	Đi qua cổng ra khỏi nhà để tới Farm.	Để tiếp tục, tôi cần biết hiện tại là trong trạng thái nào để có thể hướng dẫn bạn thao tác.	Đi qua nhà để có búa và cuốc.	0	0
+43	equip_hoe	"Game facts:
+Farm; tutorial Hoe; holding nothing; bag closed
+
+Question: Chỉ tôi đúng thao tác phải thực hiện ở trạng thái hiện tại với."	Mở túi và chọn cuốc để cầm.	Hoa.	Mở túi để lấy cuốc.	0	1
+44	till	"Game facts:
+Farm; tutorial Hoe; holding hoe; bag closed
+
+Question: Chỉ tôi đúng thao tác phải thực hiện ở trạng thái hiện tại với."	Đi theo mũi tên rồi bấm nút công cụ để cuốc ô đất đánh dấu.	Tôi cần mở khóa hộp để sử dụng máy cày.	Mở túi để lấy búa.	0	0
+45	seed_space	"Game facts:
+Farm; tutorial GiveSeed; bag full
+
+Question: Chỉ tôi đúng thao tác phải thực hiện ở trạng thái hiện tại với."	Chừa một ô trống trong túi để nhận hạt cà rốt.	Để thực hiện tutorial này, bạn cần cho seed trong túi.	Đi qua cửa sổ để tìm túi hạt.	0	0
+46	open_bag	"Game facts:
+Farm; tutorial Plant; carrot seed in bag; not equipped; bag closed
+
+Question: Chỉ tôi đúng thao tác phải thực hiện ở trạng thái hiện tại với."	Mở túi để tìm hạt cà rốt.	Để thực hiện thao tác này, bạn cần mở lại và lấy ra một lượng nhỏ carrot seed từ trong hộp chứa.	Mở túi để tìm hạt cà rốt.	0	1
+47	equip_seed	"Game facts:
+Farm; tutorial Plant; carrot seed in bag; not equipped; bag open
+
+Question: Chỉ tôi đúng thao tác phải thực hiện ở trạng thái hiện tại với."	Bấm ô hạt cà rốt đang sáng để cầm hạt.	Để thực hiện thao tác này, bạn cần mở lại gói hạt và lấy ra một lượng nhỏ hạt.	Mở túi để tìm hạt cà rốt.	0	0
+48	close_bag	"Game facts:
+Farm; tutorial Plant; holding carrot seed; bag open
+
+Question: Chỉ tôi đúng thao tác phải thực hiện ở trạng thái hiện tại với."	Đóng túi rồi quay lại ô đất đánh dấu.	Để thực hiện thao tác này, bạn cần mở lại hộp chứa và đậy chặt.	Mở túi để lấy hạt cà rốt.	0	0
+49	sow	"Game facts:
+Farm; tutorial Plant; holding carrot seed; bag closed
+
+Question: Chỉ tôi đúng thao tác phải thực hiện ở trạng thái hiện tại với."	Nhắm ô đất đánh dấu và bấm nút công cụ để gieo hạt cà rốt.	Để thực hiện thao tác này, bạn cần mở lại hộp chứa và cắm vào hạt giống.	Mở túi để lấy hạt cà rốt.	0	0
+50	equip_can	"Game facts:
+Farm; tutorial Water; watering can in bag; not equipped
+
+Question: Chỉ tôi đúng thao tác phải thực hiện ở trạng thái hiện tại với."	Mở túi và chọn bình tưới để cầm.	"Để sử dụng nước trên vườn cây, bạn cần mở can nước và nhấn vào nút ""Water"" trong bộ sưu tập."	Mở túi để tìm bình tưới.	0	1
+51	water	"Game facts:
+Farm; tutorial Water; holding watering can
+
+Question: Chỉ tôi đúng thao tác phải thực hiện ở trạng thái hiện tại với."	Nhắm ô đất đánh dấu rồi bấm nút công cụ để tưới.	Để thực hiện thao tác này, bạn cần mở khóa hoặc sử dụng khóa nước của nhà cửa.	Mở bút chì và cầm tia nước để quét đất.	0	0
+52	complete	"Game facts:
+Farm; starter tutorial complete
+
+Question: Chỉ tôi đúng thao tác phải thực hiện ở trạng thái hiện tại với."	Mở danh sách nhiệm vụ để tìm mục tiêu mới.	"Để hoàn thành tutorial mới, bạn cần thực hiện các bước sau: ""Tạo một mô hình nông nghiệp mới"""	Đi qua cửa sổ để xem hình ảnh farm.	0	0

@@ -1,0 +1,543 @@
+next	what should I do next
+next	where do I start
+next	current tutorial step
+next	toi nen lam gi tiep theo
+next	buoc huong dan hien tai
+hoe	how do I till the soil
+hoe	where is the hoe
+hoe	how do I use my hoe
+hoe	toi dung cuoc the nao
+hoe	cuoc dat o dau
+plant	how do I plant a seed
+plant	how to sow carrot seeds
+plant	how do I equip the carrot seed
+plant	lam sao gieo hat ca rot
+plant	chon hat giong ca rot de gieo
+water	how do I water the crop
+water	how to use the watering can
+water	where is the watering can
+water	lam sao tuoi nuoc cho cay
+water	dung binh tuoi the nao
+shop	where is the shop
+shop	how do I buy seeds
+shop	find the merchant
+shop	mua hat giong o dau
+shop	cua hang nam o dau
+land	how do I unlock more land
+land	how to buy another plot
+land	what level do I need to expand the farm
+land	mo rong nong trai can cap may
+land	mua manh dat moi bao nhieu vang
+bag	how do I open my bag
+bag	where is my inventory
+bag	how do I equip items from the backpack
+bag	mo tui do o dau
+bag	lay do ra khoi tui
+harvest	how do I harvest carrots
+harvest	when can I harvest crops
+harvest	how to pick ripe vegetables
+harvest	lam sao thu hoach ca rot
+harvest	khi nao cay chin de thu hoach
+plant	can I sow a carrot after tilling
+plant	how to sow seedlings in soil
+water	my carrots need water
+water	water carrots in a tilled plot
+shop	find the shopkeeper in the farm
+gold	how can I earn more gold
+gold	how do I earn coins from crops
+gold	where can I sell my harvest for money
+gold	lam sao kiem them vang
+gold	ban nong san kiem tien
+level	how can I level up
+level	how can I gain experience
+level	how to earn xp and level up
+level	lam sao de len cap
+level	kiem kinh nghiem o dau
+next	What is the next objective?
+next	I'm lost, what do I do now?
+next	Which tutorial task comes after this?
+next	I just arrived, what is my first task?
+next	Where is the game telling me to go now?
+next	Mình mới vào game thì bắt đầu từ đâu?
+next	Xong bước này rồi làm gì nữa?
+next	Giờ nhiệm vụ hướng dẫn bảo mình đi đâu?
+next	Mình bị kẹt, chỉ mình bước kế tiếp với.
+next	sau buoc nay thi toi nen lam gi
+next	moi vao game can lam gi dau tien
+next	nhac toi viec can lam bay gio
+hoe	Which tool prepares the ground for planting?
+hoe	How do I break up an untouched patch?
+hoe	Can I till this ground with the hoe?
+hoe	I have the hoe equipped, which button tills?
+hoe	Where can I pick up the hoe at home?
+hoe	Làm sao xới một ô đất chưa cuốc?
+hoe	Cây cuốc để ở chỗ nào trong nhà?
+hoe	Cầm cuốc rồi bấm nút nào để xới đất?
+hoe	Ô đất còn nguyên, làm sao cuốc cho tơi?
+hoe	phai bam nut nao de cuoc o dat
+hoe	lam sao xoi ruong bang cuoc
+hoe	nhat cay cuoc trong nha the nao
+plant	How do I sow a carrot on the marked plot?
+plant	How do I put seeds into prepared soil?
+plant	I tilled the ground, how do I plant my seed?
+plant	What button places the seed in the ground?
+plant	The seed is equipped, can I sow it here?
+plant	Đất đã xới rồi, mình gieo hạt thế nào?
+plant	Bấm nút nào để đặt hạt cà rốt xuống đất?
+plant	Mình cầm hạt trên tay rồi, gieo vào ô đánh dấu sao?
+plant	Có thể gieo ngay trên ô vừa cuốc được không?
+plant	gieo hat vao o dat da cuoc nhu the nao
+plant	co hat ca rot roi trong xuong dat sao
+plant	bam gi de trong hat da chon
+water	Which button waters a planted plot?
+water	How do I irrigate my seedlings?
+water	I equipped the can, how do I water the seed?
+water	My soil looks dry. How do I make it wet?
+water	How do I use the can on the marked soil?
+water	Cây mới gieo thì tưới thế nào?
+water	Bình tưới nằm chỗ nào trong nhà?
+water	Đất khô rồi, bấm nút nào để tưới ướt?
+water	Tôi đang cầm bình, tưới cho mầm cây sao?
+water	binh tuoi o dau trong nha
+water	tuoi o dat vua gieo bang nut nao
+water	dung binh tuoi de lam uot dat sao
+shop	How do I open the seed vendor?
+shop	Which button talks to the shopkeeper?
+shop	Where can I purchase carrot seeds?
+shop	How do I check the price of a seed at the store?
+shop	Show me where to buy planting supplies.
+shop	Mình muốn mua thêm hạt, qua quầy nào?
+shop	Đứng cạnh người bán hàng thì bấm gì?
+shop	Xem giá hạt giống trong cửa hàng ở đâu?
+shop	Quầy bán hạt cà rốt nằm chỗ nào?
+shop	tim nguoi ban hat giong o farm
+shop	mo cua hang bang nut nao
+shop	mua them hat ca rot tai quay nao
+land	What is the price for claiming extra farmland?
+land	Can I buy an extra field at level two?
+land	How much does a new plot cost?
+land	How do I use the claim sign to expand my field?
+land	What are the requirements for farm expansion?
+land	Mua đất ở bảng mở rộng cần đủ điều kiện gì?
+land	Có đủ vàng mà bảng mua đất báo chưa được vì sao?
+land	Cần cấp mấy mới mở được ô ruộng mới?
+land	Thửa ruộng mới giá bao nhiêu?
+land	dieu kien mo khoa dat nong trai moi
+land	lam sao mua them ruong o bang cam
+land	cap hai co duoc mua dat moi khong
+bag	Where can I see what I'm carrying?
+bag	Which icon opens my backpack?
+bag	How do I switch the item I'm holding?
+bag	Can I take a tool out of my inventory?
+bag	Where are the empty inventory slots?
+bag	Biểu tượng ba lô ở đâu để mở túi?
+bag	Làm sao đổi vật đang cầm trên tay?
+bag	Mình muốn xem những món đang có trong túi.
+bag	Túi đầy thì xem các ô đồ ở đâu?
+bag	cham vao dau de mo ba lo
+bag	doi mon dang cam qua mon khac sao
+bag	lay dung cu tu tui ra cam the nao
+harvest	What do I press to gather a ripe carrot?
+harvest	How can I tell my vegetables are ready to pick?
+harvest	The crop is mature, how do I collect it?
+harvest	When can I pull the carrots out of the soil?
+harvest	How do I pick a fully grown crop?
+harvest	Cà rốt chín rồi bấm gì để nhổ?
+harvest	Dấu hiệu nào cho biết đến lúc thu hoạch?
+harvest	Nhặt rau đã lớn bằng nút nào?
+harvest	Làm sao lấy củ cà rốt đã trưởng thành khỏi luống?
+harvest	khi nao duoc nho ca rot khoi dat
+harvest	rau chin thi bam gi de hai
+harvest	cay lon roi lam sao thu hoach
+gold	How can I make money from my farm?
+gold	Can I sell ripe vegetables for coins?
+gold	What activities reward gold?
+gold	Where do I sell my produce for cash?
+gold	I need more coins, what's a way to earn them?
+gold	Bán rau thu hoạch rồi có được vàng không?
+gold	Làm gì để kiếm tiền trong nông trại?
+gold	Nhiệm vụ có thưởng vàng không?
+gold	Mình muốn có thêm xu thì nên làm gì?
+gold	ban rau de lay vang nhu the nao
+gold	kiem tien tu nong san o dau
+gold	viec gi giup kiem them xu
+level	What gives my character XP?
+level	How can I increase my character level?
+level	Do quests grant experience points?
+level	Where do I check level progress?
+level	I need more XP, which activities count?
+level	Hoàn thành nhiệm vụ có nhận điểm kinh nghiệm không?
+level	Xem tiến độ lên cấp ở đâu?
+level	Làm việc gì để tăng XP cho nhân vật?
+level	Muốn nhân vật lên cấp nhanh thì làm gì?
+level	lam sao tang cap nhan vat
+level	xem thanh tien do kinh nghiem o dau
+level	ban nong san co tang xp khong
+next	Bây giờ cần làm gì?
+next	Giờ mình nên làm gì để tiếp tục?
+next	Cái tutorial này tới bước nào rồi?
+next	Tôi đã nhặt xong dụng cụ, bước tiếp theo là gì?
+next	Chỉ mình việc cần làm ngay bây giờ đi.
+next	Mình đến Farm rồi, giờ hướng dẫn cần mình làm gì?
+next	Xong phần hướng dẫn rồi thì tiếp tục thế nào?
+next	bay gio can lam gi nua de qua buoc
+next	toi dung yen chua biet gio phai lam gi
+next	cho minh biet muc tieu tut hien tai
+next	What am I supposed to do right now?
+next	I reached the farm and lost track of the tutorial.
+next	What's the next thing the guide wants me to do?
+next	Can you point me to my current objective?
+next	I finished that step. What's next?
+next	How do I continue the tutorial from here?
+hoe	Ô này chưa cuốc, làm sao để chuẩn bị đất?
+hoe	Mình chọn cuốc rồi, đưa cuốc xuống luống bằng nút nào?
+hoe	Dùng dụng cụ gì để làm tơi đất?
+hoe	Nút nào dùng để xới luống?
+hoe	dat con nguyen chua lam toi thi xu ly sao
+hoe	How can I prepare this untilled soil?
+hoe	What tool should I use to loosen the dirt?
+hoe	The plot is untouched. How do I till it?
+plant	Tôi đã cuốc đất và có hạt, gieo bằng nút nào?
+plant	Mình cầm sẵn hạt cà rốt rồi, thao tác trồng sao?
+plant	Hạt giống phải gieo vào loại ô đất nào?
+plant	Gieo hạt vào luống mới xới thế nào?
+plant	chon hat xong thi bam cai gi de gieo
+plant	How do I sow the seed I'm holding?
+plant	Where should I sow the carrot seed after tilling?
+plant	Which button plants an equipped seed?
+water	Cây mới trồng chưa được tưới, giờ dùng bình sao?
+water	Tưới bằng bình phải nhắm vào chỗ nào?
+water	Mình đang cầm bình tưới, bấm gì cho đất ướt?
+water	Đất khô thì cần tưới bằng dụng cụ nào?
+water	bam gi de tuoi mam ca rot
+water	Which control uses the watering can on a seed?
+water	Can I water the seed right after planting?
+water	I have the can, how do I make the plot wet?
+shop	Muốn mua hạt ở quầy nông sản thì mở cửa hàng thế nào?
+shop	NPC nào bán hạt giống?
+shop	Tôi đứng cạnh quầy rồi, bấm gì để mua đồ?
+shop	Cửa hàng hiển thị giá hạt giống ở đâu?
+shop	quay ban hat giong mo bang nut ban tay khong
+shop	How can I talk to the seed seller?
+shop	Where do I buy an extra pack of seeds?
+shop	How do I see seed prices at the produce stall?
+land	Tôi có một nghìn vàng rồi, sao chưa mua được đất mới?
+land	Điều kiện ở biển mở rộng nông trại là gì?
+land	Mua thêm đất cần bao nhiêu tiền và cấp mấy?
+land	Nhân vật cấp hai có mở rộng ruộng được chưa?
+land	du vang roi nhung bang mo dat van bi khoa
+land	I can afford another field, why can't I buy it?
+land	What do I need to claim land at the sign?
+land	How much gold and what level unlock expansion?
+bag	Bấm biểu tượng nào để xem đồ mình mang theo?
+bag	Từ túi đồ làm sao chuyển vật phẩm sang tay?
+bag	Làm sao xem còn chỗ trống trong ba lô không?
+bag	Muốn đổi từ dụng cụ đang cầm sang món khác thì làm gì?
+bag	vao kho do doi vat pham dang cam sao
+bag	Which icon shows my inventory slots?
+bag	I need to put another item in my hand.
+bag	How do I equip an item after opening the backpack?
+harvest	Khi cây trưởng thành rồi thì thu hoạch bằng thao tác gì?
+harvest	Nhổ cà rốt chín với nút bàn tay hay nút công cụ?
+harvest	Lúc nào mình có thể hái rau được?
+harvest	Cây đã lớn, làm sao lấy nông sản ra?
+harvest	cay da chin can bam nut gi de lay rau
+harvest	Which button gathers a mature crop?
+harvest	How do I collect a carrot once it's ripe?
+harvest	My vegetables are fully grown. How do I pick them?
+gold	Có cách nào kiếm thêm tiền từ rau mình vừa thu hoạch không?
+gold	Tôi muốn bán cà rốt lấy vàng thì làm thế nào?
+gold	Làm nhiệm vụ có được thưởng tiền không?
+gold	Bán nông sản để có thêm xu được không?
+gold	can them vang thi nen ban gi
+gold	Can farming earn me coins?
+gold	What's a good way to earn money with my harvested carrots?
+gold	Where do I sell produce to get paid?
+level	Điểm kinh nghiệm để lên cấp kiếm ở đâu?
+level	Làm sao biết mình còn thiếu bao nhiêu XP?
+level	Bán nông sản có được kinh nghiệm cho nhân vật không?
+level	Muốn tăng cấp thì làm nhiệm vụ có giúp không?
+level	nhan vat tang cap bang cach nao
+level	Where can I check my progress toward the next level?
+level	Do crop sales give me XP?
+level	Which activities increase my experience?
+next	I opened a fresh save and have no clue what to do first
+next	What is my next task in this save
+next	What does the guide expect me to finish now
+next	Remind me of the immediate starter objective
+next	What should I focus on after picking up both tools
+next	I stepped into the farm, where does the tutorial want me
+next	Is there anything left in my starter checklist
+next	What action advances this tutorial right now
+next	Mình lỡ tắt hướng dẫn, bây giờ nên làm bước gì
+next	Còn việc gì chưa xong trong phần hướng dẫn đầu game
+next	Nên ưu tiên làm gì ở màn chơi hiện tại
+next	Chỉ mình hành động tiếp theo để qua bước với
+next	Mới mở lại bản lưu thì làm tiếp phần nào
+next	Xong hai món đồ rồi hướng dẫn còn bảo làm gì
+next	Vừa sang nông trại, hướng dẫn còn yêu cầu gì nữa
+next	moi mo lai save chua nho phai lam viec gi
+next	I can't remember the last tutorial message. I opened a fresh save and have no clue what to do first?
+next	Mình quên mất dòng hướng dẫn vừa hiện. Mình lỡ tắt hướng dẫn, bây giờ nên làm bước gì?
+next	I have just returned to my save. What is my next task in this save?
+next	Mình vừa mở lại bản lưu. Còn việc gì chưa xong trong phần hướng dẫn đầu game?
+next	Which tutorial instruction comes next
+next	What remains before I finish the starter tutorial
+next	What am I supposed to do at this point
+next	I am stuck and need the next objective
+next	Tôi chưa rõ phải làm gì tiếp đây
+next	Giờ đến lượt mình làm bước nào
+next	Còn bước hướng dẫn nào chưa xong
+next	Mới vào chơi nên chưa biết làm gì trước
+hoe	How do I turn an untilled square into workable ground
+hoe	My hoe is in hand but the soil still looks untouched
+hoe	What do I press to swing the hoe at a plot
+hoe	Do I need to face the square when using the hoe
+hoe	How do I prepare the patch indicated by the arrow
+hoe	Where should I aim for the hoe to hit the soil
+hoe	Which action changes raw dirt into tilled soil
+hoe	The first plot is marked, how do I break up its soil
+hoe	Mặt đất chưa tơi, dùng cuốc thế nào cho đúng
+hoe	Nhắm vào đâu để cuốc trúng ô đất
+hoe	Chỗ có mũi tên thì thao tác cuốc ra sao
+hoe	Có cuốc trong túi rồi dùng xới luống bằng cách nào
+hoe	Cầm cuốc mà đất vẫn nguyên, bấm gì cho đúng
+hoe	Đất chưa cày thì chuẩn bị luống bằng cách nào
+hoe	Làm sao để dùng cuốc lên đúng ô đang đứng cạnh
+hoe	o ruong dang cung thi xoi bang nut nao
+hoe	I can see the marked patch. How do I turn an untilled square into workable ground?
+hoe	Ô đất chỉ dẫn đang ở trước mặt. Mặt đất chưa tơi, dùng cuốc thế nào cho đúng?
+hoe	My hoe is already equipped. My hoe is in hand but the soil still looks untouched?
+hoe	Mình đã lấy cuốc ra cầm. Nhắm vào đâu để cuốc trúng ô đất?
+hoe	Where is the starter hoe in the house
+hoe	How do I get the hoe before going to the farm
+hoe	How should I till this patch of soil
+hoe	Which tool do I use to loosen the soil
+hoe	Cuốc ở phía nào trong nhà lúc mới chơi
+hoe	Tìm cây cuốc đầu game ở chỗ nào
+hoe	Dùng gì xới đất thành luống để trồng
+hoe	Cách xới luống đất trước khi gieo là gì
+plant	How do I move one carrot seed from my hand into a plot
+plant	My ground is tilled and I want to put a seed in it
+plant	What is the control for sowing on a prepared patch
+plant	Will the selected seed go into the highlighted square
+plant	I received a starter seed, what is the planting action
+plant	How should I aim before sowing on this plot
+plant	Can I plant in untouched dirt or do I need to till it
+plant	I selected carrot seeds in inventory, how do I sow one
+plant	Hạt cà rốt được tặng thì gieo vào đâu trên luống
+plant	Cầm hạt rồi có phải đóng túi mới gieo được không
+plant	Bước gieo cần ô đất đã được cuốc hay chưa
+plant	Tôi muốn trồng hạt trên ô được đánh dấu, làm sao
+plant	Đã xới luống và chọn hạt, nút nào để gieo
+plant	Gieo hạt đúng ô hướng dẫn bằng thao tác nào
+plant	Hạt đang ở tay, làm sao đặt hạt xuống đất
+plant	dat da toi roi bam nut nao de gieo hat
+plant	The soil has already been tilled. How do I move one carrot seed from my hand into a plot?
+plant	Mình vừa xới xong ô đất. Hạt cà rốt được tặng thì gieo vào đâu trên luống?
+plant	My carrot seed is equipped. My ground is tilled and I want to put a seed in it?
+plant	Hạt cà rốt đã ở trên tay. Cầm hạt rồi có phải đóng túi mới gieo được không?
+plant	Is this plot ready for me to sow a seed
+plant	Can I sow on this tilled plot now
+plant	Which button plants a seed on prepared soil
+plant	Can seeds go straight into an untilled plot
+plant	Đất đã xới thì có gieo hạt luôn được chưa
+plant	Cầm hạt giống rồi bấm gì để gieo xuống đất
+plant	Gieo hạt trên ô đất vừa cuốc bằng nút nào
+plant	Tôi muốn trồng hạt vào đúng ô đất đã đánh dấu
+water	The new seed is dry, which control waters it
+water	How do I pour the watering can over this plot
+water	I just sowed a carrot, how do I wet the soil
+water	What should I equip to irrigate the marked square
+water	Does the tool button work for watering a planted patch
+water	How do I take the watering can to the crop and use it
+water	I want to give this seed water without changing plots
+water	Where do I aim the watering can for the tutorial
+water	Vừa gieo hạt xong, dùng bình tưới cho đúng ô ra sao
+water	Tôi chọn bình trong túi rồi, làm sao tưới cho đất ướt
+water	Nút công cụ có dùng để tưới cà rốt không
+water	Mầm chưa được tưới, hướng bình vào đâu
+water	Tưới vào ô đã gieo bằng cách bấm gì
+water	Đang cầm bình tưới rồi sao đất vẫn khô
+water	Ô cần tưới có mũi tên, làm gì với bình tưới
+water	chon binh va tuoi vao o trong bang cach nao
+water	The seed has just been planted. The new seed is dry, which control waters it?
+water	Mình vừa gieo hạt vào đúng luống. Vừa gieo hạt xong, dùng bình tưới cho đúng ô ra sao?
+water	I already have the watering can in hand. How do I pour the watering can over this plot?
+water	Bình tưới đang ở trên tay. Tôi chọn bình trong túi rồi, làm sao tưới cho đất ướt?
+water	The soil around the seed looks dry. I just sowed a carrot, how do I wet the soil?
+water	Đất dưới cây vẫn khô. Nút công cụ có dùng để tưới cà rốt không?
+water	The seed has just been planted. What should I equip to irrigate the marked square?
+water	Mình vừa gieo hạt vào đúng luống. Mầm chưa được tưới, hướng bình vào đâu?
+water	I already have the watering can in hand. Does the tool button work for watering a planted patch?
+water	Bình tưới đang ở trên tay. Tưới vào ô đã gieo bằng cách bấm gì?
+water	The soil around the seed looks dry. How do I take the watering can to the crop and use it?
+water	Đất dưới cây vẫn khô. Đang cầm bình tưới rồi sao đất vẫn khô?
+shop	Who sells seeds on this farm
+shop	How do I bring up the seed merchant's stock
+shop	Which control opens the store when I stand near the seller
+shop	I need more carrot seeds, where is the vendor
+shop	Where can I check what seeds are for sale
+shop	How do I purchase more after using the tutorial seed
+shop	Can I inspect a seed price before paying at the stall
+shop	Where do I go to browse planting supplies for sale
+shop	NPC ở quầy nông sản bán hạt bằng cách nào
+shop	Cần bấm nút gì để nói chuyện với người bán hạt
+shop	Muốn xem quầy hiện có bán hạt nào thì vào đâu
+shop	Hạt hướng dẫn dùng hết rồi, tìm người bán ở chỗ nào
+shop	Mua thêm giống trồng cây thì đến quầy nào
+shop	Mở giao diện giao dịch với người bán bằng nút nào
+shop	Tìm chỗ bán hạt để xem giá trước khi mua
+shop	dung sat nguoi ban roi cho nao mo giao dien mua
+shop	I spent my starter seed. Who sells seeds on this farm?
+shop	Mình dùng hết hạt ban đầu rồi. NPC ở quầy nông sản bán hạt bằng cách nào?
+shop	I'm looking for the produce stall. How do I bring up the seed merchant's stock?
+shop	Mình đang tìm quầy nông sản. Cần bấm nút gì để nói chuyện với người bán hạt?
+shop	Which vendor sells seeds on the farm
+shop	Where do I find the merchant to buy seeds
+shop	What do I tap to trade with the seed vendor
+shop	Can the shopkeeper sell me another packet of seeds
+shop	Muốn mua thêm hạt thì gặp người bán ở đâu
+shop	Tìm quầy mua giống trên Farm bằng cách nào
+shop	Làm sao mở giao diện của người bán hạt giống
+shop	Ai bán thêm hạt khi túi đã hết giống
+land	Can a level one player unlock the fenced field
+land	How can I pay for more space to plant crops
+land	What requirement am I missing at the land claim sign
+land	How much should I save before asking for another field
+land	Can I use the land sign with enough gold but low level
+land	Does farm expansion cost coins and have a level gate
+land	Which sign lets me unlock additional farmland
+land	How do I claim the fenced plot when I have reached level three
+land	Mua ruộng mới có xét cả vàng lẫn cấp không
+land	Khu có hàng rào bị khóa, mở rộng đất bằng cách nào
+land	Cấp một có dùng được biển mở thêm ruộng không
+land	Tương tác biển mua đất rồi mà không được là do thiếu gì
+land	Đã có vàng, kiểm tra điều kiện nhận mảnh đất ở đâu
+land	Cần để dành bao nhiêu vàng để mở thửa ruộng bên cạnh
+land	Lên cấp ba rồi thì làm gì để mua ô mở rộng
+land	du cap nhung chua du vang co nhan dat duoc khong
+land	I am at the sign beside the fence. Can a level one player unlock the fenced field?
+land	Mình đứng cạnh biển ngoài hàng rào. Mua ruộng mới có xét cả vàng lẫn cấp không?
+land	I want another field to grow more crops. How can I pay for more space to plant crops?
+land	Mình muốn có thêm một thửa ruộng. Khu có hàng rào bị khóa, mở rộng đất bằng cách nào?
+land	My character level is still low. What requirement am I missing at the land claim sign?
+land	Nhân vật của mình vẫn ở cấp thấp. Cấp một có dùng được biển mở thêm ruộng không?
+land	I am at the sign beside the fence. How much should I save before asking for another field?
+land	Mình đứng cạnh biển ngoài hàng rào. Tương tác biển mua đất rồi mà không được là do thiếu gì?
+land	I want another field to grow more crops. Can I use the land sign with enough gold but low level?
+land	Mình muốn có thêm một thửa ruộng. Đã có vàng, kiểm tra điều kiện nhận mảnh đất ở đâu?
+land	My character level is still low. Does farm expansion cost coins and have a level gate?
+land	Nhân vật của mình vẫn ở cấp thấp. Cần để dành bao nhiêu vàng để mở thửa ruộng bên cạnh?
+bag	Where are my stored tools and seeds listed
+bag	How do I pick a different item to hold from my backpack
+bag	How can I tell whether there's a free inventory slot
+bag	How do I see the seeds I've already collected
+bag	How do I get back to the farm after checking my bag
+bag	What do I tap to replace the item in my hand
+bag	Where do I select the item that appears in my hand
+bag	What is the menu that shows all the things I carry
+bag	Tìm các dụng cụ đang mang trong ba lô bằng cách nào
+bag	Mở túi rồi thì bấm vào đâu để đổi món đang cầm
+bag	Xem còn bao nhiêu chỗ để đồ trong túi như thế nào
+bag	Hạt nhặt được nằm trong mục nào
+bag	Đang mở túi thì đóng lại bằng nút nào
+bag	Cách chọn vật phẩm từ ô đồ để cầm trên tay
+bag	Tôi muốn kiểm tra đồ đã nhặt, mở giao diện gì
+bag	vao ba lo xem chua bao nhieu o trong bang cach nao
+bag	I picked something up earlier. Where are my stored tools and seeds listed?
+bag	Mình mới nhặt thêm một món đồ. Tìm các dụng cụ đang mang trong ba lô bằng cách nào?
+bag	I want to hold a different item. How do I pick a different item to hold from my backpack?
+bag	Mình muốn đổi món trên tay. Mở túi rồi thì bấm vào đâu để đổi món đang cầm?
+bag	Which button opens the backpack
+bag	Where is the backpack icon on screen
+bag	I want to switch items using my backpack
+bag	How do I access my bag and equip something else
+bag	Nút túi đồ nằm bên nào màn hình
+bag	Đang cầm đồ thì mở ba lô đổi món thế nào
+bag	Muốn mở túi để chọn món khác thì bấm đâu
+bag	Bấm chỗ nào để xem các ô đồ trong túi
+harvest	Which interaction picks a crop that has finished growing
+harvest	How do I take a grown carrot out of its tile
+harvest	The vegetables look mature, can I gather them now
+harvest	How close should I stand to pick my ripe crop
+harvest	Where do I aim to collect a fully grown plant
+harvest	What do I press once a carrot is ready to gather
+harvest	Can I collect the crop before it finishes growing
+harvest	My carrot cycle is done, how do I pick it up
+harvest	Luống cà rốt đã lớn, bấm gì để nhổ khỏi đất
+harvest	Làm sao hái rau sau khi cây trưởng thành
+harvest	Nhắm vào cây hay ô đất khi muốn thu hoạch
+harvest	Cây nào đã chín thì có thể bấm tay để hái không
+harvest	Cần đợi cây lớn tới lúc nào mới thu hoạch được
+harvest	Đứng gần rau chín rồi thu hoạch bằng thao tác gì
+harvest	Cà rốt lớn đầy đủ rồi, làm sao gom vào túi
+harvest	hat lon thanh cay roi lam the nao de nhat rau
+harvest	I waited for the crop to mature. Which interaction picks a crop that has finished growing?
+harvest	Mình đã đợi cây lớn xong. Luống cà rốt đã lớn, bấm gì để nhổ khỏi đất?
+harvest	I am beside a fully grown carrot. How do I take a grown carrot out of its tile?
+harvest	Mình đang đứng cạnh củ đã chín. Làm sao hái rau sau khi cây trưởng thành?
+harvest	When is it time to pull up the carrots
+harvest	How can I tell when the crop can be picked
+harvest	Can I harvest as soon as the roots are mature
+harvest	Which button picks a fully grown crop
+harvest	Chừng nào mới nhổ cà rốt khỏi luống được
+harvest	Dấu hiệu nào cho biết đã đến lúc hái rau
+harvest	Thấy củ đã lớn thì nhặt bằng nút nào
+harvest	Cây chín rồi làm sao thu hoạch mang về
+gold	What's the way to turn my produce into gold
+gold	Can the shop pay me for carrots I've collected
+gold	Which farm rewards add coins to my balance
+gold	How can I build up money without buying more supplies
+gold	How do I trade harvested vegetables for coins
+gold	Can completing quests raise my gold balance
+gold	I picked crops, how do I turn them into income
+gold	How do I earn gold after harvesting my first carrots
+gold	Bán cà rốt ở quầy thì có nhận được tiền không
+gold	Cách đổi rau đã thu hoạch thành vàng
+gold	Thưởng vàng thì nhận từ hoạt động nào trong game
+gold	Có thể tăng tiền bằng cách làm nhiệm vụ không
+gold	Tôi có rau trong túi, làm sao bán kiếm vàng
+gold	Cần thêm tiền thì bán nông sản bằng cách nào
+gold	Kiếm tiền bằng rau trồng được có được không
+gold	thu hoach ca rot xong ban kiem bao nhieu vang
+gold	My harvest is already in my bag. What's the way to turn my produce into gold?
+gold	Nông sản đã nằm trong túi. Bán cà rốt ở quầy thì có nhận được tiền không?
+gold	I want to increase my gold balance. Can the shop pay me for carrots I've collected?
+gold	Mình muốn tăng số vàng đang có. Cách đổi rau đã thu hoạch thành vàng?
+gold	Where can I sell carrots for coins
+gold	Can I earn money by selling the things I grew
+gold	How do I turn my vegetables into gold
+gold	Where do I cash in the crops I harvested
+gold	Tôi có cà rốt rồi bán lấy vàng ở chỗ nào
+gold	Bán rau thu được tiền bằng cách nào
+gold	Muốn lấy tiền từ củ đã nhổ thì làm sao
+gold	Nông sản thu xong có đổi thành vàng được không
+level	How do I earn experience points for my character
+level	Will finishing an objective put XP toward my level
+level	Where do I see how close I am to leveling up
+level	Can selling my harvest help me reach the next level
+level	How do I move from level one to level two
+level	Does collecting a quest reward increase experience
+level	What kinds of gameplay count for character XP
+level	Can I check my experience and level in the profile
+level	Muốn tăng cấp cho nhân vật thì kiếm XP thế nào
+level	Chỗ nào trong hồ sơ cho biết thanh kinh nghiệm
+level	Hoàn thành mục tiêu có cộng XP để lên cấp không
+level	Bán rau có giúp tăng kinh nghiệm của nhân vật không
+level	Nhân vật mới cấp một, làm sao chơi để tăng cấp
+level	Xem level và thanh EXP ở phần nào
+level	Nhận thưởng nhiệm vụ có làm thanh kinh nghiệm tăng không
+level	lam cach nao xem con thieu bao nhieu xp de len cap
+level	I want to advance my character level. How do I earn experience points for my character?
+level	Nhân vật của mình muốn lên cấp. Muốn tăng cấp cho nhân vật thì kiếm XP thế nào?
+level	I just finished a quest objective. Will finishing an objective put XP toward my level?
+level	Mình vừa làm xong một mục tiêu. Chỗ nào trong hồ sơ cho biết thanh kinh nghiệm?
+level	I need to know how much XP I have. Where do I see how close I am to leveling up?
+level	Mình cần xem tiến độ kinh nghiệm. Hoàn thành mục tiêu có cộng XP để lên cấp không?
+level	I want to advance my character level. Can selling my harvest help me reach the next level?
+level	Nhân vật của mình muốn lên cấp. Bán rau có giúp tăng kinh nghiệm của nhân vật không?
+level	I just finished a quest objective. How do I move from level one to level two?
+level	Mình vừa làm xong một mục tiêu. Nhân vật mới cấp một, làm sao chơi để tăng cấp?
+level	I need to know how much XP I have. Does collecting a quest reward increase experience?
+level	Mình cần xem tiến độ kinh nghiệm. Xem level và thanh EXP ở phần nào?

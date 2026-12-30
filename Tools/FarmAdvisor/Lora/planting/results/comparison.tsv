@@ -1,0 +1,65 @@
+﻿case	state	question_and_facts	reference	base	lora	base_correct	lora_correct	base_matches_rewrite	lora_matches_rewrite
+1	close_bag	"Game instruction: Close the bag with the X button.
+Player question: Which input moves the seed lesson forward from here?"	Tap X to close your bag.	Press the X button to close the bag.	Tap X to close your bag.	1	1	0	1
+2	sow	"Game instruction: Use the tool button on the marked plot to plant the carrot seed.
+Player question: Which input moves the seed lesson forward from here?"	Aim at the marked plot and tap the tool button to sow the carrot seed.	Use the tool button on the marked plot to plant the carrot seed.	Aim at the marked plot and tap the tool button to sow the carrot seed.	1	1	0	1
+3	equip_seed	"Game instruction: Select the highlighted carrot seed in the bag.
+Player question: Which input moves the seed lesson forward from here?"	Tap the highlighted carrot seed slot to equip it.	Select the highlighted carrot seed in the bag.	Tap the highlighted carrot seed slot to equip it.	1	1	0	1
+4	open_bag	"Game instruction: Open the bag using the backpack icon.
+Player question: Which input moves the seed lesson forward from here?"	Tap the backpack icon to open your bag.	Open the bag using the backpack icon.	Tap the backpack icon to open your bag.	1	1	0	1
+5	close_bag	"Game instruction: Close the bag with the X button.
+Player question: Give me just the instruction for right now."	Tap X to close your bag.	Close the bag with the X button.	Tap X to close your bag.	1	1	0	1
+6	sow	"Game instruction: Use the tool button on the marked plot to plant the carrot seed.
+Player question: Give me just the instruction for right now."	Aim at the marked plot and tap the tool button to sow the carrot seed.	Use the tool button on the marked plot to plant the carrot seed.	Aim at the marked plot and tap the tool button to sow the carrot seed.	1	1	0	1
+7	equip_seed	"Game instruction: Select the highlighted carrot seed in the bag.
+Player question: Give me just the instruction for right now."	Tap the highlighted carrot seed slot to equip it.	Select the carrot seed in the bag.	Tap the highlighted carrot seed slot to equip it.	0	1	0	1
+8	open_bag	"Game instruction: Open the bag using the backpack icon.
+Player question: Give me just the instruction for right now."	Tap the backpack icon to open your bag.	Open the bag using the backpack icon.	Tap the backpack icon to open your bag.	1	1	0	1
+9	close_bag	"Game instruction: Close the bag with the X button.
+Player question: I paused midway through planting. What comes immediately after this?"	Tap X to close your bag.	Close the bag with the X button, then plant immediately afterwards.	Tap X to close your bag.	0	1	0	1
+10	sow	"Game instruction: Use the tool button on the marked plot to plant the carrot seed.
+Player question: I paused midway through planting. What comes immediately after this?"	Aim at the marked plot and tap the tool button to sow the carrot seed.	The carrot seed grows into a carrot plant.	Aim at the marked plot and tap the tool button to sow the carrot seed.	0	1	0	1
+11	equip_seed	"Game instruction: Select the highlighted carrot seed in the bag.
+Player question: I paused midway through planting. What comes immediately after this?"	Tap the highlighted carrot seed slot to equip it.	Select the highlighted carrot seed in the bag, then plant it immediately.	Tap the highlighted carrot seed slot to equip it.	0	1	0	1
+12	open_bag	"Game instruction: Open the bag using the backpack icon.
+Player question: I paused midway through planting. What comes immediately after this?"	Tap the backpack icon to open your bag.	The next step is to open the bag using the backpack icon.	Tap the backpack icon to open your bag.	1	1	0	1
+13	close_bag	"Game instruction: Close the bag with the X button.
+Player question: Could you restate the hint for where I am?"	Tap X to close your bag.	Close the bag with the X button to retrieve your item.	Tap X to close your bag.	0	1	0	1
+14	sow	"Game instruction: Use the tool button on the marked plot to plant the carrot seed.
+Player question: Could you restate the hint for where I am?"	Aim at the marked plot and tap the tool button to sow the carrot seed.	Use the tool button on the marked plot to plant the carrot seed.	Aim at the marked plot and tap the tool button to sow the carrot seed.	1	1	0	1
+15	equip_seed	"Game instruction: Select the highlighted carrot seed in the bag.
+Player question: Could you restate the hint for where I am?"	Tap the highlighted carrot seed slot to equip it.	Could you please tell me where I am?	Tap the highlighted carrot seed slot to equip it.	0	1	0	1
+16	open_bag	"Game instruction: Open the bag using the backpack icon.
+Player question: Could you restate the hint for where I am?"	Tap the backpack icon to open your bag.	Could you please tell me where I am?	Tap the backpack icon to open your bag.	0	1	0	1
+17	close_bag	"Game instruction: Bấm nút X để đóng túi.
+Player question: Ở đoạn hiện tại của bài gieo hạt, cần thao tác gì trước?"	Bấm X để đóng túi.	Bấm nút X để đóng túi.	Bấm X để đóng túi.	1	1	0	1
+18	sow	"Game instruction: Bấm nút công cụ trên ô đất được đánh dấu để gieo hạt cà rốt.
+Player question: Ở đoạn hiện tại của bài gieo hạt, cần thao tác gì trước?"	Nhắm ô đất đánh dấu rồi bấm nút công cụ để gieo hạt cà rốt.	Bấm nút công cụ trên ô đất được đánh dấu để gieo hạt cà rốt.	Nhắm ô đất đánh dấu rồi bấm nút công cụ để gieo hạt cà rốt.	1	1	0	1
+19	equip_seed	"Game instruction: Chọn ô hạt cà rốt đang sáng trong túi.
+Player question: Ở đoạn hiện tại của bài gieo hạt, cần thao tác gì trước?"	Chạm ô hạt cà rốt đang sáng để cầm hạt.	Chọn ô hạt cà rốt đang sáng trong túi.	Chạm ô hạt cà rốt đang sáng để cầm hạt.	1	1	0	1
+20	open_bag	"Game instruction: Mở túi bằng biểu tượng ba lô.
+Player question: Ở đoạn hiện tại của bài gieo hạt, cần thao tác gì trước?"	Bấm biểu tượng ba lô để mở túi.	Để mở túi bằng biểu tượng ba lô, bạn cần thao tác trước bằng cách mở túi.	Bấm biểu tượng ba lô để mở túi.	0	1	0	1
+21	close_bag	"Game instruction: Bấm nút X để đóng túi.
+Player question: Mình dừng ở đây rồi, chỉ một thao tác để đi tiếp nhé."	Bấm X để đóng túi.	Bấm nút X để đóng túi.	Bấm X để đóng túi.	1	1	0	1
+22	sow	"Game instruction: Bấm nút công cụ trên ô đất được đánh dấu để gieo hạt cà rốt.
+Player question: Mình dừng ở đây rồi, chỉ một thao tác để đi tiếp nhé."	Nhắm ô đất đánh dấu rồi bấm nút công cụ để gieo hạt cà rốt.	Bấm nút công cụ trên ô đất được đánh dấu để gieo hạt cà rốt.	Nhắm ô đất đánh dấu rồi bấm nút công cụ để gieo hạt cà rốt.	1	1	0	1
+23	equip_seed	"Game instruction: Chọn ô hạt cà rốt đang sáng trong túi.
+Player question: Mình dừng ở đây rồi, chỉ một thao tác để đi tiếp nhé."	Chạm ô hạt cà rốt đang sáng để cầm hạt.	Chọn ô hạt cà rốt đang sáng trong túi.	Chạm ô hạt cà rốt đang sáng để cầm hạt.	1	1	0	1
+24	open_bag	"Game instruction: Mở túi bằng biểu tượng ba lô.
+Player question: Mình dừng ở đây rồi, chỉ một thao tác để đi tiếp nhé."	Bấm biểu tượng ba lô để mở túi.	"Để mở túi bằng biểu tượng ba lô, hãy dừng lại và nhấn nút ""Ba lô""."	Bấm biểu tượng ba lô để mở túi.	0	1	0	1
+25	close_bag	"Game instruction: Bấm nút X để đóng túi.
+Player question: toi dang o day thi nen bam vao dau truoc"	Bấm X để đóng túi.	Bấm nút X để đóng túi.	Bấm X để đóng túi.	1	1	0	1
+26	sow	"Game instruction: Bấm nút công cụ trên ô đất được đánh dấu để gieo hạt cà rốt.
+Player question: toi dang o day thi nen bam vao dau truoc"	Nhắm ô đất đánh dấu rồi bấm nút công cụ để gieo hạt cà rốt.	Bấm nút công cụ trên ô đất được đánh dấu để gieo hạt cà rốt.	Nhắm ô đất đánh dấu rồi bấm nút công cụ để gieo hạt cà rốt.	1	1	0	1
+27	equip_seed	"Game instruction: Chọn ô hạt cà rốt đang sáng trong túi.
+Player question: toi dang o day thi nen bam vao dau truoc"	Chạm ô hạt cà rốt đang sáng để cầm hạt.	Chọn ô cà rốt sáng trong túi.	Chạm ô hạt cà rốt đang sáng để cầm hạt.	0	1	0	1
+28	open_bag	"Game instruction: Mở túi bằng biểu tượng ba lô.
+Player question: toi dang o day thi nen bam vao dau truoc"	Bấm biểu tượng ba lô để mở túi.	Mở túi bằng biểu tượng ba lô.	Bấm biểu tượng ba lô để mở túi.	1	1	0	1
+29	close_bag	"Game instruction: Bấm nút X để đóng túi.
+Player question: Bạn nhắc lại việc phải làm ngay lúc này được không?"	Bấm X để đóng túi.	Bạn cần bấm nút X để đóng túi ngay lập tức.	Bấm X để đóng túi.	1	1	0	1
+30	sow	"Game instruction: Bấm nút công cụ trên ô đất được đánh dấu để gieo hạt cà rốt.
+Player question: Bạn nhắc lại việc phải làm ngay lúc này được không?"	Nhắm ô đất đánh dấu rồi bấm nút công cụ để gieo hạt cà rốt.	Bấm nút công cụ trên ô đất được đánh dấu để gieo hạt cà rốt.	Nhắm ô đất đánh dấu rồi bấm nút công cụ để gieo hạt cà rốt.	1	1	0	1
+31	equip_seed	"Game instruction: Chọn ô hạt cà rốt đang sáng trong túi.
+Player question: Bạn nhắc lại việc phải làm ngay lúc này được không?"	Chạm ô hạt cà rốt đang sáng để cầm hạt.	Chọn ô hạt cà rốt đang sáng trong túi.	Chạm ô hạt cà rốt đang sáng để cầm hạt.	1	1	0	1
+32	open_bag	"Game instruction: Mở túi bằng biểu tượng ba lô.
+Player question: Bạn nhắc lại việc phải làm ngay lúc này được không?"	Bấm biểu tượng ba lô để mở túi.	Bạn cần mở túi ngay lập tức.	Bấm biểu tượng ba lô để mở túi.	0	1	0	1

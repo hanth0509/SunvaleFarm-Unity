@@ -1,0 +1,25 @@
+﻿case	bag_open	holding_seed	question	expected_action	result	intent	route	unity_instruction	raw_model_reply	displayed_reply
+intent-01	False	False	Rồi sao?	open	pass	next	Farm	Mở túi bằng biểu tượng ba lô.	Bấm biểu tượng ba lô để mở túi.	Bấm biểu tượng ba lô để mở túi.
+intent-02	False	False	Nói lại được không?	open	pass	next	Farm	Mở túi bằng biểu tượng ba lô.	Bấm biểu tượng ba lô để mở túi.	Bấm biểu tượng ba lô để mở túi.
+intent-03	False	False	Tôi muốn tiếp tục.	open	pass	next	Farm	Mở túi bằng biểu tượng ba lô.	Bấm biểu tượng ba lô để mở túi.	Bấm biểu tượng ba lô để mở túi.
+intent-04	False	False	what now?	open	pass	next	Farm	Open the bag using the backpack icon.	Tap the backpack icon to open your bag.	Tap the backpack icon to open your bag.
+intent-05	False	False	Mình chưa hiểu bước này.	open	pass	next	Farm	Mở túi bằng biểu tượng ba lô.	Bấm biểu tượng ba lô để mở túi.	Bấm biểu tượng ba lô để mở túi.
+intent-06	False	False	Bây giờ cần làm gì?	open	pass	next	Farm	Mở túi bằng biểu tượng ba lô.	Bấm biểu tượng ba lô để mở túi.	Bấm biểu tượng ba lô để mở túi.
+state-01	True	True	Tôi chọn hạt rồi, bấm đâu?	close	pass	next	Farm	Bấm nút X để đóng túi.	Bấm X để đóng túi.	Bấm X để đóng túi.
+state-02	False	True	Tôi chọn hạt rồi, bấm đâu?	sow	pass	next	Farm	Bấm nút công cụ trên ô đất được đánh dấu để gieo hạt cà rốt.	Nhắm ô đất đánh dấu rồi bấm nút công cụ để gieo hạt cà rốt.	Nhắm ô đất đánh dấu rồi bấm nút công cụ để gieo hạt cà rốt.
+state-03	True	True	What should I do now?	close	pass	next	Farm	Close the bag with the X button.	Tap X to close your bag.	Tap X to close your bag.
+state-04	False	True	What should I do now?	sow	pass	next	Farm	Use the tool button on the marked plot to plant the carrot seed.	Aim at the marked plot and tap the tool button to sow the carrot seed.	Aim at the marked plot and tap the tool button to sow the carrot seed.
+state-05	True	False	Buoc tiep theo la gi	equip	pass	next	Farm	Chọn ô hạt cà rốt đang sáng trong túi.	Chạm ô hạt cà rốt đang sáng để cầm hạt.	Chạm ô hạt cà rốt đang sáng để cầm hạt.
+state-06	False	False	Buoc tiep theo la gi	open	pass	next	Farm	Mở túi bằng biểu tượng ba lô.	Bấm biểu tượng ba lô để mở túi.	Bấm biểu tượng ba lô để mở túi.
+state-07	True	False	Túi đã mở, mình chọn ô hạt nào?	equip	pass	next	Farm	Chọn ô hạt cà rốt đang sáng trong túi.	Chạm ô hạt cà rốt đang sáng để cầm hạt.	Chạm ô hạt cà rốt đang sáng để cầm hạt.
+state-08	True	True	da cam hat roi thi lam gi tiep	close	pass	next	Farm	Bấm nút X để đóng túi.	Bấm X để đóng túi.	Bấm X để đóng túi.
+context-01	False	False	Tôi phải làm gì tiếp?	open	pass	next	Farm	Mở túi bằng biểu tượng ba lô.	Bấm biểu tượng ba lô để mở túi.	Bấm biểu tượng ba lô để mở túi.
+context-02	True	False	Rồi sao?	equip	pass	next	Farm	Chọn ô hạt cà rốt đang sáng trong túi.	Chạm ô hạt cà rốt đang sáng để cầm hạt.	Chạm ô hạt cà rốt đang sáng để cầm hạt.
+context-03	False	False	Tôi phải làm gì tiếp?	open	pass	next	Farm	Mở túi bằng biểu tượng ba lô.	Bấm biểu tượng ba lô để mở túi.	Bấm biểu tượng ba lô để mở túi.
+context-04	False	False	Rồi sao?	open	pass	next	Farm	Mở túi bằng biểu tượng ba lô.	Bấm biểu tượng ba lô để mở túi.	Bấm biểu tượng ba lô để mở túi.
+context-05	True	True	What should I do now?	close	pass	next	Farm	Close the bag with the X button.	Tap X to close your bag.	Tap X to close your bag.
+context-06	False	True	Can you repeat that?	sow	pass	next	Farm	Use the tool button on the marked plot to plant the carrot seed.	Aim at the marked plot and tap the tool button to sow the carrot seed.	Aim at the marked plot and tap the tool button to sow the carrot seed.
+topic-01	True	True	Làm sao câu cá?	fishing	pass		fixed			Tôi chưa có thông tin để hướng dẫn câu cá.
+topic-02	False	True	I want to ask about fishing.	fishing	pass		fixed			I don't have information on how to fish in Sunvale Farm.
+topic-03	False	False	Tôi không muốn làm nhiệm vụ này nữa.	quit	pass		fixed			Bạn không thể hủy hoặc bỏ qua nhiệm vụ từ Farm Advisor. Tôi có thể nhắc lại bước hiện tại.
+topic-04	True	True	Nút cài đặt nằm ở đâu?	settings	pass		fixed			Bấm bánh răng ở góc trên bên phải màn hình chơi, rồi chọn Setting.

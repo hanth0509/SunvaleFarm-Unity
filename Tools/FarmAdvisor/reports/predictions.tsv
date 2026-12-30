@@ -1,0 +1,37 @@
+﻿expected	predicted	score	margin	question
+next	unsupported	0.140576	0.084769	What's left in the tutorial?
+next	next	0.293052	0.197450	Bây giờ mình phải hoàn thành bước nào?
+next	next	0.222965	0.168788	chua biet lam gi tiep
+hoe	hoe	0.251541	0.156291	How can I prepare a plot with my hoe?
+hoe	unsupported	0.171204	0.014376	Muốn xới luống thì phải làm gì?
+hoe	hoe	0.258172	0.159599	cay cuoc nam dau
+plant	plant	0.274703	0.153612	Can I sow my seeds in this farm plot?
+plant	plant	0.358431	0.143149	Gieo cà rốt trên luống đã cuốc sao vậy?
+plant	plant	0.290634	0.167295	chon hat roi lam sao gieo
+water	water	0.218999	0.118412	How can I water a dry plot?
+water	water	0.296978	0.197018	Tưới mầm cà rốt bằng cách nào?
+water	water	0.440984	0.384789	dung binh tuoi bam gi
+shop	unsupported	0.172466	0.079412	Where can I get more seeds from a vendor?
+shop	shop	0.398501	0.233809	Mua hạt giống ở quầy nào?
+shop	shop	0.282935	0.188826	cua hang ban hat nam cho nao
+land	land	0.204700	0.102509	What level is required to claim another plot?
+land	land	0.270866	0.092624	Mở thêm ruộng hết bao nhiêu vàng?
+land	land	0.258601	0.136451	muon mo rong dat can cap nao
+bag	bag	0.238055	0.179716	How can I open the backpack to switch items?
+bag	bag	0.214681	0.112916	Muốn đổi đồ đang cầm thì vào túi ở đâu?
+bag	unsupported	0.143389	0.041876	cai nut mo tui nam dau
+harvest	harvest	0.286233	0.208743	Can I pick the carrots when they are fully grown?
+harvest	unsupported	0.150873	0.080618	Khi nào nhổ củ lên được?
+harvest	harvest	0.369744	0.158322	bam nut nao de thu hoach rau chin
+gold	gold	0.278947	0.224421	What's the best way to earn money here?
+gold	gold	0.308061	0.205466	Kiếm vàng từ rau củ bằng cách nào?
+gold	gold	0.223063	0.117763	ban ca rot lay tien o dau
+level	level	0.280288	0.181336	How do I get XP to reach the next level?
+level	level	0.393291	0.274079	Xem mình còn bao nhiêu kinh nghiệm để lên cấp?
+level	level	0.244166	0.182426	can lam gi de tang xp
+unsupported	unsupported	0.061178	0.000537	Can you predict tomorrow's weather?
+unsupported	unsupported	0.134202	0.006330	Ngày mai có mưa không?
+unsupported	unsupported	0.055644	0.013349	Tell me a joke
+unsupported	unsupported	0.083857	0.015060	Tỉ số bóng đá hôm nay là bao nhiêu?
+unsupported	unsupported	0.061844	0.001553	nau sup bang cach nao
+unsupported	unsupported	0.040370	0.004952	hello there

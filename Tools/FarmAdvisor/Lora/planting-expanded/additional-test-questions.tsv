@@ -1,0 +1,29 @@
+# State, language, question. Freeze this test data before training.
+all	en	Sunvale's seed lesson got interrupted by a menu. What input gets me back on track?
+all	en	The arrow and the backpack are both on screen. Which immediate action is relevant?
+all	en	I'm tapping the screen but nothing changes; tell me the one current tutorial action.
+all	en	Could you translate the on-screen directions into a quick hint for a new player?
+all	en	I'm using touch controls and just want the next move, no walkthrough.
+all	en	I am confused about the order of these tasks. What's the instruction for the part I'm on?
+all	vi	Mình loay hoay với mấy nút bên phải, giờ làm đúng một bước nào thôi?
+all	vi	Đang tập trồng cà rốt mà mình chạm lung tung, tóm tắt giúp việc cần làm liền.
+all	vi	Mình vừa đóng phần chat rồi mở lại, nhắc ngắn mình đang phải thao tác vào đâu với.
+all	vi	chi 1 thao tac cho bai gieo hat, tui nhin hud ma khong ro
+all	vi	minh bam nham vai nut, lam sao theo tiep huong dan cay ca rot
+all	vi	Chỉ mình theo hướng dẫn hiện tại nha, mình chơi bằng cảm ứng.
+open_bag	en	The carrot seed is still stored away; which icon reveals it?
+open_bag	en	I can see my HUD, but the list of items is hidden. How do I show it?
+open_bag	vi	Mình chưa đụng tới hạt vừa nhận, muốn nhìn danh sách đồ thì bấm đâu?
+open_bag	vi	hat vua vao kho, tui dang an, mo bang nao de thay no
+equip_seed	en	An item tile is pulsing and my inventory is visible. Should I interact with that tile?
+equip_seed	en	My bag is on the screen and my hands are empty. How do I take the carrot seed out?
+equip_seed	vi	Bảng đồ đang hiện, mình thấy ô lấp lánh, làm sao cầm đúng hạt lên?
+equip_seed	vi	da thay hat ca rot trong tui roi, thao tac gi de no vao tay
+close_bag	en	I don't need to select anything else. Can I get the item grid out of the way?
+close_bag	en	My avatar now holds the seed, but the inventory overlay blocks the plot. How do I dismiss it?
+close_bag	vi	Hạt đã nằm trên tay mà bảng đồ còn chắn ruộng, mình thoát màn đó sao?
+close_bag	vi	chon xong hat, o do van che man hinh thi nut gi de thoat
+sow	en	I have the carrot seed ready and I can see the designated soil square. How do I plant on it?
+sow	en	I'm out of the inventory now, facing the marked square with the seed ready. What do I press?
+sow	vi	Túi thu lại rồi, đã cầm hạt, mình dùng nút nào trên ô có dấu?
+sow	vi	minh dung truoc o dat muc tieu voi hat trong tay, lam gi de hat vao dat

@@ -6,8 +6,8 @@ public class AreaManager : MonoBehaviour
     [SerializeField] private GameObject fences;
     [SerializeField] private Button buyButton;
 
-    private const int AreaPrice = 1000;
-    private const int RequiredLevel = 3;
+    internal const int AreaPrice = 1000;
+    internal const int RequiredLevel = 3;
 
     private void OnEnable() => UpdateBuyButton();
 

@@ -35,6 +35,12 @@ public sealed class HomeStarterTutorial : MonoBehaviour
     private int _hoeId;
     private int _wateringCanId;
 
+    internal bool HasAvailableHoe => IsAvailable(hoe);
+    internal bool HasAvailableWateringCan => IsAvailable(wateringCan);
+
+    private static bool IsAvailable(PickableItem item) =>
+        item != null && item.isActiveAndEnabled && !item.Attaching && !item.TutorialPickupBlocked;
+
     private void Start()
     {
         _saveManager = GameSaveManager.Instance;

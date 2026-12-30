@@ -1,0 +1,25 @@
+﻿state	prompt	reference	reply	approved
+buy	"Game instruction: At the farm shop, tap the hand button near the shopkeeper, then select a seed to check its price and buy it.
+Player question: I need to restock my seed supply. Which vendor interaction starts that?"	Tap the hand button by the farm shopkeeper, then pick a seed to view its price and buy it.	Tap the hand button by the farm shopkeeper, then selects a seed to check its price and buy it.	0
+buy	"Game instruction: At the farm shop, tap the hand button near the shopkeeper, then select a seed to check its price and buy it.
+Player question: Tell me where to see the gold cost of a replacement seed packet."	Tap the hand button by the farm shopkeeper, then pick a seed to view its price and buy it.	Tap the hand button by the farm shopkeeper, then picks a seed to view its price and buy it.	0
+buy	"Game instruction: Ở Farm, bấm nút bàn tay gần người bán rồi chọn hạt giống để xem giá và mua.
+Player question: Làm sao mở giao diện giao dịch để chọn mua gói giống mới?"	Đến người bán ở Farm, bấm nút bàn tay rồi chọn hạt giống để xem giá và mua.	Đến người bán, bấm nút bàn tay rồi chọn hạt giống để xem giá và mua.	0
+buy	"Game instruction: Ở Farm, bấm nút bàn tay gần người bán rồi chọn hạt giống để xem giá và mua.
+Player question: can lay them hat trong vu tiep theo thi mo quay bang nut gi"	Đến người bán ở Farm, bấm nút bàn tay rồi chọn hạt giống để xem giá và mua.	Đến người bán, bấm nút bàn tay rồi chọn hạt giống để xem giá và mua.	0
+buy	"Game instruction: At the farm shop, tap the hand button near the shopkeeper, then select a seed to check its price and buy it.
+Player question: What should I do now?"	Tap the hand button by the farm shopkeeper, then pick a seed to view its price and buy it.	Tap the hand button by the farm shopkeeper, then picks a seed to view its price and buy it.	0
+buy	"Game instruction: Ở Farm, bấm nút bàn tay gần người bán rồi chọn hạt giống để xem giá và mua.
+Player question: Bây giờ cần làm gì?"	Đến người bán ở Farm, bấm nút bàn tay rồi chọn hạt giống để xem giá và mua.	Đến người bán, bấm nút bàn tay rồi chọn hạt giống để xem giá và mua.	0
+sell	"Game instruction: At the farm shop, tap the hand button near the shopkeeper, then choose your produce in the sell section.
+Player question: My backpack contains ripe vegetables. How can I trade them for money?"	Tap the hand button by the farm shopkeeper, then select your produce in the sell section.	Tap the hand button by the farm shopkeeper, then selects your produce in the sell section.	0
+sell	"Game instruction: At the farm shop, tap the hand button near the shopkeeper, then choose your produce in the sell section.
+Player question: Which option do I use to sell the harvested items at the produce stall?"	Tap the hand button by the farm shopkeeper, then select your produce in the sell section.	Tap the hand button by the farm shopkeeper, then selects your produce in the sell section.	0
+sell	"Game instruction: Ở Farm, bấm nút bàn tay gần người bán rồi chọn nông sản trong mục bán.
+Player question: Túi đang có rau đã thu hoạch, vào mục nào ở quầy để bán?"	Đến người bán ở Farm, bấm nút bàn tay rồi chọn nông sản ở mục bán.	Đến người bán, bấm nút bàn tay rồi chọn nông sản ở mục bán.	0
+sell	"Game instruction: Ở Farm, bấm nút bàn tay gần người bán rồi chọn nông sản trong mục bán.
+Player question: doi rau vua nhat thanh vang thi thao tac cho nao"	Đến người bán ở Farm, bấm nút bàn tay rồi chọn nông sản ở mục bán.	Đến người bán rồi ủ nhập vật phẩm ở Farm auses nút bàn tay rồi chọn nông sản ở mục bán.	0
+sell	"Game instruction: At the farm shop, tap the hand button near the shopkeeper, then choose your produce in the sell section.
+Player question: What should I do now?"	Tap the hand button by the farm shopkeeper, then select your produce in the sell section.	Tap the hand button by the farm shopkeeper, then selects your produce in the sell section.	0
+sell	"Game instruction: Ở Farm, bấm nút bàn tay gần người bán rồi chọn nông sản trong mục bán.
+Player question: Bây giờ cần làm gì?"	Đến người bán ở Farm, bấm nút bàn tay rồi chọn nông sản ở mục bán.	Đến người bán, bấm nút bàn tay rồi chọn nông sản ở mục bán.	0

@@ -95,24 +95,38 @@ public class QuestManager : Singleton<QuestManager>
         PlayerPrefs.Save();
     }
 
-    private void LoadCurrentQuest()
+    internal bool TryGetTrackedQuest(out string title, out int progress, out int target)
     {
         if (currentQuestIndex < quests.Count)
         {
             Quest currentQuest = quests[currentQuestIndex];
-            int progress = PlayerPrefs.GetInt($"{currentQuest.questName}_progress");
-            int target = TotalRequiredItems(currentQuest);
+            title = currentQuest.questName;
+            target = TotalRequiredItems(currentQuest);
+            progress = Mathf.Clamp(PlayerPrefs.GetInt($"{title}_progress"), 0, target);
+            return true;
+        }
 
-            questUIManager.UpdateQuestUI(
-                currentQuest.questName,
-                progress,
-                target
-            );
-        }
+        title = null;
+        progress = target = 0;
+        return false;
+    }
+
+    internal bool TracksHarvestOf(string itemName)
+    {
+        if (currentQuestIndex >= quests.Count)
+            return false;
+
+        var quest = quests[currentQuestIndex];
+        return quest.questName.StartsWith("Harvest ", StringComparison.OrdinalIgnoreCase) &&
+            quest.requiredItems.Exists(item => item.itemName == itemName);
+    }
+
+    private void LoadCurrentQuest()
+    {
+        if (TryGetTrackedQuest(out string title, out int progress, out int target))
+            questUIManager.UpdateQuestUI(title, progress, target);
         else
-        {
             Debug.Log("All quests completed!");
-        }
     }
 
     public void UpdateQuestProgress(string itemName, int amount, bool warnIfUntracked = true)

@@ -73,3 +73,14 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# Local Farm Advisor model and generated Android library
+/Assets/StreamingAssets/FarmAdvisor/*.gguf*
+!/Assets/StreamingAssets/FarmAdvisor/qwen2.5-0.5b-planting-lora.gguf
+!/Assets/StreamingAssets/FarmAdvisor/qwen2.5-0.5b-planting-lora.gguf.meta
+!/Assets/StreamingAssets/FarmAdvisor/qwen2.5-0.5b-home-lora.gguf
+!/Assets/StreamingAssets/FarmAdvisor/qwen2.5-0.5b-home-lora.gguf.meta
+!/Assets/StreamingAssets/FarmAdvisor/qwen2.5-0.5b-trade-lora.gguf
+!/Assets/StreamingAssets/FarmAdvisor/qwen2.5-0.5b-trade-lora.gguf.meta
+/Assets/Plugins/Android/arm64-v8a/libsunvale_advisor.so
+/Assets/Plugins/FarmAdvisor/Editor/x86_64/sunvale_advisor.dll

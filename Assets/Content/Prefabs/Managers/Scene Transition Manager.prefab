@@ -50870,6 +50870,7 @@ MonoBehaviour:
   playMenuPanel: {fileID: 8075499061699581138}
   playMenuDimmed: {fileID: 8075499061699581139}
   farmAdvisorButton: {fileID: 840001010000000001}
+  farmAdvisorChatView: {fileID: 760986863198263503, guid: 8c9a0861e1ae84f4ba0270663206457b, type: 3}
   bagButton: {fileID: 8665062369566470588}
   bagPanel: {fileID: 8070377338840599309}
   playerProfilePanel: {fileID: 8800100000000000005}

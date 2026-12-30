@@ -1,0 +1,4 @@
+{
+  "name": "FarmAdvisorPlayModeVerification",
+  "optionalUnityReferences": ["TestAssemblies"]
+}

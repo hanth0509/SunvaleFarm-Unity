@@ -83,8 +83,16 @@ namespace SceneTransition
         /// <param name="location"></param>
         public void SwitchScene(SceneLocation location)
         {
-            if (GameUIManager.Instance != null)
-                GameUIManager.Instance.ClosePlayMenuImmediately();
+            var gameUI = GameUIManager.Instance;
+            if (gameUI != null)
+            {
+                string currentScene = SceneManager.GetActiveScene().name;
+                bool preserveAdvisorHistory =
+                    (currentScene == nameof(SceneLocation.Home) && location == SceneLocation.Farm) ||
+                    (currentScene == nameof(SceneLocation.Farm) && location == SceneLocation.Home);
+                gameUI.CloseAdvisorChatForSceneChange(preserveAdvisorHistory);
+                gameUI.ClosePlayMenuImmediately();
+            }
 
             var gameMenu = GameMenu.Instance;
             if (IsMenuScene(location) && gameMenu != null)

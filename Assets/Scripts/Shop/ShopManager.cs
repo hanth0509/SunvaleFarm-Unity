@@ -18,6 +18,23 @@ public class ShopManager : MonoBehaviour
     [Header("Items")]
     [SerializeField] private List<ItemData> products;
 
+    internal int? CheapestSeedPrice
+    {
+        get
+        {
+            if (products == null)
+                return null;
+            int? price = null;
+            foreach (var product in products)
+                if (product is SeedData && (!price.HasValue || product.price < price.Value))
+                    price = product.price;
+            return price;
+        }
+    }
+
+    internal static bool IsSellableProduce(ItemSlot slot) =>
+        slot != null && slot.Quantity > 0 && slot.ItemData != null && slot.ItemData.type == ItemType.HarvestItem;
+
     private void Awake()
     {
         _itemSlots = itemHolder.GetComponentsInChildren<ShopInventorySlot>();
@@ -45,7 +62,7 @@ public class ShopManager : MonoBehaviour
 
         foreach (var item in InventoryManager.Instance.ItemSlots)
         {
-            if (item != null && item.ItemData != null && item.ItemData.type == ItemType.HarvestItem)
+            if (IsSellableProduce(item))
             {
                 plantItems.Add(item);
             }

@@ -1,0 +1,14 @@
+open_bag | What do I do next? | Tap the backpack icon to open your bag.
+open_bag | Bây giờ cần làm gì? | Bấm biểu tượng ba lô để mở túi.
+equip_seed | What do I do next? | Tap the highlighted carrot seed slot to equip it.
+equip_seed | Bây giờ cần làm gì? | Chạm ô hạt cà rốt đang sáng để cầm hạt.
+close_bag | What do I do next? | Tap X to close your bag.
+close_bag | Bây giờ cần làm gì? | Bấm X để đóng túi.
+sow | What do I do next? | Aim at the marked plot and tap the tool button to sow the carrot seed.
+sow | Bây giờ cần làm gì? | Nhắm ô đất đánh dấu rồi bấm nút công cụ để gieo hạt cà rốt.
+home_hoe | What should I do now? | Follow the yellow arrow and use the hand button to pick up the hoe.
+home_hoe | Bây giờ cần làm gì? | Theo mũi tên vàng và bấm nút bàn tay để nhặt cuốc.
+home_can | What should I do now? | Follow the yellow arrow and use the hand button to pick up the watering can.
+home_can | Bây giờ cần làm gì? | Theo mũi tên vàng và bấm nút bàn tay để nhặt bình tưới.
+home_exit | What should I do now? | Take the exit from your house to reach the farm.
+home_exit | Bây giờ cần làm gì? | Ra khỏi nhà qua cổng.

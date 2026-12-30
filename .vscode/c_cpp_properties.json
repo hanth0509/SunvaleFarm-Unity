@@ -1,0 +1,18 @@
+{
+  "configurations": [
+    {
+      "name": "windows-msvc-x64",
+      "includePath": [
+        "${workspaceFolder}/Library/FarmAdvisorIntelliSense/llama.cpp-a7a98e0fffed794396b3fbad4dcdbbc184963645/include",
+        "${workspaceFolder}/Library/FarmAdvisorIntelliSense/llama.cpp-a7a98e0fffed794396b3fbad4dcdbbc184963645/ggml/include",
+        "${workspaceFolder}/Temp/FarmAdvisorLocal/llama.cpp-a7a98e0fffed794396b3fbad4dcdbbc184963645/include",
+        "${workspaceFolder}/Temp/FarmAdvisorLocal/llama.cpp-a7a98e0fffed794396b3fbad4dcdbbc184963645/ggml/include",
+        "${workspaceFolder}"
+      ],
+      "compilerPath": "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe",
+      "cppStandard": "c++17",
+      "intelliSenseMode": "windows-msvc-x64"
+    }
+  ],
+  "version": 4
+}

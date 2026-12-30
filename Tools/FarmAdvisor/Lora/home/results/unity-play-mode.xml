@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Passed" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-30 21:42:17Z" end-time="2026-12-30 21:42:30Z" duration="13,4489015">
+  <test-suite type="TestSuite" id="1008" name="Sunvale Farm" fullname="Sunvale Farm" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-30 21:42:17Z" end-time="2026-12-30 21:42:30Z" duration="13.448902" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1004" name="FarmAdvisorPlayModeVerification.dll" fullname="F:/HOAIHA/Farming/Library/ScriptAssemblies/FarmAdvisorPlayModeVerification.dll" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-30 21:42:17Z" end-time="2026-12-30 21:42:30Z" duration="13.443082" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="17796" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1001" name="FarmAdvisorPlantingPlayMode" fullname="FarmAdvisorPlantingPlayMode" classname="FarmAdvisorPlantingPlayMode" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-30 21:42:17Z" end-time="2026-12-30 21:42:30Z" duration="13.441434" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1002" name="OfflineAdapterRewritesAllFourPlantingSteps" fullname="FarmAdvisorPlantingPlayMode.OfflineAdapterRewritesAllFourPlantingSteps" methodname="OfflineAdapterRewritesAllFourPlantingSteps" classname="FarmAdvisorPlantingPlayMode" runstate="Runnable" seed="721062846" result="Passed" start-time="2026-12-30 21:42:17Z" end-time="2026-12-30 21:42:24Z" duration="7.735348" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[Farm Advisor Play Mode] open_bag | What do I do next? | Tap the backpack icon to open your bag.
+[Farm Advisor Play Mode] open_bag | Bây giờ cần làm gì? | Bấm biểu tượng ba lô để mở túi.
+[Farm Advisor Play Mode] equip_seed | What do I do next? | Tap the highlighted carrot seed slot to equip it.
+[Farm Advisor Play Mode] equip_seed | Bây giờ cần làm gì? | Chạm ô hạt cà rốt đang sáng để cầm hạt.
+[Farm Advisor Play Mode] close_bag | What do I do next? | Tap X to close your bag.
+[Farm Advisor Play Mode] close_bag | Bây giờ cần làm gì? | Bấm X để đóng túi.
+[Farm Advisor Play Mode] sow | What do I do next? | Aim at the marked plot and tap the tool button to sow the carrot seed.
+[Farm Advisor Play Mode] sow | Bây giờ cần làm gì? | Nhắm ô đất đánh dấu rồi bấm nút công cụ để gieo hạt cà rốt.
+]]></output>
+        </test-case>
+        <test-case id="1003" name="OfflineAdapterRewritesAllThreeHomeSteps" fullname="FarmAdvisorPlantingPlayMode.OfflineAdapterRewritesAllThreeHomeSteps" methodname="OfflineAdapterRewritesAllThreeHomeSteps" classname="FarmAdvisorPlantingPlayMode" runstate="Runnable" seed="728415333" result="Passed" start-time="2026-12-30 21:42:24Z" end-time="2026-12-30 21:42:30Z" duration="5.690534" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[Farm Advisor Play Mode] home_hoe | What should I do now? | Follow the yellow arrow and use the hand button to pick up the hoe.
+[Farm Advisor Play Mode] home_hoe | Bây giờ cần làm gì? | Theo mũi tên vàng và bấm nút bàn tay để nhặt cuốc.
+[Farm Advisor Play Mode] home_can | What should I do now? | Follow the yellow arrow and use the hand button to pick up the watering can.
+[Farm Advisor Play Mode] home_can | Bây giờ cần làm gì? | Theo mũi tên vàng và bấm nút bàn tay để nhặt bình tưới.
+[Farm Advisor Play Mode] home_exit | What should I do now? | Take the exit from your house to reach the farm.
+[Farm Advisor Play Mode] home_exit | Bây giờ cần làm gì? | Ra khỏi nhà qua cổng.
+Saving results to: C:/Users/huynh dat/AppData/LocalLow/412/Sunvale Farm\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -40,7 +40,10 @@ public class GameUIManager : Singleton<GameUIManager>, ITimeChecker
     [SerializeField] private RectTransform playMenuPanel;
     [SerializeField] private GameObject playMenuDimmed;
     [SerializeField] private RectTransform farmAdvisorButton;
+    [SerializeField] private FarmAdvisorChatView farmAdvisorChatView;
     public RectTransform FarmAdvisorButton => farmAdvisorButton;
+    private FarmAdvisorChat _advisorChat;
+    public void CloseAdvisorChatForSceneChange(bool preserveHistory) => _advisorChat?.EndScene(preserveHistory);
     [SerializeField] private RectTransform bagButton;
     public RectTransform BagButton => bagButton;
     [SerializeField] private RectTransform bagPanel;
@@ -98,6 +101,12 @@ public class GameUIManager : Singleton<GameUIManager>, ITimeChecker
 
     private void Start()
     {
+        if (farmAdvisorButton != null && farmAdvisorChatView != null)
+        {
+            _advisorChat = gameObject.AddComponent<FarmAdvisorChat>();
+            _advisorChat.Initialize(farmAdvisorButton, farmAdvisorChatView);
+        }
+
         SetPlayerName(PlayerPrefs.GetString("PlayerName"));
         playerProfilePanel?.RestoreAvatar();
     }
