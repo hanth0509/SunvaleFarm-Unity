@@ -14,6 +14,8 @@ using Object = UnityEngine.Object;
 
 public class FarmAdvisorPlantingPlayMode
 {
+    private static AsyncOperation pendingFixtureUnload;
+
     const BindingFlags Member = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
     static Type GameType(string name) => Type.GetType(name + ", Assembly-CSharp", true);
     static FieldInfo Field(Type type, string name) => type.GetField(name, Member);
@@ -30,12 +32,26 @@ public class FarmAdvisorPlantingPlayMode
     [UnityTest]
     public IEnumerator ChatShowsTheTrackedQuestAfterTheTutorial() => RunTutorialChecks(false, completedTutorial: true);
 
-    private static IEnumerator RunTutorialChecks(bool atHome, bool endToEnd = false, bool completedTutorial = false)
+    [UnityTest]
+    public IEnumerator ChatSuggestsTradingAndPreservesTheConversation() =>
+        RunTutorialChecks(false, completedTutorial: true, checkTrading: true);
+
+    [UnityTearDown]
+    public IEnumerator WaitForFixtureUnload()
+    {
+        if (pendingFixtureUnload != null)
+            yield return pendingFixtureUnload;
+        pendingFixtureUnload = null;
+    }
+
+    private static IEnumerator RunTutorialChecks(bool atHome, bool endToEnd = false, bool completedTutorial = false,
+        bool checkTrading = false)
     {
         var previous = SceneManager.GetActiveScene();
         var scene = SceneManager.CreateScene(atHome ? "Home" : "Farm");
         Assert.That(SceneManager.SetActiveScene(scene));
         var root = new GameObject("Isolated Farm Advisor fixture");
+        SceneManager.MoveGameObjectToScene(root, scene);
         var managers = new GameObject("Managers");
         managers.transform.SetParent(root.transform);
         managers.SetActive(false);
@@ -80,6 +96,21 @@ public class FarmAdvisorPlantingPlayMode
 
         try
         {
+            if (checkTrading)
+            {
+                var check = CheckTradingAndHistory(chat, inventory, transcript, scene);
+                try
+                {
+                    while (check.MoveNext())
+                        yield return check.Current;
+                }
+                finally
+                {
+                    (check as IDisposable)?.Dispose();
+                }
+                yield break;
+            }
+
             if (completedTutorial)
             {
                 CheckTrackedQuest(chat, managers, transcript);
@@ -146,7 +177,71 @@ public class FarmAdvisorPlantingPlayMode
             Object.Destroy(root);
             Object.Destroy(seed);
             SceneManager.SetActiveScene(previous);
-            SceneManager.UnloadSceneAsync(scene);
+            if (scene.isLoaded)
+                pendingFixtureUnload = SceneManager.UnloadSceneAsync(scene);
+        }
+    }
+
+    private static IEnumerator CheckTradingAndHistory(Component chat, Component inventory, IList transcript, Scene farm)
+    {
+        var chatType = chat.GetType();
+        var send = chatType.GetMethod("Send", Member);
+        var endScene = chatType.GetMethod("EndScene", Member);
+        var overlay = (RectTransform)Field(chatType, "_overlay").GetValue(chat);
+        var slots = Field(inventory.GetType(), "_itemSlots");
+        var slotType = GameType("Inventory.ItemSlot");
+        var produce = ScriptableObject.CreateInstance(GameType("Inventory.ItemData"));
+        var seed = ScriptableObject.CreateInstance(GameType("Inventory.SeedData"));
+        var wallet = inventory.gameObject.AddComponent(GameType("CurrencyManager"));
+        var walletSingleton = Field(wallet.GetType().BaseType, "instance");
+        var previousWallet = walletSingleton.GetValue(null);
+        Field(wallet.GetType(), "currentBalance").SetValue(wallet, 1000);
+        walletSingleton.SetValue(null, wallet);
+        var itemType = Field(produce.GetType(), "type");
+        itemType.SetValue(produce, Enum.Parse(itemType.FieldType, "HarvestItem"));
+        string route = null;
+        Field(chatType, "ObserveReplyForTest").SetValue(chat,
+            (Action<string, string, string, string>)((_, _, observedRoute, _) => route = observedRoute));
+
+        try
+        {
+            foreach (bool hasProduce in new[] { false, true })
+            {
+                var bag = Array.CreateInstance(slotType, 2);
+                if (hasProduce)
+                {
+                    bag.SetValue(Activator.CreateInstance(slotType, produce, 1), 0);
+                    bag.SetValue(Activator.CreateInstance(slotType, seed, 1), 1);
+                }
+                slots.SetValue(inventory, bag);
+                if (SceneManager.GetActiveScene() != farm)
+                    Assert.That(SceneManager.SetActiveScene(farm), $"Fixture scene {farm.handle} is loaded: {farm.isLoaded}");
+                Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo("Farm"));
+                const string question = "What should I do now?";
+                route = null;
+                send.Invoke(chat, new object[] { question, null });
+                float timeout = Time.realtimeSinceStartup + 60;
+                while ((bool)Field(chatType, "_generating").GetValue(chat) && Time.realtimeSinceStartup < timeout)
+                    yield return null;
+                var last = transcript[transcript.Count - 1];
+                string reply = (string)last.GetType().GetField("Item2").GetValue(last);
+                Debug.Log($"[Farm Advisor Trade] {(hasProduce ? "sell" : "buy")} | {reply}");
+                Assert.That(route, Is.EqualTo("Trade"), reply);
+                Assert.That(reply, Does.Contain(hasProduce ? "sell section" : "buy it"));
+            }
+
+            Assert.That(transcript.Count, Is.EqualTo(2));
+            endScene.Invoke(chat, new object[] { true });
+            Assert.That(transcript.Count, Is.EqualTo(2));
+            Assert.That(overlay.gameObject.activeSelf, Is.False);
+            endScene.Invoke(chat, new object[] { false });
+            Assert.That(transcript.Count, Is.Zero);
+        }
+        finally
+        {
+            walletSingleton.SetValue(null, previousWallet);
+            Object.Destroy(produce);
+            Object.Destroy(seed);
         }
     }
 

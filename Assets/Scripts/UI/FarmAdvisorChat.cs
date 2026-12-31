@@ -209,7 +209,7 @@ internal sealed class FarmAdvisorChat : MonoBehaviour
         else if (!explicitNext)
             fixedReply = FarmAdvisorAnswers.HomeHoeReply(question, ref _locationTopic)
                 ?? FarmAdvisorLocations.Resolve(question, ref _locationTopic);
-        if (fixedReply == null && (explicitNext || category == "next"))
+        if (fixedReply == null && !usesTrade && (explicitNext || category == "next"))
         {
             category = "next";
             tutorialInstruction = FarmAdvisorAnswers.NextStep(question, out allowedRewrite);
