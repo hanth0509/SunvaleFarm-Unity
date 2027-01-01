@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   soil: {fileID: 2100000, guid: 548ea05c671ca3548acfcf6fc7554cd8, type: 2}
   water: {fileID: 2100000, guid: 8fd776f6a2553b640a6ff5ee4564df48, type: 2}
+  harvestIcon: {fileID: 21300000, guid: 73e7e95d2b4db42eb8af76f28a03728c, type: 3}

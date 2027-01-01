@@ -10,6 +10,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
+using UnityEngine.UI;
 using Object = UnityEngine.Object;
 
 public class FarmAdvisorPlantingPlayMode
@@ -35,6 +36,438 @@ public class FarmAdvisorPlantingPlayMode
     [UnityTest]
     public IEnumerator ChatSuggestsTradingAndPreservesTheConversation() =>
         RunTutorialChecks(false, completedTutorial: true, checkTrading: true);
+
+    [UnityTest]
+    public IEnumerator SellQuantityAndLandPriceUseCorrectUI()
+    {
+        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(
+            "Assets/Content/Prefabs/Managers/Scene Transition Manager.prefab");
+        var coin = AssetDatabase.LoadAllAssetsAtPath("Assets/Content/UI/General/Sunvale_Pale_Gold_And_Calendar.png")
+            .OfType<Sprite>().Single(sprite => sprite.name == "Gold");
+        var seed = AssetDatabase.LoadAssetAtPath<ScriptableObject>("Assets/Content/Items/Items/Seeds/Carrot Seed.asset");
+        var crop = Field(seed.GetType(), "crop").GetValue(seed);
+        var slotType = GameType("Inventory.ItemSlot");
+        var root = new GameObject("Isolated selling and land popup");
+        root.SetActive(false);
+        try
+        {
+            var fixture = Object.Instantiate(prefab, root.transform);
+            var popup = fixture.GetComponentInChildren(GameType("ShopItemSellPopupDetailUI"), true);
+            var popupType = popup.GetType();
+            var decrease = (Button)Field(popupType, "decreaseButton").GetValue(popup);
+            var increase = (Button)Field(popupType, "increaseButton").GetValue(popup);
+            void AssertQuantity(int quantity, bool canDecrease, bool canIncrease)
+            {
+                Assert.That(ReadShopText(popup, "productQuantity"), Is.EqualTo(quantity.ToString()));
+                Assert.That(decrease.interactable, Is.EqualTo(canDecrease));
+                Assert.That(decrease.targetGraphic.color.a, Is.EqualTo(canDecrease ? 1f : 0f));
+                Assert.That(decrease.targetGraphic.raycastTarget, Is.EqualTo(canDecrease));
+                Assert.That(increase.interactable, Is.EqualTo(canIncrease));
+                Assert.That(increase.targetGraphic.color.a, Is.EqualTo(canIncrease ? 1f : 0f));
+                Assert.That(increase.targetGraphic.raycastTarget, Is.EqualTo(canIncrease));
+                var price = (int)Field(crop.GetType(), "sellPrice").GetValue(crop);
+                Assert.That(ReadShopText(popup, "productPrice"), Is.EqualTo((quantity * price).ToString()));
+            }
+            void OpenSell(int stock) => popupType.GetMethod("ShowDetail").Invoke(popup,
+                new[] { Activator.CreateInstance(slotType, new[] { crop, (object)stock }) });
+            OpenSell(1);
+            AssertQuantity(1, false, false);
+            OpenSell(3);
+            AssertQuantity(1, false, true);
+            increase.onClick.Invoke();
+            AssertQuantity(2, true, true);
+            increase.onClick.Invoke();
+            increase.onClick.Invoke();
+            AssertQuantity(3, true, false);
+            decrease.onClick.Invoke();
+            AssertQuantity(2, true, true);
+            decrease.onClick.Invoke();
+            decrease.onClick.Invoke();
+            AssertQuantity(1, false, true);
+
+            var gameUI = fixture.GetComponentInChildren(GameType("GameUIManager"), true);
+            foreach (var text in new[]
+            {
+                (Component)Field(gameUI.GetType(), "currencyShopSellText").GetValue(gameUI),
+                (Component)Field(popupType, "productPrice").GetValue(popup)
+            })
+                Assert.That(text.transform.parent.Find("Icon_Coin").GetComponent<Image>().sprite, Is.EqualTo(coin));
+
+            var area = fixture.GetComponentInChildren(GameType("AreaManager"), true);
+            area.GetType().GetMethod("OnEnable", Member).Invoke(area, null);
+            Assert.That(ReadShopText(area, "priceLabel"), Is.EqualTo("1,000"));
+            var areaPrice = (Component)Field(area.GetType(), "priceLabel").GetValue(area);
+            Assert.That(areaPrice.GetComponentInChildren<Image>(true).sprite, Is.EqualTo(coin));
+        }
+        finally
+        {
+            Object.Destroy(root);
+        }
+        yield return null;
+    }
+
+    [UnityTest]
+    public IEnumerator AnimalsPopupAndPlotEdgeHarvestWork()
+    {
+        var scene = SceneManager.CreateScene("SunvaleFarmPreview");
+        var root = new GameObject("Isolated harvest test");
+        SceneManager.MoveGameObjectToScene(root, scene);
+        var managersRoot = new GameObject("Inactive managers");
+        managersRoot.SetActive(false);
+        managersRoot.transform.SetParent(root.transform);
+        var managers = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(
+            "Assets/Content/Prefabs/Managers/Scene Transition Manager.prefab"), managersRoot.transform);
+        var singletonState = new Dictionary<FieldInfo, object>();
+        void UseSingleton(Component instance)
+        {
+            var singleton = Field(instance.GetType().BaseType, "instance");
+            singletonState.Add(singleton, singleton.GetValue(null));
+            singleton.SetValue(null, instance);
+        }
+
+        try
+        {
+            var shop = managers.GetComponentInChildren(GameType("ShopManager"), true);
+            shop.GetType().GetMethod("SetUpLockedAnimalsTab", Member).Invoke(shop, null);
+            var tab = (Image)Field(shop.GetType(), "lockedAnimalsTab").GetValue(shop);
+            tab.GetComponent<Button>().onClick.Invoke();
+            var notice = (GameObject)Field(shop.GetType(), "_lockedNoticeView").GetValue(shop);
+            Assert.That(notice.activeSelf, Is.True);
+            var close = notice.GetComponentInChildren<Button>(true);
+            var closeRect = (RectTransform)close.transform;
+            Assert.That(closeRect.sizeDelta, Is.EqualTo(new Vector2(68f, 68f)));
+            Assert.That(-closeRect.anchoredPosition.x - closeRect.sizeDelta.x / 2f, Is.GreaterThanOrEqualTo(30f));
+            Assert.That(-closeRect.anchoredPosition.y - closeRect.sizeDelta.y / 2f, Is.GreaterThanOrEqualTo(20f));
+            close.onClick.Invoke();
+            Assert.That(notice.activeSelf, Is.False);
+
+            var inventory = managersRoot.AddComponent(GameType("Inventory.InventoryManager"));
+            UseSingleton(inventory);
+            inventory.GetType().GetMethod("AwakeSingleton", Member).Invoke(inventory, null);
+            var inventoryUI = managersRoot.AddComponent(GameType("Inventory.UI.InventoryUIManager"));
+            UseSingleton(inventoryUI);
+            var uiSlots = Field(inventoryUI.GetType(), "_itemSlots");
+            uiSlots.SetValue(inventoryUI, Array.CreateInstance(uiSlots.FieldType.GetElementType(), 0));
+            UseSingleton(managers.GetComponentInChildren(GameType("GameUIManager"), true));
+            var quest = managers.GetComponentInChildren(GameType("QuestManager"), true);
+            UseSingleton(quest);
+            Field(quest.GetType(), "currentQuestIndex").SetValue(quest, int.MaxValue);
+
+            var plotPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Content/Prefabs/Farm/Farm Land Center.prefab");
+            var seedType = GameType("Inventory.SeedData");
+            var cropType = GameType("Farming.Crop");
+            var landType = GameType("Farming.FarmLand");
+            var collector = new GameObject("Hand button ray");
+            collector.transform.SetParent(root.transform);
+            var interactor = collector.AddComponent(GameType("Player.PlayerInteractor"));
+            ((Behaviour)interactor).enabled = false;
+            var groundedType = GameType("StateMachine.Player.PlayerGroundedState");
+            var grounded = Activator.CreateInstance(groundedType, new object[] { null, null });
+            float position = 50f;
+            foreach (string name in new[] { "Carrot", "Cucumber", "Cabbage", "Banana", "Paddy" })
+            {
+                var plotObject = Object.Instantiate(plotPrefab, root.transform);
+                plotObject.transform.position = Vector3.right * position;
+                position += 5f;
+                var plot = plotObject.GetComponent(landType);
+                var soil = plotObject.GetComponent<BoxCollider>();
+                var cropPoint = (Transform)Field(landType, "cropTransform").GetValue(plot);
+                var seed = AssetDatabase.LoadAssetAtPath<ScriptableObject>(
+                    $"Assets/Content/Items/Items/Seeds/{name} Seed.asset");
+                var cropPrefab = (Component)Field(seedType, "cropPrefab").GetValue(seed);
+                var crop = Object.Instantiate(cropPrefab, cropPoint);
+                Field(landType, "crop").SetValue(plot, crop);
+                cropType.GetMethod("Initialize").Invoke(crop, new object[] { seed, cropPoint });
+                var hours = (int)seedType.GetProperty("GrowHours").GetValue(seed);
+                Field(cropType, "hour").SetValue(crop, hours * 60f - 1f);
+                cropType.GetMethod("Grow").Invoke(crop, null);
+                var icon = (SpriteRenderer)Field(cropType, "_harvestMarker").GetValue(crop);
+                Assert.That(icon, Is.Not.Null, name);
+                Assert.That(icon.gameObject.activeInHierarchy, Is.True, name);
+                collector.transform.position = soil.transform.TransformPoint(soil.center +
+                    new Vector3(soil.size.x / 2f - 0.06f, 0.55f, soil.size.z / 2f - 0.06f));
+                Physics.SyncTransforms();
+                interactor.GetType().GetMethod("Update", Member).Invoke(interactor, null);
+                var target = interactor.GetType().GetProperty("SelectedtInteractable").GetValue(interactor);
+                Assert.That(target, Is.EqualTo(plot), name);
+                var selection = (GameObject)Field(landType, "selectObject").GetValue(plot);
+                Assert.That(selection.activeSelf, Is.True, name);
+                groundedType.GetMethod("OnPickupPress", Member).Invoke(grounded, new[] { target });
+                var picked = inventory.GetType().GetMethod("GetHoldingItem").Invoke(inventory, null);
+                Assert.That(picked, Is.EqualTo(cropType.GetProperty("YieldItem").GetValue(crop)), name);
+                Assert.That(icon.gameObject.activeSelf, Is.False, name);
+            }
+        }
+        finally
+        {
+            foreach (var state in singletonState)
+                state.Key.SetValue(null, state.Value);
+            pendingFixtureUnload = SceneManager.UnloadSceneAsync(scene);
+        }
+        yield return null;
+    }
+
+    [UnityTest]
+    public IEnumerator ShopBalancesUseRoundedBackgroundInBuyAndSell()
+    {
+        const string backgroundPath = "Assets/Content/UI/General/Sunvale_Shop_Gold_Background.png";
+        var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(backgroundPath);
+        Assert.That(sprite, Is.Not.Null);
+        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(
+            "Assets/Content/Prefabs/Managers/Scene Transition Manager.prefab");
+        Assert.That(prefab, Is.Not.Null);
+        var root = new GameObject("Isolated shop balances");
+        root.SetActive(false);
+        var fixture = Object.Instantiate(prefab, root.transform);
+        var texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+        try
+        {
+            var gameUI = fixture.GetComponentInChildren(GameType("GameUIManager"), true);
+            foreach (string field in new[] { "currencyShopText", "currencyShopSellText" })
+            {
+                var label = (Component)Field(gameUI.GetType(), field).GetValue(gameUI);
+                var background = label.transform.parent.GetComponent<Image>();
+                Assert.That(background.enabled, Is.True, field);
+                Assert.That(background.sprite, Is.EqualTo(sprite), field);
+                Assert.That(background.type, Is.EqualTo(Image.Type.Simple), field);
+            }
+            Assert.That(ImageConversion.LoadImage(texture, System.IO.File.ReadAllBytes(backgroundPath)), Is.True);
+            foreach (int x in new[] { 0, texture.width - 1 })
+            foreach (int y in new[] { 0, texture.height - 1 })
+                Assert.That(texture.GetPixel(x, y).a, Is.Zero, $"Corner {x}, {y}");
+            Assert.That(texture.GetPixel(texture.width / 2, texture.height / 2).a, Is.EqualTo(1f));
+            LogAssert.NoUnexpectedReceived();
+        }
+        finally
+        {
+            Object.Destroy(texture);
+            Object.Destroy(root);
+        }
+        yield return null;
+    }
+
+    [UnityTest]
+    public IEnumerator SeedShopShowsFiveCropLabelsAndBuyPopupControlsWork()
+    {
+        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(
+            "Assets/Content/Prefabs/Managers/Scene Transition Manager.prefab");
+        var bag = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Content/UI/Items/Sunvale_Seed_Bag.png");
+        Assert.That(bag, Is.Not.Null);
+        var root = new GameObject("Isolated seed shop");
+        root.SetActive(false);
+        var fixture = Object.Instantiate(prefab, root.transform);
+        var manager = fixture.GetComponentInChildren(GameType("ShopManager"), true);
+        var popup = fixture.GetComponentInChildren(GameType("ShopItemBuyPopupDetailUI"), true);
+        var gameUI = fixture.GetComponentInChildren(GameType("GameUIManager"), true);
+        var wallet = root.AddComponent(GameType("CurrencyManager"));
+        var uiSingleton = Field(gameUI.GetType().BaseType, "instance");
+        var walletSingleton = Field(wallet.GetType().BaseType, "instance");
+        var oldUI = uiSingleton.GetValue(null);
+        var oldWallet = walletSingleton.GetValue(null);
+        GameObject hitTestCanvas = null;
+        try
+        {
+            uiSingleton.SetValue(null, gameUI);
+            walletSingleton.SetValue(null, wallet);
+            manager.GetType().GetMethod("PopulateShop", Member).Invoke(manager, null);
+            var rows = ((Component)Field(manager.GetType(), "contentPanel").GetValue(manager))
+                .GetComponentsInChildren(GameType("ShopItemUI"), true);
+            var popupButtons = popup.GetComponentsInChildren<Button>(true);
+            Button QuantityButton(string method) => popupButtons.Single(button =>
+                Enumerable.Range(0, button.onClick.GetPersistentEventCount()).Any(index =>
+                    button.onClick.GetPersistentTarget(index) == popup &&
+                    button.onClick.GetPersistentMethodName(index) == method));
+            var increase = QuantityButton("IncreaseProductQuantity");
+            var decrease = QuantityButton("DecreaseProductQuantity");
+            var confirm = QuantityButton("OnBuyButtonPressed");
+            Field(wallet.GetType(), "currentBalance").SetValue(wallet, 0);
+            var close = popupButtons.Single(button => button.name == "Button_Close (1)");
+            var labels = new HashSet<Sprite>();
+            var expectedHours = new Dictionary<string, int>
+            {
+                { "Carrot Seed", 2 }, { "Cucumber Seed", 4 }, { "Cabbage Seed", 4 },
+                { "Banana Seed", 8 }, { "Paddy Seed", 8 }
+            };
+            Assert.That(rows, Has.Length.EqualTo(expectedHours.Count));
+            foreach (var row in rows)
+            {
+                var rowType = row.GetType();
+                var seed = Field(rowType, "_productData").GetValue(row);
+                string name = (string)Field(seed.GetType(), "itemName").GetValue(seed);
+                Assert.That(expectedHours.ContainsKey(name), Is.True, name);
+                var crop = (Sprite)seed.GetType().GetProperty("ShopPreview").GetValue(seed);
+                Assert.That(crop, Is.Not.Null, name);
+                Assert.That(labels.Add(crop), Is.True, name + " uses a duplicate crop icon");
+                CheckSeedImage(row, bag, crop);
+                Field(rowType, "popupBuyDetailUI").SetValue(row, popup);
+                var buy = row.GetComponentsInChildren<Button>(true).Single(button =>
+                    Enumerable.Range(0, button.onClick.GetPersistentEventCount()).Any(index =>
+                        button.onClick.GetPersistentMethodName(index) == "OnBuyButtonPressed"));
+                buy.onClick.Invoke();
+                Assert.That(popup.gameObject.activeSelf, Is.True, name);
+                CheckSeedImage(popup, bag, crop);
+                Assert.That(ReadShopText(popup, "growTime"), Is.EqualTo(expectedHours[name] + " Hours"));
+                Assert.That(ReadShopText(popup, "productQuantity"), Is.EqualTo("1"));
+                Assert.That(decrease.interactable, Is.False);
+                Assert.That(decrease.targetGraphic.color.a, Is.Zero);
+                int price = int.Parse(ReadShopText(popup, "productPrice"));
+                decrease.onClick.Invoke();
+                Assert.That(ReadShopText(popup, "productQuantity"), Is.EqualTo("1"));
+                increase.onClick.Invoke();
+                Assert.That(ReadShopText(popup, "productQuantity"), Is.EqualTo("2"));
+                Assert.That(decrease.interactable, Is.True);
+                Assert.That(decrease.targetGraphic.color.a, Is.EqualTo(1f));
+                Assert.That(ReadShopText(popup, "productPrice"), Is.EqualTo((price * 2).ToString()));
+                decrease.onClick.Invoke();
+                Assert.That(ReadShopText(popup, "productQuantity"), Is.EqualTo("1"));
+                Assert.That(ReadShopText(popup, "productPrice"), Is.EqualTo(price.ToString()));
+                confirm.onClick.Invoke();
+                var notice = (Component)Field(popup.GetType(), "_purchaseNotice").GetValue(popup);
+                Assert.That(notice.gameObject.activeSelf, Is.True);
+                Assert.That(ReadShopText(popup, "_purchaseNotice"), Is.EqualTo("Not enough gold!"));
+                Assert.That((int)Field(wallet.GetType(), "currentBalance").GetValue(wallet), Is.Zero);
+                close.onClick.Invoke();
+                Assert.That(popup.gameObject.activeSelf, Is.False, name);
+            }
+
+            hitTestCanvas = new GameObject("Quantity hit test canvas", typeof(Canvas));
+            increase.onClick.Invoke();
+            hitTestCanvas.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
+            var quantityBar = (RectTransform)increase.transform.parent;
+            Assert.That(decrease.transform.parent, Is.EqualTo(quantityBar));
+            quantityBar.SetParent(hitTestCanvas.transform, false);
+            quantityBar.anchoredPosition = Vector2.zero;
+            Canvas.ForceUpdateCanvases();
+            LayoutRebuilder.ForceRebuildLayoutImmediate(quantityBar);
+            foreach (var button in new[] { increase, decrease })
+            {
+                var graphic = button.targetGraphic;
+                var rect = graphic.rectTransform;
+                var point = RectTransformUtility.WorldToScreenPoint(null,
+                    rect.TransformPoint(new Vector3(rect.rect.center.x, rect.rect.yMax + 10f, 0f)));
+                Assert.That(graphic.raycastTarget, Is.True);
+                Assert.That(RectTransformUtility.RectangleContainsScreenPoint(rect, point), Is.False);
+                Assert.That(RectTransformUtility.RectangleContainsScreenPoint(rect, point, null,
+                    graphic.raycastPadding), Is.True, button.name);
+            }
+        }
+        finally
+        {
+            uiSingleton.SetValue(null, oldUI);
+            walletSingleton.SetValue(null, oldWallet);
+            Object.Destroy(hitTestCanvas);
+            Object.Destroy(root);
+        }
+        yield return null;
+    }
+
+    private static void CheckSeedImage(Component view, Sprite bag, Sprite crop)
+    {
+        var image = (Image)Field(view.GetType(), "productImage").GetValue(view);
+        var label = (Image)Field(view.GetType(), "_cropBadge").GetValue(view);
+        Assert.That(image.sprite, Is.EqualTo(bag));
+        Assert.That(label.sprite, Is.EqualTo(crop));
+        Assert.That(label.gameObject.activeSelf, Is.True);
+        Assert.That(label.raycastTarget, Is.False);
+    }
+
+    private static string ReadShopText(Component view, string field)
+    {
+        var label = Field(view.GetType(), field).GetValue(view);
+        return (string)label.GetType().GetProperty("text").GetValue(label);
+    }
+
+    [UnityTest]
+    public IEnumerator QuestRewardWaitsForClaimAndCannotBeClaimedTwice()
+    {
+        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(
+            "Assets/Content/Prefabs/Managers/Scene Transition Manager.prefab");
+        Assert.That(prefab, Is.Not.Null);
+        var root = new GameObject("Isolated quest reward test");
+        root.SetActive(false);
+        var fixture = Object.Instantiate(prefab, root.transform);
+        var managerType = GameType("QuestManager");
+        var manager = fixture.GetComponentInChildren(managerType, true);
+        var ui = (Component)Field(managerType, "questUIManager").GetValue(manager);
+        var walletType = GameType("CurrencyManager");
+        var wallet = root.AddComponent(walletType);
+        var questSingleton = Field(managerType.BaseType, "instance");
+        var walletSingleton = Field(walletType.BaseType, "instance");
+        var previousManager = questSingleton.GetValue(null);
+        var previousWallet = walletSingleton.GetValue(null);
+        var questType = GameType("Quest");
+        var quests = (IList)Field(managerType, "quests").GetValue(manager);
+        var firstQuest = quests[0];
+        var questNames = quests.Cast<object>().Select(quest => (string)Field(questType, "questName").GetValue(quest));
+        var keys = questNames.SelectMany(name => new[] { name + "_progress", name + "_reward" })
+            .Concat(new[] { "Sunvale.GoldBalance", "Sunvale.SaleExperience", "Sunvale.ResetQuestProgress",
+                "Sunvale.ManualQuestRewards" }).ToArray();
+        var savedValues = keys.ToDictionary(key => key,
+            key => PlayerPrefs.HasKey(key) ? (int?)PlayerPrefs.GetInt(key) : null);
+        try
+        {
+            foreach (string key in keys)
+                PlayerPrefs.DeleteKey(key);
+            questSingleton.SetValue(null, manager);
+            walletSingleton.SetValue(null, wallet);
+            const int initialGold = 1000;
+            Field(walletType, "currentBalance").SetValue(wallet, initialGold);
+            ui.GetType().GetMethod("Awake", Member).Invoke(ui, null);
+            var load = managerType.GetMethod("LoadProgress", Member);
+            load.Invoke(manager, null);
+
+            int goldReward = (int)Field(questType, "goldReward").GetValue(firstQuest);
+            int xpReward = (int)Field(questType, "experienceReward").GetValue(firstQuest);
+            Assert.That(goldReward, Is.Positive);
+            Assert.That(xpReward, Is.Positive);
+            string title = (string)Field(questType, "questName").GetValue(firstQuest);
+            var row = (RectTransform)ui.GetType().GetMethod("FindQuestRow", Member).Invoke(ui, new object[] { title });
+            var progress = managerType.GetMethod("UpdateQuestProgress", Member);
+            progress.Invoke(manager, new object[] { "Carrot", 20, true });
+            yield return null;
+
+            var card = (RectTransform)Field(ui.GetType(), "missionCard").GetValue(ui);
+            var badge = card.Find("Unclaimed Reward Count");
+            Assert.That(badge, Is.Not.Null);
+            Assert.That(badge.gameObject.activeSelf, Is.True);
+            var badgeLabel = badge.Find("Label").GetComponent("TextMeshProUGUI");
+            Assert.That(badgeLabel.GetType().GetProperty("text").GetValue(badgeLabel), Is.EqualTo("1"));
+            var claim = row.Find("Claim Reward");
+            Assert.That(claim, Is.Not.Null);
+            Assert.That(claim.gameObject.activeSelf, Is.True);
+            var button = claim.GetComponent("Button");
+            var onClick = (UnityEngine.Events.UnityEvent)button.GetType().GetProperty("onClick").GetValue(button);
+
+            var getGold = walletType.GetMethod("GetBalance");
+            var getXp = managerType.GetProperty("EarnedExperience");
+            Assert.That(getGold.Invoke(wallet, null), Is.EqualTo(initialGold));
+            Assert.That(getXp.GetValue(manager), Is.EqualTo(0));
+            onClick.Invoke();
+            Assert.That(getGold.Invoke(wallet, null), Is.EqualTo(initialGold + goldReward));
+            Assert.That(getXp.GetValue(manager), Is.EqualTo(xpReward));
+            Assert.That(claim.gameObject.activeSelf, Is.False);
+            Assert.That(badge.gameObject.activeSelf, Is.False);
+
+            load.Invoke(manager, null);
+            onClick.Invoke();
+            Assert.That(getGold.Invoke(wallet, null), Is.EqualTo(initialGold + goldReward));
+            Assert.That(getXp.GetValue(manager), Is.EqualTo(xpReward));
+        }
+        finally
+        {
+            questSingleton.SetValue(null, previousManager);
+            walletSingleton.SetValue(null, previousWallet);
+            foreach (var entry in savedValues)
+            {
+                if (entry.Value.HasValue)
+                    PlayerPrefs.SetInt(entry.Key, entry.Value.Value);
+                else
+                    PlayerPrefs.DeleteKey(entry.Key);
+            }
+            PlayerPrefs.Save();
+            Object.Destroy(root);
+        }
+    }
 
     [UnityTearDown]
     public IEnumerator WaitForFixtureUnload()

@@ -37,6 +37,7 @@ namespace Farming
 
         public SeedData PlantedSeed => crop != null ? crop.Seed : null;
         internal Crop CurrentCrop => crop;
+        internal Sprite HarvestIcon => config != null ? config.harvestIcon : null;
         internal Transform CropPoint => cropTransform != null ? cropTransform : transform;
         public FarmLandState CurrentState { get { return currentState; } }
         public int ID { get { return id; } set { id = value; } }
@@ -272,7 +273,8 @@ namespace Farming
         }
         public void Interact()
         {
-            // TODO: Find something to put it here      
+            if (crop != null && crop.State == CropState.Harvest)
+                crop.Interact();
         }
 
         public InteractableType GetInteractableType()

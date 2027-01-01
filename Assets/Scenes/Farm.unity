@@ -130049,7 +130049,6 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   carrotSeed: {fileID: 11400000, guid: a5ca50553848da64481b66b644f7ade3, type: 2}
   shopkeeper: {fileID: 8800100000000001590}
-  harvestIcon: {fileID: 21300000, guid: 73e7e95d2b4db42eb8af76f28a03728c, type: 3}
   bubbleBackground: {fileID: 21300000, guid: 2f5c32c673426994081648e8f9794021, type: 3}
   bubbleFont: {fileID: 11400000, guid: 76ad7dd4410d74f428a905eef62bfd4d, type: 2}
   notificationSound: {fileID: 8300000, guid: 964971f242aff324bb6e83860ac39eca, type: 3}

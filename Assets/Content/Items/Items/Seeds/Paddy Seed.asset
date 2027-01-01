@@ -27,10 +27,10 @@ MonoBehaviour:
   - hour: 0
     displayPrefab: {fileID: 479791622274313816, guid: 0636d1fa48a4d634a91146a541352057,
       type: 3}
-  - hour: 5
+  - hour: 4
     displayPrefab: {fileID: 3631273362958225267, guid: 6fe7a8548d2340049af015a294b03258,
       type: 3}
-  - hour: 16
+  - hour: 8
     displayPrefab: {fileID: 1968267868024247241, guid: 3d504710ccb42134db218bc1bc13f48f,
       type: 3}
   cropPrefab: {fileID: 956674251774442366, guid: 82bd0d113ca8d9a40918d4139c7aad27,
@@ -38,3 +38,4 @@ MonoBehaviour:
   crop: {fileID: 11400000, guid: 2ae9719e9fee94a44b163c13c51909de, type: 2}
   regrowable: 0
   dayToRegrow: 1
+  shopPreview: {fileID: 21300000, guid: 0ccd845157ba4ec5bd7378a43fc9ace5, type: 3}

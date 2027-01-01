@@ -7,5 +7,6 @@ namespace Farming
     {
         public Material soil;
         public Material water;
+        public Sprite harvestIcon;
     }
 }

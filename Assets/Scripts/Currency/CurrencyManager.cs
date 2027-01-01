@@ -3,15 +3,21 @@ using Utilities;
 
 public class CurrencyManager : Singleton<CurrencyManager>
 {
+    private const string BalanceKey = "Sunvale.GoldBalance";
     protected override void AwakeSingleton()
     {
         startingBalance = currentBalance;
+        currentBalance = PlayerPrefs.GetInt(BalanceKey, startingBalance);
     }
 
     [SerializeField] private int currentBalance;
     private int startingBalance;
 
-    public void ResetBalance() => currentBalance = startingBalance;
+    public void ResetBalance()
+    {
+        currentBalance = startingBalance;
+        SaveBalance();
+    }
 
     public int GetBalance()
     {
@@ -25,7 +31,8 @@ public class CurrencyManager : Singleton<CurrencyManager>
 
     public void AddCurrency(int amount)
     {
-        currentBalance += amount;
+        currentBalance = (int)System.Math.Min((long)currentBalance + amount, int.MaxValue);
+        SaveBalance();
     }
 
     public void SpendCurrency(int amount)
@@ -33,7 +40,14 @@ public class CurrencyManager : Singleton<CurrencyManager>
         if (CanAfford(amount))
         {
             currentBalance -= amount;
+            SaveBalance();
         }
+    }
+
+    private void SaveBalance()
+    {
+        PlayerPrefs.SetInt(BalanceKey, currentBalance);
+        PlayerPrefs.Save();
     }
 
 }

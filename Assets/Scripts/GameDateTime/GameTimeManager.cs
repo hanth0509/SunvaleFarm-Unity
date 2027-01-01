@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using Utilities;
 
 namespace GameDateTime
@@ -24,6 +25,7 @@ namespace GameDateTime
 
         public bool IsPaused => pause;
         public GameTime GameTime { get { return gameTime; } }
+        private static bool UsesHomeLighting => SceneManager.GetActiveScene().name == nameof(SceneLocation.Home);
 
         [Header("Sun")]
         [SerializeField] private Transform sunTransform;
@@ -76,6 +78,9 @@ namespace GameDateTime
 
         private void Update()
         {
+            if (UsesHomeLighting)
+                return;
+
             SunTransform.rotation = Quaternion.Slerp(SunTransform.rotation, _targetSunAngle, sunRotateSpeed * Time.deltaTime);
         }
 
@@ -142,6 +147,9 @@ namespace GameDateTime
 
         public void LoadSunTransform()
         {
+            if (UsesHomeLighting)
+                return;
+
             UpdateSunTransform();
             SunTransform.rotation = _targetSunAngle; // Rotate the sun instantly
         }

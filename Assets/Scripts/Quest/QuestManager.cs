@@ -17,6 +17,7 @@ public class Quest
     public List<ItemRequirement> requiredItems;
     public bool isCompleted;
     [Min(0)] public int experienceReward;
+    [Min(0)] public int goldReward;
 }
 
 
@@ -27,6 +28,16 @@ public class QuestManager : Singleton<QuestManager>
     private int currentQuestIndex = 0;
     private const string SaleExperienceKey = "Sunvale.SaleExperience";
     private const string ResetProgressKey = "Sunvale.ResetQuestProgress";
+    private const string ManualRewardsKey = "Sunvale.ManualQuestRewards";
+    private const int Claimed = 1;
+    private const int LegacyExperiencePaid = 2;
+
+    private static string RewardKey(Quest quest) => $"{quest.questName}_reward";
+    private static string ProgressKey(Quest quest) => $"{quest.questName}_progress";
+    private static int RewardState(Quest quest) => PlayerPrefs.GetInt(RewardKey(quest));
+
+    private bool CanClaim(Quest quest) => TotalRequiredItems(quest) > 0 &&
+        PlayerPrefs.GetInt(ProgressKey(quest)) >= TotalRequiredItems(quest) && RewardState(quest) != Claimed;
 
     public long EarnedExperience { get; private set; }
 
@@ -47,7 +58,10 @@ public class QuestManager : Singleton<QuestManager>
         if (PlayerPrefs.HasKey(ResetProgressKey))
         {
             foreach (var quest in quests)
-                PlayerPrefs.DeleteKey($"{quest.questName}_progress");
+            {
+                PlayerPrefs.DeleteKey(ProgressKey(quest));
+                PlayerPrefs.DeleteKey(RewardKey(quest));
+            }
 
             PlayerPrefs.DeleteKey(ResetProgressKey);
         }
@@ -55,17 +69,22 @@ public class QuestManager : Singleton<QuestManager>
         currentQuestIndex = 0;
         InitializeQuestData();
         EarnedExperience = Mathf.Max(0, PlayerPrefs.GetInt(SaleExperienceKey));
+        bool migrating = !PlayerPrefs.HasKey(ManualRewardsKey);
 
         foreach (var quest in quests)
         {
             int target = TotalRequiredItems(quest);
             int progress = Mathf.Clamp(PlayerPrefs.GetInt($"{quest.questName}_progress"), 0, target);
-            if (target > 0 && progress >= target)
+            if (migrating && target > 0 && progress >= target && !PlayerPrefs.HasKey(RewardKey(quest)))
+                PlayerPrefs.SetInt(RewardKey(quest), LegacyExperiencePaid);
+            if (RewardState(quest) != 0)
                 EarnedExperience += Mathf.Max(0, quest.experienceReward);
 
             questUIManager.UpdateQuestPanelProgress(quest.questName, progress, target);
             questUIManager.UpdateExperienceReward(quest.questName, quest.experienceReward);
         }
+        PlayerPrefs.SetInt(ManualRewardsKey, 1);
+        PlayerPrefs.Save();
 
         while (currentQuestIndex < quests.Count)
         {
@@ -80,6 +99,7 @@ public class QuestManager : Singleton<QuestManager>
             questUIManager.HideQuestUI(quests[quests.Count - 1].questName);
 
         LoadCurrentQuest();
+        RefreshRewardUI();
     }
 
     private void InitializeQuestData()
@@ -189,12 +209,41 @@ public class QuestManager : Singleton<QuestManager>
     private void CompleteCurrentQuest()
     {
         Quest completedQuest = quests[currentQuestIndex];
-        AwardExperience(completedQuest.experienceReward);
 
         questUIManager.HideQuestUI(completedQuest.questName);
 
         currentQuestIndex++;
         LoadCurrentQuest();
+        RefreshRewardUI();
+    }
+
+    internal void ClaimReward(string title)
+    {
+        var quest = quests.Find(entry => entry.questName == title);
+        var wallet = CurrencyManager.Instance;
+        if (quest == null || wallet == null || !CanClaim(quest))
+            return;
+
+        bool grantExperience = RewardState(quest) != LegacyExperiencePaid;
+        PlayerPrefs.SetInt(RewardKey(quest), Claimed);
+        wallet.AddCurrency(Mathf.Max(0, quest.goldReward));
+        PlayerPrefs.Save();
+        if (grantExperience)
+            AwardExperience(quest.experienceReward);
+        RefreshRewardUI();
+    }
+
+    private void RefreshRewardUI()
+    {
+        int pending = 0;
+        foreach (var quest in quests)
+        {
+            bool canClaim = CanClaim(quest);
+            if (canClaim)
+                pending++;
+            questUIManager.SetRewardState(quest.questName, canClaim, RewardState(quest) == Claimed);
+        }
+        questUIManager.SetPendingRewards(pending, currentQuestIndex >= quests.Count && quests.Count > 0);
     }
 
     private int TotalRequiredItems(Quest quest)

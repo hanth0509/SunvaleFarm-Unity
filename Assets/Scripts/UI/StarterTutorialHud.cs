@@ -13,7 +13,6 @@ internal sealed class StarterTutorialHud
     private RectTransform _arrowViewport;
     private Canvas _hudCanvas;
     private Camera _worldCamera;
-    private Image _harvestMarker;
     private bool _notificationPending;
 
     public bool IsVisible => _prompt.activeInHierarchy;
@@ -125,42 +124,6 @@ internal sealed class StarterTutorialHud
             Object.Destroy(_prompt);
         if (_arrow != null)
             Object.Destroy(_arrow.gameObject);
-        if (_harvestMarker != null)
-            Object.Destroy(_harvestMarker.gameObject);
-    }
-
-    public void ShowHarvestIcon(Transform crop, Sprite icon)
-    {
-        if (crop == null || icon == null || _worldCamera == null || _arrowViewport == null)
-        {
-            if (_harvestMarker != null)
-                _harvestMarker.gameObject.SetActive(false);
-            return;
-        }
-
-        if (_harvestMarker == null)
-        {
-            _harvestMarker = new GameObject("Harvest Ready Icon", typeof(Image)).GetComponent<Image>();
-            _harvestMarker.raycastTarget = false;
-            _harvestMarker.preserveAspect = true;
-            var marker = _harvestMarker.rectTransform;
-            marker.SetParent(_arrowViewport, false);
-            marker.SetAsFirstSibling();
-            marker.anchorMin = marker.anchorMax = _arrowViewport.pivot;
-            marker.sizeDelta = new Vector2(58f, 58f);
-        }
-
-        Vector3 screen = _worldCamera.WorldToScreenPoint(crop.position + Vector3.up * 1.2f);
-        Camera uiCamera = _hudCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : _hudCanvas.worldCamera;
-        bool visible = screen.z > 0 && _worldCamera.pixelRect.Contains(screen);
-        _harvestMarker.gameObject.SetActive(visible);
-        if (visible && RectTransformUtility.ScreenPointToLocalPointInRectangle(
-            _arrowViewport, screen, uiCamera, out Vector2 position))
-        {
-            _harvestMarker.sprite = icon;
-            position.y += Mathf.Sin(Time.unscaledTime * 5f) * 5f;
-            _harvestMarker.rectTransform.anchoredPosition = position;
-        }
     }
 
     private void AttachToGameplayHud()

@@ -48,6 +48,14 @@ namespace Player
         {
             Collider collider = hit.collider; // Get the collider reference
 
+            // A crop model may have its own collider, but the whole plot is the target.
+            if (collider.GetComponentInParent<Crop>() is Crop crop && crop.Plot != null)
+            {
+                OnSelectInteractable(crop.Plot);
+                Selecting = true;
+                return;
+            }
+
             // Hitting a interactable object
             if (collider.TryGetComponent(out IInteractable interactable))
             {

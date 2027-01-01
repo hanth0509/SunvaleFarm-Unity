@@ -1,9 +1,10 @@
 ﻿using Inventory;
 using Inventory.UI;
 using Shop.UI;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
 
 public class ShopManager : MonoBehaviour
 {
@@ -19,6 +20,12 @@ public class ShopManager : MonoBehaviour
     [SerializeField] private RectTransform sellMenuButton;
     [SerializeField] private RectTransform confirmSellButton;
     [SerializeField] private RectTransform closeSellButton;
+    [SerializeField] private Image lockedAnimalsTab;
+    [SerializeField] private Sprite lockedTabIcon;
+    [SerializeField] private RectTransform lockedNoticeParent;
+    [SerializeField] private Image lockedNoticePanelStyle;
+    [SerializeField] private Button lockedNoticeCloseStyle;
+    private GameObject _lockedNoticeView;
     internal RectTransform CloseSellButton => closeSellButton;
     internal RectTransform CloseBuyButton => closeBuyButton;
 
@@ -84,6 +91,69 @@ public class ShopManager : MonoBehaviour
     {
         PopulateShop();
         OpenSellShop();
+        if (lockedAnimalsTab != null)
+            SetUpLockedAnimalsTab();
+    }
+
+    private void SetUpLockedAnimalsTab()
+    {
+        var button = lockedAnimalsTab.gameObject.AddComponent<Button>();
+        button.targetGraphic = lockedAnimalsTab;
+        lockedAnimalsTab.raycastTarget = true;
+        button.onClick.AddListener(ShowLockedAnimalsNotice);
+
+        var lockImage = new GameObject("Animals Lock", typeof(Image)).GetComponent<Image>();
+        lockImage.rectTransform.SetParent(lockedAnimalsTab.rectTransform, false);
+        lockImage.rectTransform.anchoredPosition = new Vector2(57f, 0f);
+        lockImage.rectTransform.sizeDelta = new Vector2(44f, 44f);
+        lockImage.sprite = lockedTabIcon;
+        lockImage.preserveAspect = true;
+        lockImage.raycastTarget = false;
+
+        if (lockedNoticeParent == null || lockedNoticePanelStyle == null || lockedNoticeCloseStyle == null)
+            return;
+
+        var overlay = new GameObject("Animals Locked Notice", typeof(Image)).GetComponent<Image>();
+        _lockedNoticeView = overlay.gameObject;
+        _lockedNoticeView.SetActive(false);
+        overlay.rectTransform.SetParent(lockedNoticeParent, false);
+        overlay.rectTransform.anchorMin = Vector2.zero;
+        overlay.rectTransform.anchorMax = Vector2.one;
+        overlay.rectTransform.offsetMin = overlay.rectTransform.offsetMax = Vector2.zero;
+        overlay.color = new Color(0f, 0f, 0f, 0.34f);
+
+        var panel = Instantiate(lockedNoticePanelStyle, overlay.rectTransform, false);
+        panel.name = "Panel";
+        panel.rectTransform.anchorMin = panel.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+        panel.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+        panel.rectTransform.anchoredPosition3D = Vector3.zero;
+        panel.rectTransform.sizeDelta = new Vector2(620f, 240f);
+
+        var label = new GameObject("Message", typeof(TextMeshProUGUI)).GetComponent<TextMeshProUGUI>();
+        label.rectTransform.SetParent(panel.rectTransform, false);
+        label.rectTransform.sizeDelta = new Vector2(500f, 120f);
+        label.rectTransform.anchoredPosition = new Vector2(0f, -12f);
+        label.text = "Your level is too low\nto unlock animals.";
+        label.fontSize = 35f;
+        label.fontStyle = FontStyles.Bold;
+        label.alignment = TextAlignmentOptions.Center;
+        label.color = new Color32(47, 68, 35, 255);
+        label.raycastTarget = false;
+
+        var close = Instantiate(lockedNoticeCloseStyle, panel.rectTransform, false);
+        close.name = "Close";
+        ((RectTransform)close.transform).sizeDelta = new Vector2(68f, 68f);
+        ((RectTransform)close.transform).anchoredPosition = new Vector2(-70f, -59f);
+        close.onClick = new Button.ButtonClickedEvent();
+        close.onClick.AddListener(() => _lockedNoticeView.SetActive(false));
+    }
+
+    private void ShowLockedAnimalsNotice()
+    {
+        if (_lockedNoticeView == null)
+            return;
+        _lockedNoticeView.transform.SetAsLastSibling();
+        _lockedNoticeView.SetActive(true);
     }
 
     private void PopulateShop()

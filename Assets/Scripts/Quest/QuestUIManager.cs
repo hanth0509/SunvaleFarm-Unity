@@ -2,6 +2,7 @@ using DG.Tweening;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro; // Sử dụng TextMeshPro để hiển thị text
+using UnityEngine.UI;
 
 public class QuestUIManager : MonoBehaviour
 {
@@ -17,6 +18,7 @@ public class QuestUIManager : MonoBehaviour
         public GameObject panelCompletedCheck;
         public Color OriginalPanelProgressColor { get; set; }
         public Color OriginalProgressColor { get; set; }
+        internal Button ClaimButton { get; set; }
     }
 
     public List<QuestUIElement> questUIElements;
@@ -34,6 +36,7 @@ public class QuestUIManager : MonoBehaviour
 
     private Vector3 missionCardScale;
     private Tween focusTween;
+    private TextMeshProUGUI _rewardBadge;
 
     private void Awake()
     {
@@ -127,6 +130,89 @@ public class QuestUIManager : MonoBehaviour
                 return;
             }
         }
+    }
+
+    internal void SetRewardState(string questName, bool canClaim, bool claimed)
+    {
+        var entry = questUIElements.Find(element => element.questName == questName);
+        if (entry == null)
+            return;
+
+        if (canClaim && entry.ClaimButton == null && FindQuestRow(questName) is RectTransform row)
+        {
+            var image = CreateRewardImage(row, "Claim Reward", new Vector2(148f, 54f),
+                new Vector2(-90f, 42f), Vector2.right, new Color32(59, 107, 66, 255));
+            entry.ClaimButton = image.gameObject.AddComponent<Button>();
+            entry.ClaimButton.targetGraphic = image;
+            entry.ClaimButton.onClick.AddListener(() => QuestManager.Instance?.ClaimReward(questName));
+            CreateRewardLabel(image.rectTransform, entry.panelProgressText, 28f).text = "Claim";
+        }
+        if (entry.ClaimButton != null)
+            entry.ClaimButton.gameObject.SetActive(canClaim);
+        if (entry.panelCompletedCheck != null)
+            entry.panelCompletedCheck.SetActive(claimed);
+    }
+
+    internal void SetPendingRewards(int count, bool allObjectivesComplete)
+    {
+        if (missionCard == null || questUIElements.Count == 0)
+            return;
+
+        var entry = questUIElements[0];
+        if (allObjectivesComplete)
+        {
+            entry.questTitleText.gameObject.SetActive(true);
+            entry.questTitleText.text = count > 0 ? "Quest rewards" : "Quests complete";
+            entry.questProgressText.gameObject.SetActive(false);
+        }
+
+        if (count > 0 && _rewardBadge == null)
+        {
+            var image = CreateRewardImage(missionCard, "Unclaimed Reward Count", new Vector2(42f, 42f),
+                new Vector2(-18f, -15f), Vector2.one, new Color32(166, 70, 45, 255));
+            image.raycastTarget = false;
+            _rewardBadge = CreateRewardLabel(image.rectTransform, entry.questTitleText, 26f);
+        }
+        if (_rewardBadge != null)
+        {
+            _rewardBadge.text = count.ToString();
+            _rewardBadge.transform.parent.gameObject.SetActive(count > 0);
+        }
+    }
+
+    private Image CreateRewardImage(RectTransform parent, string objectName, Vector2 size, Vector2 position,
+        Vector2 anchor, Color color)
+    {
+        var image = new GameObject(objectName, typeof(Image)).GetComponent<Image>();
+        var rect = image.rectTransform;
+        rect.SetParent(parent, false);
+        rect.anchorMin = rect.anchorMax = anchor;
+        rect.sizeDelta = size;
+        rect.anchoredPosition = position;
+        var sample = questUIElements[0].panelCompletedHighlight;
+        if (sample != null && sample.TryGetComponent<Image>(out var background))
+        {
+            image.sprite = background.sprite;
+            image.type = Image.Type.Sliced;
+        }
+        image.color = color;
+        return image;
+    }
+
+    private static TextMeshProUGUI CreateRewardLabel(RectTransform parent, TMP_Text template, float size)
+    {
+        var text = new GameObject("Label", typeof(TextMeshProUGUI)).GetComponent<TextMeshProUGUI>();
+        var rect = text.rectTransform;
+        rect.SetParent(parent, false);
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.one;
+        rect.offsetMin = rect.offsetMax = Vector2.zero;
+        text.font = template.font;
+        text.fontSize = size;
+        text.color = new Color32(255, 244, 218, 255);
+        text.alignment = TextAlignmentOptions.Center;
+        text.raycastTarget = false;
+        return text;
     }
 
     public void HideQuestUI(string questName)

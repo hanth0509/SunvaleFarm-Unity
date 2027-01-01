@@ -98,6 +98,8 @@ public class MainMenu : MonoBehaviour
     {
         if (!GameSaveManager.Instance.SaveExist("SaveGame"))
         {
+            CurrencyManager.Instance?.ResetBalance();
+            QuestManager.ResetForNewGame();
             GameSaveManager.Instance.BeginHomeStarterTutorial();
             SceneTransitionManager.Instance.SwitchScene(SceneLocation.Skin);
         }

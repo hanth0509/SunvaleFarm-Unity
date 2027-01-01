@@ -101,6 +101,7 @@ namespace StateMachine.Player
                     interactable.Interact();
                     break;
                 case InteractableType.Crop:
+                case InteractableType.Farm:
                     interactable.Interact();
                     break;
                 case InteractableType.NPC:

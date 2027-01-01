@@ -12,6 +12,8 @@ public class ShopItemSellPopupDetailUI : MonoBehaviour
     [SerializeField] private TMP_Text productDescription;
     [SerializeField] private TMP_Text productPrice;
     [SerializeField] private TMP_Text productQuantity;
+    [SerializeField] private Button decreaseButton;
+    [SerializeField] private Button increaseButton;
     [SerializeField] private int quantity = 1;
     [SerializeField] private ShopManager shopManager;
     private ItemSlot _productData;
@@ -19,12 +21,11 @@ public class ShopItemSellPopupDetailUI : MonoBehaviour
     public void ShowDetail(ItemSlot productData)
     {
         _productData = productData;
+        quantity = 1;
         productImage.sprite = productData.ItemData.thumnail;
         productName.text = productData.ItemData.itemName;
         productDescription.text = productData.ItemData.description;
-        productPrice.text = productData.ItemData.sellPrice.ToString();
-
-        productQuantity.text = quantity.ToString();
+        UpdateUI();
         gameObject.SetActive(true);
     }
 
@@ -48,14 +49,14 @@ public class ShopItemSellPopupDetailUI : MonoBehaviour
 
     public void IncreaseProductQuantity()
     {
-        if (quantity == _productData.Quantity) return;
+        if (_productData == null || quantity >= _productData.Quantity) return;
         quantity++;
         UpdateUI();
     }
 
     public void DecreaseProductQuantity()
     {
-        if (quantity <= 1) return;
+        if (_productData == null || quantity <= 1) return;
         quantity--;
         UpdateUI();
     }
@@ -64,6 +65,20 @@ public class ShopItemSellPopupDetailUI : MonoBehaviour
     {
         productQuantity.text = quantity.ToString();
         productPrice.text = (_productData.ItemData.sellPrice * quantity).ToString();
-        //GameUIManager.Instance.UpdateCurrencyUI();
+        SetArrowAvailable(decreaseButton, quantity > 1);
+        SetArrowAvailable(increaseButton, quantity < _productData.Quantity);
+    }
+
+    private static void SetArrowAvailable(Button button, bool available)
+    {
+        if (button == null)
+            return;
+        button.interactable = available;
+        if (button.targetGraphic == null)
+            return;
+        var color = button.targetGraphic.color;
+        color.a = available ? 1f : 0f;
+        button.targetGraphic.color = color;
+        button.targetGraphic.raycastTarget = available;
     }
 }

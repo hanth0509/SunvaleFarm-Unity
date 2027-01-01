@@ -27,7 +27,11 @@ namespace Farming
         [SerializeField] private CropState currentState = CropState.Grow;
         private GrowData[] _growData;
         private GameObject _currentDisplayObject;
+        private GameObject _currentDisplayPrefab;
         private Outline _outline;
+        private FarmLand _plot;
+        private SpriteRenderer _harvestMarker;
+        private float _markerHeight;
 
         public SeedData Seed
         {
@@ -35,6 +39,7 @@ namespace Farming
         }
         public float GrowHour { get { return hour; } }
         public CropState State { get { return currentState; } }
+        internal FarmLand Plot => _plot;
 
         private void Awake()
         {
@@ -42,7 +47,9 @@ namespace Farming
             {
                 detectCollider = GetComponent<BoxCollider>();
             }
-            if (currentState != CropState.Harvest) detectCollider.enabled = false; // Prevent player detect the unharvestable crop
+            _plot = GetComponentInParent<FarmLand>();
+            if (detectCollider != null)
+                detectCollider.enabled = _plot == null && currentState == CropState.Harvest;
         }
 
         public void Initialize(SeedData seed, Transform transform)
@@ -64,19 +71,12 @@ namespace Farming
             Initialize(saveData.seedData, transform);
             currentState = saveData.state;
             hour = saveData.growDay;
-            UpdateCropPrefab(false); // Update currentDisplayObjects, false set to force instantiate a currentDisplayObject
-
-            if (currentState == CropState.Harvest)
-            {
-                detectCollider.enabled = true; // Allow player to detect the crop to harvest it
-                _outline = _currentDisplayObject.GetComponent<Outline>(); // Get the outline for the current display object
-                StartCoroutine(OutlineHelper.InitializeOutline(_outline));
-            }
+            UpdateCropPrefab();
+            UpdateHarvestInteraction();
         }
         
-        public void UpdateCropPrefab(bool ignoreDay = true)
+        public void UpdateCropPrefab()
         {
-            if (hour / 60 > _growData.Length && ignoreDay) return; // No need to instantiate / destroy the display prefab as plant is fullly grown
             if (currentState == CropState.Wilted)
             {
                 InstantiatePlant(wiltedCrop);
@@ -107,11 +107,16 @@ namespace Farming
                 return;
             }
 
+            if (_currentDisplayObject != null && _currentDisplayPrefab == go)
+                return;
             if(_currentDisplayObject != null)
             {
                 Destroy(_currentDisplayObject);
             }
             _currentDisplayObject = Instantiate(go, this.transform);
+            _currentDisplayPrefab = go;
+            if (_plot != null && _currentDisplayObject.TryGetComponent(out Outline displayOutline))
+                displayOutline.enabled = false;
         }
 
         public void Grow()
@@ -122,16 +127,58 @@ namespace Farming
             if (hour / 60 >= _growData[_growData.Length - 1].hour)
             {
                 currentState = CropState.Harvest;
-                detectCollider.enabled = true;
-                _outline = _currentDisplayObject.GetComponent<Outline>();
-                StartCoroutine(OutlineHelper.InitializeOutline(_outline));
+                UpdateHarvestInteraction();
             }
+        }
+
+        private void UpdateHarvestInteraction()
+        {
+            bool ready = currentState == CropState.Harvest;
+            if (detectCollider != null)
+                detectCollider.enabled = ready && _plot == null;
+            if (_harvestMarker != null)
+                _harvestMarker.gameObject.SetActive(ready);
+            if (!ready)
+                return;
+
+            if (_plot == null)
+            {
+                _outline = _currentDisplayObject != null ? _currentDisplayObject.GetComponent<Outline>() : null;
+                if (_outline != null)
+                    StartCoroutine(OutlineHelper.InitializeOutline(_outline));
+                return;
+            }
+
+            var sprite = _plot.HarvestIcon;
+            if (sprite == null)
+                return;
+            if (_harvestMarker == null)
+            {
+                _harvestMarker = new GameObject("Harvest Ready Icon", typeof(SpriteRenderer))
+                    .GetComponent<SpriteRenderer>();
+                _harvestMarker.transform.SetParent(transform, false);
+                _harvestMarker.sprite = sprite;
+                _harvestMarker.transform.localScale = Vector3.one * (0.38f / sprite.bounds.size.y);
+            }
+            _markerHeight = 1.2f;
+            if (_currentDisplayObject != null)
+                foreach (var renderer in _currentDisplayObject.GetComponentsInChildren<Renderer>())
+                    _markerHeight = Mathf.Max(_markerHeight, renderer.bounds.max.y - transform.position.y + 0.32f);
+        }
+
+        private void LateUpdate()
+        {
+            if (_harvestMarker == null || currentState != CropState.Harvest || Camera.main is not Camera camera)
+                return;
+            float bounce = Mathf.Sin(Time.time * 5f) * 0.07f;
+            _harvestMarker.transform.SetPositionAndRotation(
+                transform.position + Vector3.up * (_markerHeight + bounce), camera.transform.rotation);
         }
 
         public void Wilt()
         {
             currentState = CropState.Wilted;
-            detectCollider.enabled = false;
+            UpdateHarvestInteraction();
             UpdateCropPrefab();
         }
         
@@ -142,12 +189,13 @@ namespace Farming
             {
                 hour -= seed.dayToRegrow;
                 currentState = CropState.Grow; // Back to grow state
-                detectCollider.enabled = false; // Disable not allow player to detect the crop to harvest it
+                UpdateHarvestInteraction();
                 UpdateCropPrefab(); // Update the display game object
             }
             else
             {
-                // Destroy the object if its not regrowable
+                currentState = CropState.Grow;
+                UpdateHarvestInteraction();
                 Destroy(gameObject);
             }
         }

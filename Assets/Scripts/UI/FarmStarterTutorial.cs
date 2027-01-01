@@ -14,7 +14,6 @@ public sealed class FarmStarterTutorial : MonoBehaviour
     [SerializeField] private AudioClip notificationSound;
     [SerializeField] private float plotArrowRightOffset = 0.75f;
     [SerializeField] private ShopInteractable shopkeeper;
-    [SerializeField] private Sprite harvestIcon;
 
     private static FarmStarterTutorial _active;
     private GameSaveManager _save;
@@ -259,7 +258,6 @@ public sealed class FarmStarterTutorial : MonoBehaviour
         if (crop == null && inventory?.ItemSlots != null && System.Array.Exists(inventory.ItemSlots,
             slot => slot != null && slot.Quantity > 0 && slot.ItemData == carrotSeed.crop))
         {
-            _hud.ShowHarvestIcon(null, null);
             _save.FarmTutorialProgress = FarmTutorialStep.SellCrop;
             return;
         }
@@ -268,7 +266,7 @@ public sealed class FarmStarterTutorial : MonoBehaviour
             (_plot.CropPoint.position - player.transform.position).sqrMagnitude < 4f;
         bool ready = crop != null && crop.State == CropState.Harvest;
         bool targetingCrop = ready && player != null && player.CanAcceptGameplayInput &&
-            ReferenceEquals(player.PlayerInteractor?.SelectedtInteractable, crop);
+            ReferenceEquals(player.PlayerInteractor?.SelectedtInteractable, _plot);
         UpdatePulse(targetingCrop ? player.PickupButtonGraphic?.rectTransform : null);
         string message = Time.unscaledTime < _harvestBagFullUntil ? "Free a slot in your bag to harvest the carrot."
             : targetingCrop ? "Tap the hand button to harvest the carrot."
@@ -276,11 +274,10 @@ public sealed class FarmStarterTutorial : MonoBehaviour
             : crop == null && inventory?.GetHoldingItem() == carrotSeed.crop
                 ? "Equip another item to put your carrot in the bag."
             : crop == null || crop.State == CropState.Wilted ? "Plant and water a carrot on this plot."
-            : ready ? "Face the ripe carrot to harvest it."
+            : ready ? "Move up to the marked plot to harvest the carrot."
             : "Your carrot is still growing. Come back when it's ready to harvest.";
         _hud.Update(message, targetingCrop || (nearPlot && !ready) ? null : _plot.CropPoint, 0f,
             showOffscreenArrow: true, directionOrigin: player != null ? player.transform : null);
-        _hud.ShowHarvestIcon(ready ? crop.transform : null, harvestIcon);
     }
 
     internal static void OnShopPurchase(ItemData item)
@@ -303,7 +300,6 @@ public sealed class FarmStarterTutorial : MonoBehaviour
     internal static void OnTutorialHarvest()
     {
         _active._save.FarmTutorialProgress = FarmTutorialStep.SellCrop;
-        _active._hud.ShowHarvestIcon(null, null);
     }
 
     internal static void OnShopSale(ItemData item)
