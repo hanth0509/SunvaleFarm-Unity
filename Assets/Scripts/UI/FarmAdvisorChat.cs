@@ -336,6 +336,11 @@ internal sealed class FarmAdvisorChat : MonoBehaviour
         var text = bubble.GetComponentInChildren<TMP_Text>(true);
         if (_chatFont != null)
             text.font = _chatFont;
+        // Apply the bubble palette after switching to the Vietnamese-capable font.
+        text.color = template == _view.PlayerBubble
+            ? new Color32(33, 62, 39, 255)
+            : new Color32(65, 43, 25, 255);
+        text.overrideColorTags = true;
         text.text = message;
 
         var textRect = text.rectTransform;
