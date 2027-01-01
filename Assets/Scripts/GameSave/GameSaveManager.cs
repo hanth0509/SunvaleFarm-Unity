@@ -20,7 +20,14 @@ namespace GameSave
         GiveSeed,
         Plant,
         Water,
-        Complete
+        Complete, // Preserve the saved value used by earlier builds.
+        OpenQuest,
+        ReadQuest,
+        BuySeed,
+        ExitBuyShop,
+        HarvestCrop,
+        SellCrop,
+        ExitSellShop
     }
 
     [System.Serializable]
@@ -37,6 +44,8 @@ namespace GameSave
         [OptionalField] public bool homeStarterWelcomeSeen;
         [OptionalField] public FarmTutorialStep farmTutorialStep;
         [OptionalField] public int farmTutorialPlot;
+        [OptionalField] public bool farmShopTutorialCompleted;
+        [OptionalField] public bool farmSaleTutorialCompleted;
 
         public GameSaveData(FarmBinarySaveData[] farmSaveDatas, ItemSaveData[] items, ItemSaveData holdingSlot, GameTime gameTime, float playtime, PlayerStatusSave playerStatus)
         {
@@ -51,6 +60,8 @@ namespace GameSave
             homeStarterWelcomeSeen = false;
             farmTutorialStep = FarmTutorialStep.Inactive;
             farmTutorialPlot = 0;
+            farmShopTutorialCompleted = false;
+            farmSaleTutorialCompleted = false;
         }
     }
 
@@ -109,7 +120,9 @@ namespace GameSave
 
         public bool ShowHomeStarterTutorial { get; private set; }
         public bool HomeStarterWelcomeSeen { get; private set; }
+        internal bool ResumeWelcomePending { get; set; }
         public FarmTutorialStep FarmTutorialProgress { get; set; }
+        private bool _farmSaleTutorialCompleted;
         // Zero is the default in saves created before the Farm tutorial.
         public int FarmTutorialPlot { get; set; }
         private bool _homeTutorialReadyForFarm;
@@ -117,15 +130,23 @@ namespace GameSave
 
         public void BeginHomeStarterTutorial()
         {
+            ResumeWelcomePending = false;
             ShowHomeStarterTutorial = true;
             HomeStarterWelcomeSeen = false;
             FarmTutorialProgress = FarmTutorialStep.Inactive;
+            _farmSaleTutorialCompleted = false;
             FarmTutorialPlot = 0;
             _homeTutorialReadyForFarm = false;
         }
 
         public void MarkHomeTutorialReadyForFarm() => _homeTutorialReadyForFarm = true;
         public void MarkHomeStarterWelcomeSeen() => HomeStarterWelcomeSeen = true;
+
+        internal void CompleteFarmShopTutorial()
+        {
+            _farmSaleTutorialCompleted = true;
+            FarmTutorialProgress = FarmTutorialStep.Complete;
+        }
 
         public void CompleteHomeStarterTutorialOnFarmArrival()
         {
@@ -149,7 +170,10 @@ namespace GameSave
         {
             ShowHomeStarterTutorial = save.showHomeStarterTutorial;
             HomeStarterWelcomeSeen = save.homeStarterWelcomeSeen;
-            FarmTutorialProgress = save.farmTutorialStep;
+            _farmSaleTutorialCompleted = save.farmSaleTutorialCompleted;
+            FarmTutorialProgress = save.farmTutorialStep == FarmTutorialStep.Complete && !_farmSaleTutorialCompleted
+                ? (save.farmShopTutorialCompleted ? FarmTutorialStep.HarvestCrop : FarmTutorialStep.OpenQuest)
+                : save.farmTutorialStep;
             FarmTutorialPlot = save.farmTutorialPlot;
             _homeTutorialReadyForFarm = false;
             collectedHomeStarterTools.Clear();
@@ -302,6 +326,7 @@ namespace GameSave
             saveData.homeStarterWelcomeSeen = HomeStarterWelcomeSeen;
             saveData.farmTutorialStep = FarmTutorialProgress;
             saveData.farmTutorialPlot = FarmTutorialPlot;
+            saveData.farmSaleTutorialCompleted = _farmSaleTutorialCompleted;
             return saveData;
         }
 

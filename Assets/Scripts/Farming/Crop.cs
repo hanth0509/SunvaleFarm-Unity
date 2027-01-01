@@ -154,6 +154,20 @@ namespace Farming
 
         public void Interact()
         {
+            if (currentState != CropState.Harvest)
+                return;
+            if (FarmStarterTutorial.IsTutorialHarvest(this))
+            {
+                if (!InventoryManager.Instance.PutBackItem(new ItemSlot(YieldItem)))
+                {
+                    FarmStarterTutorial.ShowHarvestBagFull();
+                    return;
+                }
+                Harvest();
+                FarmStarterTutorial.OnTutorialHarvest();
+                Inventory.UI.InventoryUIManager.Instance?.UpdateInventoryUI();
+                return;
+            }
             InventoryManager.Instance.Pickup(YieldItem); // Get the yield item
             Harvest(); // Then harvest the crop
         }

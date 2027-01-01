@@ -373,6 +373,7 @@ namespace SceneTransition
             SceneLocation oldLocation = _currentLocation;
             SceneLocation location = (SceneLocation)Enum.Parse(typeof(SceneLocation), scene.name);
             bool inMenu = IsMenuScene(location);
+            GameUIManager.Instance?.CloseTutorial();
             if (gameplayCanvas != null)
                 gameplayCanvas.SetActive(!inMenu);
 

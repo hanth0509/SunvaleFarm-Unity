@@ -30,10 +30,14 @@ public class ShopItemSellPopupDetailUI : MonoBehaviour
 
     public void OnSellButtonPressed()
     {
-        int itemPrice = _productData.ItemData.sellPrice * quantity;
-        if (InventoryManager.Instance.RemoveItem(_productData.ItemData, quantity))
+        var item = _productData?.ItemData;
+        if (item == null || quantity < 1 || quantity > _productData.Quantity)
+            return;
+        int itemPrice = item.sellPrice * quantity;
+        if (InventoryManager.Instance.RemoveItem(item, quantity))
         {
             CurrencyManager.Instance.AddCurrency(itemPrice);
+            FarmStarterTutorial.OnShopSale(item);
             if (QuestManager.Instance != null)
                 QuestManager.Instance.RecordSale(quantity);
             shopManager.OpenSellShop();

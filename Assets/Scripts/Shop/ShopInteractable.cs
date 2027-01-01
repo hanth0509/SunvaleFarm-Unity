@@ -12,6 +12,7 @@ public class ShopInteractable : MonoBehaviour, IInteractable
     [SerializeField] private GameObject shopPopUpUI;
     [SerializeField] private Outline outline;
     [SerializeField] private ShopManager shopManager;
+    internal ShopManager Shop => shopManager;
 
     private void Awake()
     {
@@ -26,20 +27,15 @@ public class ShopInteractable : MonoBehaviour, IInteractable
 
     private void Update()
     {
-        if (shopPopUpUI == null)
-        {
-            shopPopUpUI = GameObject.Find("Scene Transition Manager/Canvas Master/ShopCanvas/ShopPopUp");
-        }
         if (shopManager == null)
-        {
-            GameObject shopCanvas = GameObject.Find("Scene Transition Manager/Canvas Master/ShopCanvas");
-            shopManager = shopCanvas.GetComponent<ShopManager>();
-        }
+            shopManager = FindFirstObjectByType<ShopManager>(FindObjectsInactive.Include);
+        if (shopPopUpUI == null && shopManager != null)
+            shopPopUpUI = shopManager.ShopPopup;
     }
 
     public void Interact()
     {
-        if (shopPopUpUI != null)
+        if (shopPopUpUI != null && shopManager != null)
         {
             shopPopUpUI.SetActive(true);
             shopManager.OpenSellShop();

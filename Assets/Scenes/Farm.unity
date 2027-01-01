@@ -130024,6 +130024,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8800100000000001590 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 714686160613007036, guid: f706c7f718d17ef4d9ded3bd6c8c2f94, type: 3}
+  m_PrefabInstance: {fileID: 4708348904051847715}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc5605512a7c9bb438bade9465cfed43, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
 --- !u!114 &1988754342
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -130037,6 +130048,8 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   carrotSeed: {fileID: 11400000, guid: a5ca50553848da64481b66b644f7ade3, type: 2}
+  shopkeeper: {fileID: 8800100000000001590}
+  harvestIcon: {fileID: 21300000, guid: 73e7e95d2b4db42eb8af76f28a03728c, type: 3}
   bubbleBackground: {fileID: 21300000, guid: 2f5c32c673426994081648e8f9794021, type: 3}
   bubbleFont: {fileID: 11400000, guid: 76ad7dd4410d74f428a905eef62bfd4d, type: 2}
   notificationSound: {fileID: 8300000, guid: 964971f242aff324bb6e83860ac39eca, type: 3}

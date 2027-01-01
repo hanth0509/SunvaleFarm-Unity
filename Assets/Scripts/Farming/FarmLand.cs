@@ -36,6 +36,8 @@ namespace Farming
         [SerializeField] private Transform cropTransform;
 
         public SeedData PlantedSeed => crop != null ? crop.Seed : null;
+        internal Crop CurrentCrop => crop;
+        internal Transform CropPoint => cropTransform != null ? cropTransform : transform;
         public FarmLandState CurrentState { get { return currentState; } }
         public int ID { get { return id; } set { id = value; } }
         public FarmSaveData SaveData

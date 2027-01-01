@@ -136,6 +136,7 @@ public class MainMenu : MonoBehaviour
             // GameManager.Instance.Player.PlayerStatus.Load(saveData.playerStatus);
 
             SceneTransitionManager.Instance.SetSceneLocation(SceneLocation.MainMenu);
+            GameSaveManager.Instance.ResumeWelcomePending = true;
             SceneTransitionManager.Instance.SwitchScene(SceneLocation.Home); // Always back to home after load a save
         }
 

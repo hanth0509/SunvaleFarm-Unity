@@ -9,7 +9,7 @@ namespace Inventory
     /// </summary>
     public class ItemSlot
     {
-        private const int MAX_QUANTITY = 9; // Maximum quantity for a slot
+        internal const int MAX_QUANTITY = 9; // Maximum quantity for a slot
         [SerializeField] private ItemData _itemData;
         [SerializeField]private int _quantity;
 

@@ -31,10 +31,31 @@ public class ShopItemBuyPopupDetailUI : MonoBehaviour
 
     public void OnBuyButtonPressed()
     {
-        ItemSlot itemSlot = new ItemSlot(_productData);
-        InventoryManager.Instance.PutBackItem(itemSlot, quantity);
-        InventoryUIManager.Instance.UpdateInventoryUI();
-        CurrencyManager.Instance.SpendCurrency(_productData.price * quantity);
+        var inventory = InventoryManager.Instance;
+        var wallet = CurrencyManager.Instance;
+        var slots = inventory?.ItemSlots;
+        if (_productData == null || slots == null || wallet == null ||
+            !wallet.CanAfford(_productData.price * quantity))
+            return;
+
+        var unit = new ItemSlot(_productData);
+        int space = 0;
+        foreach (var slot in slots)
+        {
+            if (slot == null || slot.EmptyItem())
+                space += _productData.stacktable ? ItemSlot.MAX_QUANTITY : 1;
+            else if (slot.Stackable(unit))
+                space += ItemSlot.MAX_QUANTITY - slot.Quantity;
+        }
+        if (space < quantity)
+            return;
+
+        for (int i = 0; i < quantity; i++)
+            inventory.PutBackItem(new ItemSlot(_productData));
+
+        wallet.SpendCurrency(_productData.price * quantity);
+        InventoryUIManager.Instance?.UpdateInventoryUI();
+        FarmStarterTutorial.OnShopPurchase(_productData);
         quantity = 1;
     }
 

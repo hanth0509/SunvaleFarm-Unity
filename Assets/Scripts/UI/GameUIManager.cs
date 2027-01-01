@@ -39,6 +39,7 @@ public class GameUIManager : Singleton<GameUIManager>, ITimeChecker
     [SerializeField] private GameObject playMenu;
     [SerializeField] private RectTransform playMenuPanel;
     [SerializeField] private GameObject playMenuDimmed;
+    [SerializeField] private GameObject tutorialPanel;
     [SerializeField] private RectTransform farmAdvisorButton;
     [SerializeField] private FarmAdvisorChatView farmAdvisorChatView;
     public RectTransform FarmAdvisorButton => farmAdvisorButton;
@@ -48,6 +49,8 @@ public class GameUIManager : Singleton<GameUIManager>, ITimeChecker
     public RectTransform BagButton => bagButton;
     [SerializeField] private RectTransform bagPanel;
     public RectTransform BagPanel => bagPanel;
+    [SerializeField] private RectTransform bagCloseButton;
+    public RectTransform BagCloseButton => bagCloseButton;
     [SerializeField] private PlayerProfilePanel playerProfilePanel;
     [SerializeField] private TMP_Text playerLevelText;
     [SerializeField] private Image playerExperienceFill;
@@ -101,12 +104,20 @@ public class GameUIManager : Singleton<GameUIManager>, ITimeChecker
 
     private void Start()
     {
+        var tutorialButton = playMenuPanel != null
+            ? playMenuPanel.Find("ScrollRect/ViewPort/Content/Button_Tutorial")?.GetComponent<Button>()
+            : null;
+        if (tutorialButton != null && tutorialPanel != null)
+            tutorialButton.onClick.AddListener(OpenTutorial);
+
         if (farmAdvisorButton != null && farmAdvisorChatView != null)
         {
             _advisorChat = gameObject.AddComponent<FarmAdvisorChat>();
             _advisorChat.Initialize(farmAdvisorButton, farmAdvisorChatView);
         }
 
+        playerNameText.outlineColor = new Color32(32, 42, 28, 255);
+        playerNameText.outlineWidth = 0.18f;
         SetPlayerName(PlayerPrefs.GetString("PlayerName"));
         playerProfilePanel?.RestoreAvatar();
     }
@@ -169,8 +180,24 @@ public class GameUIManager : Singleton<GameUIManager>, ITimeChecker
         if (playMenu == null)
             return;
 
+        playMenuDimmed.SetActive(false);
         playMenuPanel.DOKill();
         playMenu.SetActive(false);
+    }
+
+    internal void OpenTutorial()
+    {
+        if (tutorialPanel == null)
+            return;
+
+        tutorialPanel.SetActive(true);
+        ClosePlayMenuImmediately();
+    }
+
+    public void CloseTutorial()
+    {
+        if (tutorialPanel != null)
+            tutorialPanel.SetActive(false);
     }
 
     public void OpenMyInfo()

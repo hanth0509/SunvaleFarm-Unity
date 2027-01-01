@@ -32,6 +32,8 @@ namespace StateMachine.Player
         [SerializeField] public FixedJoystick _fixedJoystick;
         [SerializeField] private Image pickupButtonGraphic;
         public Image PickupButtonGraphic => pickupButtonGraphic;
+        [SerializeField] private Image toolButtonGraphic;
+        public Image ToolButtonGraphic => toolButtonGraphic;
         public bool CanAcceptGameplayInput => isActiveAndEnabled && !IsPaused;
         public event System.Action<ControllerColliderHit> ControllerHit;
 

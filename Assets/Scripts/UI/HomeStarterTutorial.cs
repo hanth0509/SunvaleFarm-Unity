@@ -44,39 +44,51 @@ public sealed class HomeStarterTutorial : MonoBehaviour
     private void Start()
     {
         _saveManager = GameSaveManager.Instance;
-        if (_saveManager == null || !_saveManager.ShowHomeStarterTutorial)
+        if (_saveManager == null)
             return;
 
-        _hoeId = hoe.ItemData.id;
-        _wateringCanId = wateringCan.ItemData.id;
+        bool resumed = _saveManager.ResumeWelcomePending;
+        _saveManager.ResumeWelcomePending = false;
+        bool tutorialActive = _saveManager.ShowHomeStarterTutorial;
         _hud = new StarterTutorialHud(transform, bubbleBackground, bubbleFont, notificationSound);
-        _saveManager.HomeStarterToolCollected += UpdateStep;
-        if (!_saveManager.HomeStarterWelcomeSeen && !_saveManager.HasCollectedHomeStarterTool(_hoeId))
+        if (tutorialActive)
+        {
+            _hoeId = hoe.ItemData.id;
+            _wateringCanId = wateringCan.ItemData.id;
+            _saveManager.HomeStarterToolCollected += UpdateStep;
+        }
+
+        if (resumed || (tutorialActive && !_saveManager.HomeStarterWelcomeSeen &&
+            !_saveManager.HasCollectedHomeStarterTool(_hoeId)))
         {
             _playingWelcome = true;
-            wateringCan.TutorialPickupBlocked = true;
-            StartCoroutine(ShowWelcome());
+            if (tutorialActive)
+                wateringCan.TutorialPickupBlocked = !_saveManager.HasCollectedHomeStarterTool(_hoeId);
+            StartCoroutine(ShowWelcome(resumed));
         }
-        else
+        else if (tutorialActive)
         {
             UpdateStep();
         }
     }
 
-    private IEnumerator ShowWelcome()
+    private IEnumerator ShowWelcome(bool resumed)
     {
         yield return new WaitForSecondsRealtime(0.9f);
 
         string playerName = PlayerPrefs.GetString("PlayerName").Trim();
-        _instructionMessage = string.IsNullOrEmpty(playerName)
-            ? "Welcome to Sunvale Farm!"
-            : $"Welcome to Sunvale Farm, {playerName}!";
+        string greeting = resumed ? "Welcome back" : "Welcome to Sunvale Farm";
+        _instructionMessage = string.IsNullOrEmpty(playerName) ? greeting + "!" : $"{greeting}, {playerName}!";
         yield return new WaitUntil(() => _hud.IsVisible);
         yield return new WaitForSecondsRealtime(welcomeDuration);
 
-        _saveManager.MarkHomeStarterWelcomeSeen();
         _playingWelcome = false;
-        UpdateStep();
+        _instructionMessage = null;
+        if (_saveManager.ShowHomeStarterTutorial)
+        {
+            _saveManager.MarkHomeStarterWelcomeSeen();
+            UpdateStep();
+        }
     }
 
     private void LateUpdate()
@@ -86,7 +98,7 @@ public sealed class HomeStarterTutorial : MonoBehaviour
 
         ObservePlayer(GameManager.Instance != null ? GameManager.Instance.Player : null);
         UpdatePickupHint();
-        bool touchingBoundary = !string.IsNullOrEmpty(_instructionMessage) && Time.unscaledTime < _boundaryContactUntil;
+        bool touchingBoundary = Time.unscaledTime < _boundaryContactUntil;
         _hud.Update(touchingBoundary ? "You can't go this way." : _instructionMessage,
             _arrowTarget, _pickupTarget != null ? 0.55f : farmArrowHeight);
     }

@@ -148,7 +148,9 @@ internal sealed class FarmAdvisorAnswers
         string scene = SceneManager.GetActiveScene().name;
         if (scene == "Farm")
             return save?.FarmTutorialProgress is FarmTutorialStep.Hoe or FarmTutorialStep.GiveSeed
-                or FarmTutorialStep.Plant or FarmTutorialStep.Water;
+                or FarmTutorialStep.Plant or FarmTutorialStep.Water or FarmTutorialStep.OpenQuest
+                or FarmTutorialStep.ReadQuest or FarmTutorialStep.BuySeed or FarmTutorialStep.ExitBuyShop
+                or FarmTutorialStep.HarvestCrop or FarmTutorialStep.SellCrop or FarmTutorialStep.ExitSellShop;
         if (scene != "Home")
             return false;
 
@@ -402,6 +404,23 @@ internal sealed class FarmAdvisorAnswers
             FarmTutorialStep.Water =>
                 Text("Equip the watering can from your bag, then water the marked plot.",
                     "Mở túi lấy bình tưới ra cầm, rồi tưới ô đất được đánh dấu."),
+            FarmTutorialStep.OpenQuest =>
+                Text("Tap the quest card to open your quest list.", "Bấm thẻ nhiệm vụ để mở danh sách."),
+            FarmTutorialStep.ReadQuest =>
+                Text("Read the tracked quest, then close the quest panel.", "Đọc nhiệm vụ đang theo dõi rồi đóng bảng nhiệm vụ."),
+            FarmTutorialStep.BuySeed =>
+                Text("Follow the yellow arrow to the farm shop. Tap the hand button, choose Buy Seed, and confirm a purchase.",
+                    "Đi theo mũi tên vàng tới cửa hàng. Bấm nút bàn tay, chọn mua hạt rồi xác nhận."),
+            FarmTutorialStep.ExitBuyShop =>
+                Text("Tap X to close the seed shop.", "Bấm X để đóng cửa hàng hạt giống."),
+            FarmTutorialStep.HarvestCrop =>
+                Text("Return to your first plot. When the carrot is ripe, face it and tap the hand button.",
+                    "Quay lại ô đất đầu tiên. Khi cà rốt chín, nhắm vào cây và bấm nút bàn tay."),
+            FarmTutorialStep.SellCrop =>
+                Text("Return to the shop, tap the hand button, choose Sell, and select your carrot.",
+                    "Quay lại cửa hàng, bấm nút bàn tay, chọn Sell rồi chọn cà rốt."),
+            FarmTutorialStep.ExitSellShop =>
+                Text("Your carrot is sold. Tap X to close the shop.", "Đã bán cà rốt. Bấm X để đóng cửa hàng."),
             FarmTutorialStep.Complete =>
                 Text("The starter tutorial is complete. Check your quests for your next goal.",
                     "Bạn đã hoàn thành hướng dẫn đầu game. Mở Nhiệm vụ để xem mục tiêu tiếp theo."),

@@ -22,6 +22,15 @@ public class QuestUIManager : MonoBehaviour
     public List<QuestUIElement> questUIElements;
     [SerializeField] private RectTransform missionCard;
     [SerializeField] private GameObject questPanel;
+    [SerializeField] private RectTransform questCloseButton;
+
+    internal RectTransform MissionCard => missionCard;
+    internal bool IsQuestPanelOpen => questPanel != null && questPanel.activeInHierarchy;
+
+    internal RectTransform QuestCloseButton => questCloseButton;
+
+    internal RectTransform FindQuestRow(string title) =>
+        questUIElements.Find(entry => entry.questName == title)?.panelCompletedHighlight?.transform.parent as RectTransform;
 
     private Vector3 missionCardScale;
     private Tween focusTween;

@@ -12,6 +12,7 @@ namespace Shop.UI
     public class ShopInventorySlot : MonoBehaviour, IPointerClickHandler
     {
         private ItemData _item;
+        internal ItemData DisplayedItem => _item;
         private int _quantity;
         private ItemSlot _itemSlot;
         private ShopItemSellPopupDetailUI popupSellDetailUI;
