@@ -423,7 +423,16 @@ public class FarmAdvisorPlantingPlayMode
             string title = (string)Field(questType, "questName").GetValue(firstQuest);
             var row = (RectTransform)ui.GetType().GetMethod("FindQuestRow", Member).Invoke(ui, new object[] { title });
             var progress = managerType.GetMethod("UpdateQuestProgress", Member);
-            progress.Invoke(manager, new object[] { "Carrot", 20, true });
+            progress.Invoke(manager, new object[] { "Carrot", 19, true });
+            Assert.That(PlayerPrefs.GetInt(title + "_progress"), Is.EqualTo(19));
+            var seed = AssetDatabase.LoadAssetAtPath<ScriptableObject>(
+                "Assets/Content/Items/Items/Seeds/Carrot Seed.asset");
+            var cropPrefab = (Component)Field(seed.GetType(), "cropPrefab").GetValue(seed);
+            var carrot = Object.Instantiate(cropPrefab, root.transform);
+            var cropType = carrot.GetType();
+            cropType.GetMethod("Initialize").Invoke(carrot, new object[] { seed, root.transform });
+            cropType.GetMethod("Harvest", Member).Invoke(carrot, null);
+            Assert.That(PlayerPrefs.GetInt(title + "_progress"), Is.EqualTo(20));
             yield return null;
 
             var card = (RectTransform)Field(ui.GetType(), "missionCard").GetValue(ui);

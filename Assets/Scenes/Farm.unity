@@ -30077,6 +30077,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Characters_20
       objectReference: {fileID: 0}
+    - target: {fileID: 6463860584439380881, guid: 31b206be070cef14799344d1aa3d6196,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -81252,7 +81257,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1272269167
 Transform:
   m_ObjectHideFlags: 0
