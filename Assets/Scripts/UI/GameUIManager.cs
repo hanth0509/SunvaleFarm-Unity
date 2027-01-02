@@ -25,6 +25,7 @@ public class GameUIManager : Singleton<GameUIManager>, ITimeChecker
 
     [Header("Texts")]
     [SerializeField] private TMP_Text seasonText;
+    [SerializeField] private GameObject[] seasonIcons;
     [SerializeField] private TMP_Text timeText;
 
     [Header("GameObject")]
@@ -82,9 +83,11 @@ public class GameUIManager : Singleton<GameUIManager>, ITimeChecker
     private IEnumerator Initialize()
     {
         yield return new WaitForEndOfFrame();
-        if (GameTimeManager.Instance != null)
+        var clock = GameTimeManager.Instance;
+        if (clock != null)
         {
-            GameTimeManager.Instance.AddListener(this);
+            clock.AddListener(this);
+            ClockUpdate(clock.GameTime);
         }
         var status = GameManager.Instance.Player.PlayerStatus;
         UpdatePlayerStatusUI(status);
@@ -217,8 +220,23 @@ public class GameUIManager : Singleton<GameUIManager>, ITimeChecker
     #region ITimeChecker
     public void ClockUpdate(GameTime gameTime)
     {
-        seasonText.text = gameTime.CurrentSeason.ToString() + " " + gameTime.Day;
-    timeText.text = gameTime.TimeString();
+        if (gameTime == null)
+            return;
+
+        if (seasonText != null)
+            seasonText.text = gameTime.CurrentSeason.ToString();
+        if (seasonIcons != null)
+        {
+            for (int index = 0; index < seasonIcons.Length; index++)
+            {
+                var icon = seasonIcons[index];
+                bool isCurrent = index == (int)gameTime.CurrentSeason;
+                if (icon != null && icon.activeSelf != isCurrent)
+                    icon.SetActive(isCurrent);
+            }
+        }
+        if (timeText != null)
+            timeText.text = gameTime.TimeString();
     }
 
     public void NewDay(GameTime gameTime)

@@ -54495,7 +54495,12 @@ MonoBehaviour:
   playerNameText: {fileID: 5389600971020878576}
   playerNameIVText: {fileID: 2616944801146974356}
   equipedItem: {fileID: 6645241617316173236}
-  seasonText: {fileID: 6103701946003691351}
+  seasonText: {fileID: 909612008}
+  seasonIcons:
+  - {fileID: 907362108}
+  - {fileID: 907362112}
+  - {fileID: 907362116}
+  - {fileID: 907362120}
   timeText: {fileID: 264685421973050877}
   timePanel: {fileID: 1897810108471529747}
   currencyText: {fileID: 5085803132364698216}

@@ -132,6 +132,7 @@ public class MainMenu : MonoBehaviour
 
             // Load Game Time
             GameTimeManager.Instance.Load(saveData.gameTime);
+            GameUIManager.Instance?.ClockUpdate(saveData.gameTime);
             GameStateManager.Instance.LoadRecordTime(saveData.playtime);
 
             // Load player status
