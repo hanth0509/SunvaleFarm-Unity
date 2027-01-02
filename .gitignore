@@ -84,3 +84,6 @@ crashlytics-build.properties
 !/Assets/StreamingAssets/FarmAdvisor/qwen2.5-0.5b-trade-lora.gguf.meta
 /Assets/Plugins/Android/arm64-v8a/libsunvale_advisor.so
 /Assets/Plugins/FarmAdvisor/Editor/x86_64/sunvale_advisor.dll
+
+# Python bytecode cache
+__pycache__/
